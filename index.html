@@ -426,6 +426,17 @@ html[data-lang="en"] .sauce-layout{display:flex}
 @media(max-width:760px){.sauce-banner{display:none}.sauce-layout{display:flex;min-height:0;align-items:flex-end;padding-top:clamp(150px,48vw,290px)}.sauce-layout::before{background:linear-gradient(180deg,transparent 0%,#11182024 28%,#111820f5 76%,#111820 100%),url('assets/images/el-sauce-foto.webp') center top/cover}.sauce-copy{padding:24px 22px 30px}.sauce-title{font-size:clamp(3.2rem,13vw,5.2rem)}.sauce-footer{gap:8px}.sauce-footer .mono{font-size:.64rem}}
 @media(prefers-reduced-motion:no-preference){.sauce-news{animation:sauce-arrive .85s ease-out both}@keyframes sauce-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
 
+
+/* v17 — contador público de visitas */
+.visit-counter{border-top:1px solid var(--line);padding:clamp(30px,5vw,58px) 16px;text-align:center;display:grid;justify-items:center;gap:10px;background:radial-gradient(ellipse at center,rgba(227,184,102,.065),transparent 70%)}
+.visit-counter svg{width:27px;height:27px;color:var(--amber)}
+.visit-counter .visit-number{font-family:var(--disp);font-weight:300;font-size:clamp(2.5rem,6vw,4rem);line-height:1.2;letter-spacing:.12em;color:var(--amber);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
+.visit-counter .visit-label{color:var(--amber);text-align:center}
+.visit-counter .visit-note{font-style:italic;color:var(--muted);margin:0;font-size:1rem}
+.visit-counter [lang=en]{display:none}
+html[data-lang=en] .visit-counter [lang=es]{display:none}
+html[data-lang=en] .visit-counter [lang=en]{display:inline}
+
 </style>
 </head>
 <body>
@@ -552,6 +563,13 @@ html[data-lang="en"] .sauce-layout{display:flex}
   <div class="links"><a class="youtube-contact" href="https://www.youtube.com/channel/UCvqPRjKaXM8nK6IsUoBd4Yw" target="_blank" rel="noopener noreferrer">YouTube · Canal oficial ↗</a><a href="https://open.spotify.com/album/7llUuZTKw5CL1C98NneUfc" target="_blank" rel="noopener">Spotify</a><a href="https://a.co/d/04S1v1Fh" target="_blank" rel="noopener">Amazon</a><a href="https://www.instagram.com/guerrachino/" target="_blank" rel="noopener">Instagram · @guerrachino</a><a href="https://www.facebook.com/share/1FkwT41bkB/" target="_blank" rel="noopener">Facebook · Omar Duran Guerra</a></div>
  </section>
 
+ <section class="visit-counter" aria-label="Visitas / Visits">
+  <span class="mono">OMARDG.CA</span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+  <div id="public-visit-number" class="visit-number" aria-live="polite">—</div>
+  <div class="mono visit-label"><span lang="es">Visitas a este universo creativo</span><span lang="en">Visits to this creative universe</span></div>
+  <p class="visit-note"><span lang="es">Gracias por estar aquí.</span><span lang="en">Thank you for being here.</span></p>
+ </section>
  <footer><span class="mono">© 2026 Omar Durán Guerra</span><span class="mono" data-t="foot"></span></footer>
 </div>
 
@@ -763,5 +781,16 @@ updateMoon();
 </script>
 <script data-goatcounter="https://omarduran.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+ const el=document.getElementById('public-visit-number');
+ const endpoint='https://omarduran.goatcounter.com/counter/TOTAL.json';
+ fetch(endpoint,{credentials:'omit'}).then(function(r){if(!r.ok)throw new Error('Counter unavailable');return r.json()}).then(function(data){
+  const count=String(data.count ?? '').replace(/[^0-9]/g,'');
+  if(!count)throw new Error('Invalid count');
+  el.textContent=count.padStart(6,'0');
+ }).catch(function(){el.textContent='—';});
+})();
+</script>
 </body>
 </html>
