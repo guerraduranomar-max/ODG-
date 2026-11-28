@@ -4,808 +4,1372 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Omar Durán Guerra · Edición nocturna</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=IBM+Plex+Mono:wght@400&display=swap">
+<meta name="description" content="Portafolio de Omar Durán Guerra: literatura, música (Stroma), ilustración y animación.">
+<meta property="og:title" content="Omar Durán Guerra · Edición nocturna">
+<meta property="og:image" content="assets/images/el-sauce-anuncio.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
-:root{--bg:#0a0f16;--ink:#e9e6dc;--muted:#8d95a2;--line:rgba(233,230,220,.16);--amber:#e3b866;
+:root{--bg:#0a0f16;--bg2:#05080d;--ink:#e9e6dc;--muted:#8d95a2;--line:rgba(233,230,220,.16);--amber:#e3b866;--amber2:#f4d392;--sky:#7fb4e6;--ember:#eb5e2a;
  --disp:"Fraunces","Iowan Old Style",Georgia,serif;--serif:"Newsreader","Iowan Old Style",Palatino,Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
- color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth;background:var(--bg)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+ --pad:clamp(20px,4.5vw,80px);--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.js body.loading{overflow:hidden}
 a{color:inherit}
-.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-.stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1.4px 1px at 96% 48%,#fff,transparent),radial-gradient(1.4px 1.4px at 85% 70%,#fff,transparent),radial-gradient(1px 1px at 33% 86%,#fff,transparent),radial-gradient(1px 1px at 16% 50%,#fff,transparent),radial-gradient(1px 1px at 50% 72%,#fff,transparent),radial-gradient(1px 1.4px at 33% 4%,#fff,transparent),radial-gradient(1.4px 1px at 54% 38%,#fff,transparent),radial-gradient(1px 1px at 22% 12%,#fff,transparent),radial-gradient(1px 1.4px at 81% 59%,#fff,transparent),radial-gradient(1px 1px at 2% 3%,#fff,transparent),radial-gradient(1px 1px at 23% 24%,#fff,transparent),radial-gradient(1px 1px at 27% 72%,#fff,transparent),radial-gradient(1.4px 1.4px at 28% 26%,#fff,transparent),radial-gradient(1.4px 1px at 51% 41%,#fff,transparent),radial-gradient(1px 1px at 55% 24%,#fff,transparent),radial-gradient(1px 1px at 10% 45%,#fff,transparent),radial-gradient(1px 1.4px at 77% 3%,#fff,transparent),radial-gradient(1.4px 1.4px at 92% 46%,#fff,transparent),radial-gradient(1px 1px at 47% 42%,#fff,transparent),radial-gradient(1px 1.4px at 42% 26%,#fff,transparent),radial-gradient(1px 1px at 92% 25%,#fff,transparent),radial-gradient(1px 1px at 4% 48%,#fff,transparent),radial-gradient(1px 1px at 72% 56%,#fff,transparent),radial-gradient(1px 1px at 76% 4%,#fff,transparent),radial-gradient(1px 1px at 92% 26%,#fff,transparent),radial-gradient(1.4px 1px at 17% 34%,#fff,transparent),radial-gradient(1px 1px at 67% 48%,#fff,transparent),radial-gradient(1.4px 1px at 61% 16%,#fff,transparent),radial-gradient(1.4px 1.4px at 49% 40%,#fff,transparent),radial-gradient(1px 1px at 13% 29%,#fff,transparent),radial-gradient(1px 1.4px at 80% 49%,#fff,transparent),radial-gradient(1px 1px at 37% 92%,#fff,transparent),radial-gradient(1.4px 1px at 41% 90%,#fff,transparent),radial-gradient(1px 1px at 24% 13%,#fff,transparent);animation:tw 9s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.22}to{opacity:.65}}
-.moon{position:fixed;z-index:1;right:-7vw;top:14vh;width:min(54vw,480px);aspect-ratio:1;opacity:.3;pointer-events:none;filter:drop-shadow(0 0 40px rgba(227,184,102,.28))}
-.moon svg{display:block;width:100%;height:100%}
+img,video,svg{max-width:100%}
+button{font:inherit;color:inherit}
+::selection{background:var(--amber);color:#0a0f16}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.amber{color:var(--amber)!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(100%,1440px);margin:0 auto;padding-inline:var(--pad)}
+main{position:relative;z-index:2}
+.disp{font-family:var(--disp);font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 30}
 
-.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:rgba(10,15,22,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-.brand{font-family:var(--disp);font-size:1.1rem;font-style:italic;text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:clamp(12px,2.2vw,26px);align-items:center;overflow-x:auto;scrollbar-width:none}
+/* lienzo y textura */
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;display:block;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.075;background:url(assets/images/imagen18.svg);animation:grain 1.1s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
+
+/* carga */
+#loader{display:none}
+.js #loader{position:fixed;inset:0;z-index:200;background:var(--bg2);display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path 1.3s var(--ease)}
+.js #loader.out{clip-path:inset(0 0 100% 0)}
+.ld{display:grid;justify-items:center;gap:20px;text-align:center}
+.ld svg{width:clamp(90px,14vw,150px);height:auto;overflow:visible;filter:drop-shadow(0 0 30px rgba(227,184,102,.35))}
+.ld-n{font-family:var(--disp);font-weight:200;font-size:clamp(3.4rem,9vw,7rem);line-height:1;font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 144,"SOFT" 100;letter-spacing:-.03em}
+.ld .mono{color:var(--amber)}
+
+/* cursor nativo; manita en lo que se pulsa */
+button,[data-video],.lav-anchor{cursor:pointer}
+.peek{position:fixed;left:0;top:0;width:clamp(180px,18vw,280px);aspect-ratio:4/5;z-index:45;pointer-events:none;overflow:hidden;border-radius:18px;opacity:0;border:1px solid var(--line);background:#000;transition:opacity .35s}
+.peek.on{opacity:1}
+.peek img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* cabecera */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;z-index:52;pointer-events:none}
+.mast{position:fixed;top:0;left:0;right:0;z-index:50;border-bottom:1px solid transparent;transition:background .5s,border-color .5s;padding-top:env(safe-area-inset-top,0px)}
+.mast.solid{background:rgba(10,15,22,.74);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}
+.brand{font-family:var(--disp);font-style:italic;font-weight:300;font-size:clamp(1rem,1.25vw,1.32rem);text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:12px}
+.brand svg{width:22px;height:22px;flex:none}
+.brand small{font-family:var(--mono);font-style:normal;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+nav{display:flex;align-items:center;gap:clamp(12px,1.7vw,26px);overflow-x:auto;scrollbar-width:none;min-width:0}
 nav::-webkit-scrollbar{display:none}
-nav a{text-decoration:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding:6px 0;transition:color .4s}
-nav a:hover{color:var(--amber)}
-#lang{font:inherit;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;background:none;color:var(--ink);border:1px solid var(--line);padding:5px 10px;cursor:pointer;transition:border-color .3s,color .3s}
+nav a{font-family:var(--mono);font-size:clamp(.6rem,.7vw,.74rem);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;padding:6px 0;position:relative;transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a:hover::after,nav a.on::after{transform:scaleX(1);transform-origin:left}
+nav a.yt{color:var(--amber)}
+#lang{border-radius:999px;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;background:none;color:var(--ink);border:1px solid var(--line);padding:6px 11px;transition:border-color .3s,color .3s;flex:none}
 #lang:hover{border-color:var(--amber);color:var(--amber)}
 
-.hero{position:relative;min-height:calc(100vh - 60px);min-height:calc(100svh - 60px);display:flex;align-items:flex-end;padding:0 0 clamp(36px,7vw,84px)}
-.cv{position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#0a0f16;overflow:hidden}
-.cv canvas{position:absolute;inset:0;width:100%;height:100%}
-.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,22,.5),rgba(10,15,22,0) 30%,rgba(10,15,22,.1) 55%,#0a0f16 100%),linear-gradient(90deg,rgba(10,15,22,.72),transparent 68%)}
-.ht{position:relative;z-index:2;max-width:760px}
-.hero h1{font-family:var(--disp);font-weight:300;font-size:clamp(2.6rem,7.4vw,6rem);line-height:1.02;letter-spacing:-.02em;margin:1rem 0 1.4rem}
-.hero h1 em{font-style:italic;color:var(--amber)}
-.lede{max-width:36ch;font-size:1.2rem;color:#c3c6cc;margin:0 0 1.4rem}
+/* riel de fases */
 
-section.s{padding:clamp(40px,7vw,84px) 0;border-top:1px solid var(--line)}
-.sh{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:start;margin-bottom:clamp(22px,3.4vw,40px)}
-.sh .mono b{display:block;font-family:var(--disp);font-weight:300;font-size:1.7rem;letter-spacing:0;color:var(--amber);line-height:1.1;margin-bottom:.25rem}
-.sh h2{font-family:var(--disp);font-weight:300;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.1;margin:0;letter-spacing:-.01em}
-.sh p{grid-column:2;margin:.2rem 0 0;color:var(--muted);max-width:52ch}
-.row{display:grid;grid-template-columns:90px 1fr auto;gap:12px 24px;padding:22px 0 22px 0;border-top:1px solid var(--line);align-items:baseline;transition:padding-left .5s ease,border-color .5s}
-.row:hover{padding-left:12px;border-top-color:var(--amber)}
-.row h3{font-weight:400;font-size:1.4rem;margin:0;line-height:1.25}
-.row p{margin:.35rem 0 0;color:#aeb3bb;max-width:58ch;font-size:1rem}
-.row p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:1px;text-underline-offset:3px;transition:color .3s}
+/* portada */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:130px var(--pad) clamp(64px,10vh,120px)}
+.hero-bg{position:absolute;inset:0;z-index:-1}
+.hero-in{position:relative;max-width:min(1180px,94vw)}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--amber);letter-spacing:.18em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px var(--amber);animation:blink 2.6s ease-in-out infinite;flex:none}
+@keyframes blink{50%{opacity:.35}}
+.hero h1{font-family:var(--disp);font-weight:300;font-size:clamp(3.3rem,10.4vw,11.6rem);line-height:.9;letter-spacing:-.045em;margin:.22em 0 .32em;font-variation-settings:"opsz" 144,"SOFT" 30;text-shadow:0 6px 50px rgba(0,0,0,.45)}
+.hero h1 em{font-style:italic;color:var(--amber)}
+.hero .desc{max-width:42ch;font-size:clamp(1.05rem,1.5vw,1.38rem);color:#dedcd5;margin:0}
+.actions{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:clamp(22px,3vw,40px)}
+.btn{border-radius:999px;display:inline-flex;align-items:center;gap:22px;text-decoration:none;background:var(--amber);color:#0a0f16;padding:16px 20px;font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .3s;border:0}
+.btn:hover{background:var(--amber2)}
+.lnk{font:400 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(233,230,220,.5);padding-bottom:8px;transition:color .3s,border-color .3s;background:none;border-top:0;border-left:0;border-right:0}
+.lnk:hover{color:var(--amber);border-color:var(--amber)}
+.scroll-hint{position:absolute;right:var(--pad);bottom:clamp(64px,10vh,120px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.scroll-hint span{writing-mode:vertical-rl;color:var(--amber)}
+.scroll-hint i{display:block;width:1px;height:72px;background:linear-gradient(var(--amber),transparent);animation:drip 2.4s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* texto cinético */
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .05em .16em;margin:0 -.05em -.16em}
+.split .c{display:inline-block;will-change:transform}
+.js .rv{opacity:0;transform:translateY(30px)}
+
+
+/* secciones */
+.sec{position:relative;padding:clamp(90px,12vw,180px) 0 clamp(40px,6vw,90px)}
+.sh{position:relative;display:grid;grid-template-columns:minmax(110px,200px) minmax(0,1fr);gap:14px 26px;align-items:end;margin-bottom:clamp(36px,5vw,80px);padding-top:30px}
+.sh .rule{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:left}
+.sh .num{display:flex;flex-direction:column;gap:10px;align-self:start}
+.sh .num b{font-family:var(--disp);font-weight:300;font-size:2rem;color:var(--amber);line-height:1}
+.sh .num svg{width:58px;height:58px;overflow:visible;filter:drop-shadow(0 0 14px rgba(227,184,102,.25))}
+.sh .num .mono{color:var(--amber);font-size:.66rem}
+.sh h2{font-family:var(--disp);font-weight:300;font-size:clamp(3rem,8.4vw,8.8rem);line-height:.94;letter-spacing:-.04em;margin:0;font-variation-settings:"opsz" 144,"SOFT" 30}
+.sh p{grid-column:2;margin:0;color:var(--muted);max-width:52ch;font-size:clamp(1rem,1.3vw,1.2rem)}
+
+/* escenarios fijos */
+.pin{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hint{position:absolute;right:var(--pad);top:clamp(84px,12vh,120px);color:var(--amber);display:flex;align-items:center;gap:10px}
+.hint::before{content:"";width:28px;height:1px;background:var(--amber)}
+.anchor{position:absolute}
+
+/* El Sauce */
+.sauce{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(90px,11vw,170px) 0 clamp(50px,6vw,90px)}
+.sauce .kick{color:#edc47d;letter-spacing:.2em}
+.sauce-arc{display:block;width:120px;height:62px;margin-bottom:22px;overflow:visible}
+.sauce-arc path{fill:none;stroke-width:1.4}
+.sauce-title{font-family:var(--disp);font-weight:300;font-style:italic;font-size:clamp(4.2rem,11vw,12rem);line-height:.86;letter-spacing:-.05em;color:var(--amber2);margin:.12em 0 .26em;font-variation-settings:"opsz" 144,"SOFT" 60,"WONK" 1}
+.sauce p{font-size:clamp(1.15rem,1.8vw,1.55rem);line-height:1.45;color:#f0e6d4;max-width:30ch;margin:0}
+.sauce-media{position:relative;width:100%;aspect-ratio:4/3;border-radius:22px}
+.sauce-media .corner{position:absolute;width:22px;height:22px;border-color:var(--amber);border-style:solid;opacity:.8}
+.corner.tl{left:-10px;top:-10px;border-width:1px 0 0 1px;border-top-left-radius:30px}.corner.br{right:-10px;bottom:-10px;border-width:0 1px 1px 0;border-bottom-right-radius:30px}
+.sauce-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(169,130,76,.45);padding-top:16px}
+.sauce-foot a{color:var(--amber);text-decoration:none;border-bottom:1px solid #a9824c}
+
+/* Literatura */
+.book-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:start}
+.book-intro h3{font-family:var(--disp);font-weight:300;font-size:clamp(2.9rem,6.2vw,6.6rem);line-height:.96;letter-spacing:-.04em;margin:14px 0 28px;font-variation-settings:"opsz" 144,"SOFT" 30}
+.book-intro h3 em{font-style:italic;color:var(--amber)}
+.book-intro .mono.amber{letter-spacing:.16em}
+.book-intro p{font-size:clamp(1.03rem,1.4vw,1.22rem);line-height:1.68;color:#cac9c2;margin:0 0 16px;max-width:56ch}
+.credits{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:4px}
+.credits p{margin:0;font-size:1rem}
+.credits strong{font-weight:400;color:var(--ink)}
+.credits .pub{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-top:8px}
+.book-pin{height:430vh}
+.book-anchor{left:6%;right:6%;top:13%;bottom:24%}
+.hud{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,4vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:18px 30px;flex-wrap:wrap}
+.hud h4{font-family:var(--disp);font-weight:300;font-size:clamp(1.5rem,2.6vw,2.4rem);margin:0 0 6px;line-height:1.1}
+.hud p{margin:0;color:var(--muted);font-size:.92rem;max-width:44ch}
+.ticks{display:flex;gap:16px}
+.ticks span{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;color:var(--muted);transition:color .4s;display:flex;flex-direction:column;gap:8px}
+.ticks span::after{content:"";height:1px;width:clamp(34px,4vw,54px);background:var(--line);transition:background .4s}
+.ticks span.on{color:var(--amber)}.ticks span.on::after{background:var(--amber)}
+.trailer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,64px);align-items:center;margin:clamp(40px,7vw,110px) 0 clamp(30px,5vw,70px)}
+.vbox{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#000;padding:0}
+.vbox video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s var(--ease),filter .6s;filter:saturate(.8) brightness(.85)}
+.vbox:hover video{transform:scale(1.04);filter:none}
+.playtag{position:absolute;border-radius:999px;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;background:rgba(10,15,22,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(227,184,102,.6);padding:10px 14px;font:500 .66rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.playtag::before{content:"";width:0;height:0;border-left:8px solid var(--amber);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.trailer h4{font-family:var(--disp);font-weight:300;font-size:clamp(1.6rem,3vw,2.6rem);margin:10px 0;line-height:1.1}
+.trailer p{color:var(--muted);max-width:46ch;margin:0}
+.rows{margin-top:clamp(20px,4vw,60px)}
+.row{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px 28px;padding:28px 0;border-top:1px solid var(--line);align-items:baseline;transition:padding-left .7s var(--ease)}
+.row::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease)}
+.row:hover{padding-left:18px}.row:hover::before{transform:scaleX(1)}
+.row h3{font-family:var(--disp);font-weight:300;font-size:clamp(1.6rem,3vw,2.7rem);margin:0;line-height:1.08;letter-spacing:-.02em}
+.row p{margin:.6rem 0 0;color:#aeb3bb;max-width:64ch;font-size:1rem}
+.row p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:3px}
 .row p a:hover{color:var(--amber)}
 .row .r{text-align:right}
-.row a.go,.credit a{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--amber);border-bottom:1px solid var(--amber)}
-.wf{display:flex;align-items:center;gap:2px;height:34px;margin-top:.8rem}
-.wf i{display:block;width:2px;background:var(--ink);opacity:.4;height:var(--h)}
-.row:hover .wf i{background:var(--amber);opacity:1;animation:pulse 1.8s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes pulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.42)}}
-.feat{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(14px,3vw,36px);margin-bottom:clamp(24px,4vw,48px);align-items:start}
-.frm{aspect-ratio:3/4;background:#000;overflow:hidden;border:1px solid var(--line)}
-.frm video{display:block;width:100%;height:100%;object-fit:cover}
-.colg img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line)}
-.feat figcaption,.il figcaption{margin-top:.6rem}
-figure{margin:0}
-.stroma{margin:0 0 clamp(20px,3vw,36px)}
-.fuse{--m:url(assets/images/imagen1.png);width:min(100%,520px);aspect-ratio:870/607;background-image:url(assets/images/imagen2.jpg);background-size:150%;background-position:0% 50%;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;animation:fusedrift 34s ease-in-out infinite alternate}
-@keyframes fusedrift{from{background-position:0% 40%}to{background-position:100% 60%}}
-.il{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(10px,1.6vw,20px);align-items:start}
-.ilc{display:flex;flex-direction:column;gap:clamp(10px,1.6vw,20px)}
-.il img{display:block;width:100%;height:auto;border:1px solid var(--line)}
-.vfeat{margin-bottom:clamp(24px,4vw,48px)}
-.vfrm{aspect-ratio:16/9;background:#000;border:1px solid var(--line);overflow:hidden}
-.vfrm video{display:block;width:100%;height:100%;object-fit:contain}
-.vfeat figcaption{margin-top:.6rem}
-.credit{margin-top:1.6rem}
-.about p{font-family:var(--disp);font-size:clamp(1.2rem,2.4vw,1.65rem);font-weight:300;line-height:1.5;max-width:46ch;margin:0 0 0 182px}
-#con{background:linear-gradient(180deg,transparent,rgba(227,184,102,.08))}
-.contact a.big{display:inline-block;font-family:var(--disp);font-size:clamp(1.6rem,4.6vw,3.2rem);font-weight:300;text-decoration:none;color:var(--amber);border-bottom:1px solid var(--amber);margin:.5rem 0 1.6rem;word-break:break-all}
-.links{display:flex;flex-wrap:wrap;gap:8px 26px}
-.links a{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .3s}
+.go{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--amber);border-bottom:1px solid var(--amber)}
+
+/* Música */
+.vinyl-pin{height:380vh}
+.vinyl-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(40%,520px);z-index:2;translate:0 calc(var(--cf,0)*-60px);opacity:calc(1 - var(--cf,0));filter:blur(calc(var(--cf,0)*8px))}
+/* reproductor: el sonido sale del disco */
+.vplayer{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(40%,520px);z-index:3;perspective:1400px}
+.vp-head .mono{color:var(--amber);letter-spacing:.17em;display:block;translate:0 calc((1 - var(--h1,1))*24px);opacity:var(--h1,1)}
+.vp-head h4{font-family:var(--disp);font-weight:300;font-size:clamp(2.2rem,3.8vw,3.6rem);letter-spacing:-.02em;margin:10px 0 24px;line-height:1;translate:0 calc((1 - var(--h2,1))*34px);opacity:var(--h2,1)}
+.vp-frame{position:relative;border-radius:26px;padding:1.5px;background:conic-gradient(from var(--ang,0deg),#e3b866,#eb5e2a 25%,#0d77c3 55%,#7fb4e6 70%,#e3b866);box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 calc(20px + var(--glow,0)*70px) rgba(227,184,102,calc(.08 + var(--glow,0)*.3));transform-style:preserve-3d;will-change:transform}
+.vp-frame::after{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(227,184,102,.16),transparent);z-index:-1;pointer-events:none;opacity:var(--glow,0)}
+.vp-frame iframe{display:block;width:100%;height:352px;border:0;border-radius:24.5px;background:#121212}
+.vinyl-copy .mono{color:var(--amber);letter-spacing:.17em}
+.vinyl-copy h3{margin:16px 0 22px;line-height:0}
+.vinyl-copy h3 img{width:min(100%,430px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.vinyl-copy p{font-size:clamp(1rem,1.3vw,1.18rem);max-width:40ch;color:#c6ccd3;margin:0 0 26px;line-height:1.6}
+.vlinks{display:flex;gap:12px 26px;flex-wrap:wrap}
+.vlinks a{font:400 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--amber);border-bottom:1px solid rgba(227,184,102,.65);padding:8px 0}
+.vlinks a:hover{color:#fff}
+.vinyl-anchor{left:44%;right:2%;top:10%;bottom:10%}
+
+/* Ilustración */
+.art-pin{height:520vh}
+.art-cap{position:absolute;left:var(--pad);bottom:clamp(22px,4.5vh,48px);display:flex;align-items:flex-end;gap:22px}
+.art-cap .n{font-family:var(--disp);font-weight:200;font-size:clamp(3rem,6vw,6rem);line-height:.85;color:var(--amber);font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 144,"SOFT" 100}
+.art-cap .t{padding-bottom:6px}
+.art-cap .t .mono{display:block}
+.art-cap .t b{display:block;font-family:var(--disp);font-weight:300;font-size:clamp(1.1rem,1.7vw,1.6rem);line-height:1.2;margin-top:6px}
+.art-credit{position:absolute;right:var(--pad);bottom:clamp(22px,4.5vh,48px);text-align:right}
+.art-credit a{color:var(--amber);text-decoration:none;border-bottom:1px solid var(--amber)}
+.art-fallback{display:none}
+
+/* Animación */
+.lav-pin{height:270vh}
+.lav-copy{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:min(38%,500px);z-index:2}
+.lav-copy h3{font-family:var(--disp);font-weight:300;font-size:clamp(3.2rem,7vw,7.6rem);line-height:.92;letter-spacing:-.04em;margin:14px 0 18px}
+.lav-copy p{color:#c6ccd3;max-width:38ch;margin:0 0 24px}
+.lav-anchor{left:42%;right:3%;top:10%;bottom:8%}
+.cic{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(22px,4vw,60px);align-items:end;margin:clamp(70px,10vw,150px) 0}
+.cic-frame{position:relative;width:100%;aspect-ratio:16/9;display:block;border:0;padding:0;background:none;border-radius:22px}
+.cic-frame .playtag{z-index:2}
+.cic h3,.lines-copy h3{font-family:var(--disp);font-weight:300;font-size:clamp(2.4rem,5vw,5rem);line-height:.95;letter-spacing:-.03em;margin:12px 0 14px}
+.lines{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(22px,4vw,60px);align-items:center;margin:clamp(40px,8vw,120px) 0}
+.lines figure{margin:0}
+.lines canvas{display:block;width:100%;aspect-ratio:4/3;background:#0a0f16;border:1px solid var(--line);border-radius:22px}
+.lines figcaption{margin-top:.7rem}
+.lines-copy p{color:#c6ccd3;margin:0}
+
+/* Sobre mí */
+.about{display:grid;grid-template-columns:minmax(110px,200px) minmax(0,1fr);gap:26px}
+.about p{grid-column:2;font-family:var(--disp);font-weight:300;font-size:clamp(1.65rem,3.3vw,3.3rem);line-height:1.22;letter-spacing:-.015em;max-width:24ch;margin:0;font-variation-settings:"opsz" 144,"SOFT" 50}
+.about .wd{display:inline}
+
+/* Contacto */
+#con{padding-bottom:0}
+.big{display:inline-block;font-family:var(--disp);font-weight:300;font-size:clamp(1.5rem,5.4vw,6rem);letter-spacing:-.03em;text-decoration:none;color:var(--amber);margin:.1em 0 .7em;overflow-wrap:anywhere;line-height:1.05;font-variation-settings:"opsz" 144,"SOFT" 30}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px}
+.links a{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .3s;display:inline-flex;align-items:center;min-height:34px}
 .links a:hover{color:var(--amber)}
+.links a.yt{color:var(--amber)}
+.visit{margin-top:clamp(60px,9vw,130px);border-top:1px solid var(--line);padding:clamp(30px,5vw,60px) 16px;text-align:center;display:grid;justify-items:center;gap:10px}
+.visit svg{width:27px;height:27px;color:var(--amber)}
+.visit .vn{font-family:var(--disp);font-weight:300;font-size:clamp(2.5rem,6vw,4.2rem);line-height:1.2;letter-spacing:.12em;color:var(--amber);font-variant-numeric:tabular-nums}
+.visit .mono{color:var(--amber)}
+.visit p{margin:0;color:var(--muted);font-style:italic}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.rv{opacity:0;transform:translateY(14px);transition:opacity 1.3s ease,transform 1.3s ease}
-.rv.in{opacity:1;transform:none}
-.prog{position:fixed;left:0;top:calc(env(safe-area-inset-top,0px) + 60px);height:1px;width:100%;background:var(--amber,var(--accent));transform:scaleX(0);transform-origin:0 50%;z-index:26;pointer-events:none}
-.gsap .rv{opacity:1;transform:none;transition:none}
-.pw{overflow:hidden;border:1px solid var(--line)}
-.il .pw img,.colg .pw img{border:0}
 
-@media (max-width:760px){
- .hero{align-items:flex-end}
- .sh,.row{grid-template-columns:1fr}
+/* reproductor */
+.lb{position:fixed;inset:0;z-index:150;background:rgba(5,8,13,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb video{width:min(92vw,1280px);max-height:78vh;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:22px}
+.lb .x{border-radius:999px;position:absolute;top:calc(18px + env(safe-area-inset-top,0px));right:var(--pad);background:none;border:1px solid var(--line);padding:8px 14px;font:.72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.lb .x:hover{border-color:var(--amber);color:var(--amber)}
+.lb .cap{position:absolute;left:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom,0px));color:var(--amber)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:130;background:#111820;border:1px solid var(--amber);padding:10px 16px;font:.7rem var(--mono);letter-spacing:.06em;color:var(--amber)}
+
+/* sin WebGL */
+.no-gl .stage{position:relative;height:auto;min-height:0;overflow:visible;padding:40px 0}
+.no-gl .book-pin,.no-gl .vinyl-pin,.no-gl .art-pin,.no-gl .lav-pin{height:auto}
+.no-gl .anchor{border-radius:22px;position:relative;inset:auto;display:block;width:min(100%,900px);aspect-ratio:16/10;margin:0 auto 30px;background-size:contain!important}
+.no-gl .vplayer{position:relative;transform:none;left:auto;top:auto;bottom:auto;width:auto;max-width:640px;padding:0 var(--pad);margin:0 auto 40px}
+.no-gl .vinyl-copy,.no-gl .lav-copy{position:relative;transform:none;left:auto;top:auto;width:auto;padding:0 var(--pad);margin-bottom:30px}
+.no-gl .hud,.no-gl .art-cap,.no-gl .art-credit{position:relative;left:auto;right:auto;bottom:auto;padding:0 var(--pad);margin-top:20px}
+.no-gl .art-fallback{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:0 var(--pad)}
+.no-gl .art-fallback img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.no-gl .art-anchor,.no-gl .hint{display:none}
+.no-gl .cic-frame{background-size:cover!important}
+
+@media (max-width:1100px){
+ .vinyl-copy,.lav-copy{width:min(46%,460px)}
+}
+@media (max-width:860px){
+ .mast .wrap{flex-wrap:wrap;gap:6px 14px;padding-block:10px;min-height:0}
+ .brand{flex:1 0 auto}
+ nav{order:3;width:100%;gap:18px;padding-bottom:2px}
+ .hero{padding-top:150px;align-items:flex-end}
+ .scroll-hint{display:none}
+ .sauce{grid-template-columns:1fr}
+ .sauce-media{order:-1}
+ .sh{grid-template-columns:1fr;gap:12px}
+ .sh .num{flex-direction:row;align-items:center;gap:14px}
+ .sh .num svg{width:44px;height:44px}
  .sh p{grid-column:1}
+ .book-intro{grid-template-columns:1fr;gap:6px}
+ .book-anchor{left:2%;right:2%;top:14%;bottom:30%}
+ .vinyl-copy,.lav-copy{top:auto;bottom:5vh;transform:none;width:auto;right:var(--pad)}
+ .vinyl-copy h3 img{width:min(70%,300px)}
+ .vinyl-copy p,.lav-copy p{font-size:.98rem;margin-bottom:16px}
+ .vinyl-anchor,.lav-anchor{left:0;right:0;top:12%;bottom:46%}
+ .vplayer{top:auto;bottom:4vh;transform:none;width:auto;right:var(--pad)}
+ .vp-head h4{font-size:1.9rem;margin:6px 0 14px}
+ .vp-frame iframe{height:352px}
+ .vp-head .mono{display:none}
+ .lav-copy h3{font-size:clamp(2.6rem,12vw,4rem)}
+ .hint{top:auto;bottom:auto;top:96px}
+ .trailer,.cic,.lines{grid-template-columns:1fr}
+ .row{grid-template-columns:1fr;gap:6px}
  .row .r{text-align:left}
- .feat{grid-template-columns:1fr}
- .il{grid-template-columns:1fr 1fr}
- .about p{margin-left:0}
- .ilc:nth-child(2){grid-column:1/-1;order:-1}
- .il img.tall{aspect-ratio:4/5;object-fit:cover;object-position:50% 66%}
- .moon{width:78vw;right:-26vw;top:20vh}
- .brand{font-size:1rem}
+ .about{grid-template-columns:1fr}
+ .about p{grid-column:1}
+ .art-cap{right:var(--pad);bottom:76px}
+ .art-credit{left:var(--pad);right:auto;text-align:left;bottom:22px}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-
-/* PORTADA CINEMATOGRÁFICA — no afecta a las secciones existentes */
-.hero-cinema{isolation:isolate;min-height:min(940px,calc(100svh - 60px));min-height:max(680px,calc(100svh - 60px));display:flex;align-items:center;position:relative;padding:90px clamp(18px,5vw,64px) 135px;overflow:hidden;border-bottom:1px solid var(--line)}
-.cinema-scenes,.cinema-scene,.cinema-grain{position:absolute;inset:0}
-.cinema-scenes{z-index:-2;background:#101722}
-.cinema-scene{overflow:hidden;opacity:0;animation:cinFade 18s infinite}
-.cinema-scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(.72) contrast(1.1) brightness(.7);transform:scale(1.08);animation:cinZoom 18s ease-in-out infinite alternate}
-.cinema-scene-a{animation-delay:-2s}
-.cinema-scene-b{animation-delay:7s}
-.cinema-scene-b img{animation-delay:5s;object-position:center 30%}
-.cinema-scenes:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,16,.94),rgba(5,9,16,.7) 48%,rgba(5,9,16,.08)),linear-gradient(0deg,#0a0f16 0%,rgba(10,15,22,.1) 46%,rgba(10,15,22,.35) 100%);z-index:2}
-.cinema-grain{z-index:3;pointer-events:none;opacity:.12;background-image:url("assets/images/imagen18.svg")}
-.cinema-content{position:relative;z-index:4;max-width:790px;width:100%;margin:0 auto 0 max(0px,calc((100vw - 1170px)/2));padding-bottom:35px}
-.cinema-eyebrow{display:flex;align-items:center;gap:12px;color:var(--amber);letter-spacing:.16em}
-.cinema-dot{width:7px;height:7px;background:var(--amber);border-radius:50%;box-shadow:0 0 15px var(--amber)}
-.hero-cinema h1{font-size:clamp(3rem,8vw,7.6rem);line-height:.99;max-width:10.5ch;margin:24px 0 25px;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 5px 40px rgba(0,0,0,.5)}
-.hero-cinema h1 em{color:var(--amber)}
-.cinema-desc{font-size:clamp(1.05rem,2vw,1.4rem);color:#e2e0dc;max-width:42ch;line-height:1.5}
-.cinema-actions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:34px}
-.cinema-button{display:inline-flex;align-items:center;gap:24px;text-decoration:none;background:var(--amber);color:#0a0f16;padding:15px 19px;font:400 .73rem var(--mono);text-transform:uppercase;letter-spacing:.075em;transition:transform .25s,background .25s}
-.cinema-button:hover{transform:translateY(-3px);background:#f4d392}
-.cinema-link{font:.72rem var(--mono);color:#ece9e1;text-decoration:none;text-transform:uppercase;letter-spacing:.075em;border-bottom:1px solid rgba(233,230,220,.5);padding-bottom:8px}
-.cinema-link:hover{color:var(--amber);border-color:var(--amber)}
-.cinema-reel{position:absolute;z-index:5;right:clamp(18px,4vw,65px);bottom:36px;display:flex;gap:12px;max-width:560px}
-.cinema-mini{position:relative;display:flex;align-items:center;gap:10px;width:240px;min-height:76px;padding:9px;background:rgba(10,15,22,.78);backdrop-filter:blur(10px);border:1px solid rgba(233,230,220,.22);text-decoration:none;transition:transform .25s,border-color .25s}
-.cinema-mini:hover{transform:translateY(-4px);border-color:var(--amber)}
-.cinema-mini img{width:60px;height:58px;object-fit:cover;flex-shrink:0}
-.cinema-mini span:nth-of-type(1){display:flex;flex-direction:column;gap:3px;min-width:0}
-.cinema-mini small{font:400 .52rem var(--mono);letter-spacing:.04em;color:var(--amber)}
-.cinema-mini strong{font:400 1.17rem var(--disp)}
-.cinema-mini>span:last-child{margin-left:auto;color:var(--amber)}
-.cinema-index{position:absolute;z-index:5;left:clamp(18px,5vw,64px);bottom:52px;display:flex;gap:18px;font-size:.63rem;color:#c6c8c9}
-@keyframes cinFade{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
-@keyframes cinZoom{from{transform:scale(1.06)}to{transform:scale(1.22)}}
-@media(max-width:900px){.hero-cinema{min-height:760px;padding:100px 24px 180px}.cinema-content{margin:0}.cinema-scenes:after{background:linear-gradient(90deg,rgba(5,9,16,.86),rgba(5,9,16,.42)),linear-gradient(0deg,#0a0f16,transparent 70%)}.cinema-reel{left:24px;right:24px;bottom:26px;max-width:none}.cinema-mini{flex:1;min-width:0}.cinema-index{display:none}}
-@media(max-width:520px){.hero-cinema{min-height:760px;padding:90px 20px 175px;align-items:flex-start}.hero-cinema h1{font-size:clamp(3rem,14vw,4.6rem);margin-top:30px}.cinema-actions{gap:20px}.cinema-reel{left:12px;right:12px;gap:8px}.cinema-mini{padding:6px;min-height:66px}.cinema-mini img{width:42px;height:51px}.cinema-mini small{font-size:.44rem}.cinema-mini strong{font-size:1rem}}
-@media(prefers-reduced-motion:reduce){.cinema-scene,.cinema-scene img{animation:none!important}.cinema-scene-a{opacity:1}.cinema-scene-b{opacity:0}}
-
-
-/* Identidad artística de portada · v4 */
-.cinema-content{max-width:860px}
-.cinema-eyebrow{font-size:.68rem;letter-spacing:.18em;text-shadow:0 2px 18px rgba(0,0,0,.7)}
-.hero-cinema h1{max-width:12.8ch;font-size:clamp(3.1rem,7.1vw,7rem);line-height:1.035;letter-spacing:-.045em;font-weight:300}
-.hero-cinema h1 em{font-weight:300;white-space:normal}
-.cinema-desc{max-width:47ch;line-height:1.55}
-@media(max-width:520px){.cinema-eyebrow{font-size:.58rem;letter-spacing:.09em}.hero-cinema h1{font-size:clamp(2.65rem,12vw,4.6rem);max-width:12ch}}
-
-/* Quince cuentos inusuales — sección editorial original */
-.book-section{margin:10px 0 58px;border-top:1px solid var(--line)}
-.book-intro{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(300px,1.18fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(26px,5vw,65px) 0}
-.book-cover{position:relative;margin:0;padding:18px;background:linear-gradient(145deg,#1c1d1b,#080c12);box-shadow:0 18px 60px rgba(0,0,0,.3);border:1px solid rgba(227,184,102,.25)}
-.book-cover img{display:block;width:100%;height:min(570px,56vw);min-height:320px;object-fit:cover;object-position:50% 45%;filter:contrast(1.05)}
-.book-cover figcaption{padding:12px 2px 0}
-.book-copy .mono{color:var(--amber)}
-.book-copy h3{font-family:var(--disp);font-size:clamp(2.5rem,5.3vw,5.1rem);font-weight:300;line-height:1.02;letter-spacing:-.035em;margin:16px 0 24px}
-.book-copy h3 em{font-style:italic;color:var(--amber)}
-.book-copy p{max-width:55ch;font-size:clamp(1.03rem,1.5vw,1.23rem);line-height:1.65;color:#c9c8c2;margin:0 0 16px}
-.book-credits{border-top:1px solid var(--line);padding-top:22px;margin-top:26px;display:grid;gap:5px}
-.book-credits p{margin:0;font-size:.95rem}
-.book-credits strong{font-weight:400;color:var(--ink)}
-.book-credits .book-publisher{font-family:var(--mono);letter-spacing:.06em;font-size:.7rem;color:var(--muted);text-transform:uppercase;margin-top:8px}
-.book-gallery-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:25px 0 18px}
-.book-gallery-head h4{font-family:var(--disp);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:300;margin:0}
-.book-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.book-gallery figure{margin:0;min-width:0}
-.book-gallery img{display:block;width:100%;height:clamp(180px,24vw,310px);object-fit:cover;border:1px solid var(--line);filter:saturate(.85);transition:filter .4s,transform .4s}
-.book-gallery img:hover{filter:saturate(1.05);transform:scale(1.015)}
-.book-gallery figcaption{padding-top:9px;color:var(--muted);font-family:var(--mono);letter-spacing:.07em;font-size:.67rem}
-.book-gallery-credit{font-size:.88rem;color:var(--muted);margin:17px 0 0}
-.book-trailer{display:grid;grid-template-columns:minmax(190px,.6fr) minmax(200px,1fr);gap:26px;align-items:center;margin-top:48px;border-top:1px solid var(--line);padding-top:30px}
-.book-trailer .frm{max-width:370px}
-.book-trailer h4{font-family:var(--disp);font-size:clamp(1.5rem,3vw,2.4rem);font-weight:300;margin:10px 0}
-.book-trailer p{color:var(--muted);max-width:47ch}
-@media(max-width:760px){.book-intro{grid-template-columns:1fr}.book-cover{max-width:450px;margin:auto}.book-cover img{height:510px}.book-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.book-gallery img{height:290px}.book-trailer{grid-template-columns:1fr}.book-trailer .frm{max-width:310px}}
-@media(max-width:430px){.book-gallery img{height:205px}.book-cover img{height:440px;min-height:0}.book-gallery-head{display:block}}
-
-
-/* Versión 6 — movimiento cinematográfico para imagen abstracta aportada por el autor */
-.hero-cinema .cinema-scene-a{
-  opacity:1!important;
-  animation:none!important;
-}
-.hero-cinema .cinema-scene-b{
-  display:none!important;
-}
-.hero-cinema .cinema-scene-a img{
-  width:108%;
-  height:108%;
-  margin:-4%;
-  object-fit:cover;
-  object-position:center;
-  filter:saturate(1.08) contrast(1.07) brightness(.86);
-  transform-origin:52% 47%;
-  animation:abstractCurrent 27s ease-in-out infinite alternate!important;
-  will-change:transform;
-}
-.hero-cinema .cinema-scenes:after{
-  background:
-    linear-gradient(90deg,rgba(5,9,16,.90),rgba(5,9,16,.62) 43%,rgba(5,9,16,.12) 86%),
-    linear-gradient(0deg,#0a0f16 0%,rgba(10,15,22,.02) 45%,rgba(10,15,22,.24) 100%);
-}
-@keyframes abstractCurrent {
-  0%   {transform:scale(1.06) translate3d(-1.6%,1.0%,0) rotate(-.4deg)}
-  35%  {transform:scale(1.16) translate3d(1.4%,-1.1%,0) rotate(.45deg)}
-  70%  {transform:scale(1.12) translate3d(-.7%,-1.9%,0) rotate(-.25deg)}
-  100% {transform:scale(1.23) translate3d(1.8%,.9%,0) rotate(.35deg)}
-}
-@media (max-width:900px){
- .hero-cinema .cinema-scenes:after{
-   background:linear-gradient(90deg,rgba(5,9,16,.87),rgba(5,9,16,.46)),
-              linear-gradient(0deg,#0a0f16,transparent 80%);
- }
+@media (max-width:520px){
+ .hud{gap:12px}
+ .hud p{display:none}
+ .ticks{gap:10px}
 }
 @media (prefers-reduced-motion:reduce){
- .hero-cinema .cinema-scene-a img{animation:none!important;transform:scale(1.06);will-change:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js .rv{opacity:1;transform:none}
 }
 
+/* V19 · Libro de visitas integrado en la experiencia 3D */
+.guestbook{position:relative;isolation:isolate;margin-top:clamp(65px,10vw,140px);padding:clamp(38px,6vw,80px) clamp(0px,2vw,24px) 12px;border-top:1px solid var(--line);text-align:center;min-width:0;background:radial-gradient(ellipse at 50% 0,rgba(227,184,102,.07),transparent 65%);scroll-margin-top:110px}
+.guestbook-intro{max-width:720px;margin:0 auto 24px}
+.guestbook-intro h2{font-family:var(--disp);font-weight:300;font-style:italic;font-size:clamp(2.6rem,6.5vw,5.2rem);color:var(--amber);line-height:1.05;margin:14px 0 18px}
+.guestbook-intro p{color:var(--ink);margin:0 auto;max-width:48ch}
+.guestbook-frame{display:block;width:100%;max-width:900px;height:540px;margin:24px auto 0;border:1px solid rgba(227,184,102,.35);border-radius:22px;background:var(--bg);color-scheme:dark}
+.guestbook-open{justify-content:center;max-width:100%;white-space:normal;text-align:center;margin:4px auto;line-height:1.5}
+.guestbook-note{color:var(--muted);font-size:.95rem;margin:14px auto 0;max-width:60ch}
+.guestbook [lang=en],.guestbook-nav [lang=en]{display:none}
+html[data-lang=en] .guestbook [lang=es],html[data-lang=en] .guestbook-nav [lang=es]{display:none}
+html[data-lang=en] .guestbook [lang=en],html[data-lang=en] .guestbook-nav [lang=en]{display:inline}
+.guestbook+.visit{margin-top:clamp(35px,5vw,70px)}
+.visit .vn{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:760px){.guestbook-frame{height:650px;border-radius:14px}.guestbook{padding-inline:0}}
 
-.lavadora-preview-note{font-size:.85rem;color:var(--muted);margin:12px 0 0;line-height:1.5}
-
-/* v11 — Sistema adaptativo de portada, navegación, galerías y multimedia. */
-html{scroll-padding-top:90px}
-img,svg,video{max-width:100%}
-.wrap{width:min(100%,1440px);max-width:1440px;padding-inline:clamp(20px,4.5vw,80px)}
-.mast .wrap{height:auto;min-height:68px;padding-block:11px;flex-wrap:wrap}
-.mast nav{max-width:100%;gap:clamp(11px,1.65vw,24px);min-width:0}
-.mast nav a{font-size:clamp(.59rem,.7vw,.75rem)}
-.brand{font-size:clamp(1rem,1.2vw,1.35rem)}
-.hero-cinema{
-  min-height:clamp(660px,83svh,980px);
-  padding:clamp(98px,10vw,144px) clamp(8px,1.8vw,28px) clamp(155px,13vw,205px);
-  align-items:center;
-}
-.cinema-content{width:min(100%,920px);max-width:920px;margin:0 auto 0 0;padding:0;min-width:0}
-.hero-cinema h1{
- font-size:clamp(3.5rem,6vw,7.2rem);
- max-width:12.5ch;
- margin:clamp(16px,2vw,32px) 0 clamp(16px,2vw,28px);
- line-height:1.04;
- overflow-wrap:normal;
-}
-.cinema-desc{max-width:43ch;font-size:clamp(1.08rem,1.55vw,1.42rem);line-height:1.55}
-.cinema-actions{margin-top:clamp(22px,2.8vw,43px)}
-.cinema-index{display:none}
-.cinema-reel{right:clamp(18px,3vw,48px);left:auto;bottom:clamp(20px,2vw,36px);max-width:510px;width:min(48%,510px)}
-.cinema-mini{width:auto;flex:1;min-width:0}
-.cinema-mini strong{font-size:clamp(.9rem,1.15vw,1.17rem)}
-.cinema-mini img{width:58px;height:58px}
-.hero-cinema .cinema-scene-a img{object-position:62% 50%}
-.hero-cinema .cinema-scenes:after{
- background:linear-gradient(90deg,rgba(5,9,16,.92) 0%,rgba(5,9,16,.76) 35%,rgba(5,9,16,.23) 76%,rgba(5,9,16,.08) 100%),linear-gradient(0deg,#0a0f16,transparent 45%);
-}
-.sh{grid-template-columns:minmax(115px,170px) minmax(0,1fr)}
-.book-intro{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
-.book-cover img{height:auto;min-height:0;aspect-ratio:3/4;object-fit:cover}
-.book-gallery img{height:auto;aspect-ratio:4/5;object-fit:cover}
-.book-trailer{grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}
-.book-trailer .frm{width:100%;max-width:none;aspect-ratio:16/9}
-.book-trailer .frm video{object-fit:contain}
-.il,.book-gallery{min-width:0}
-.vfrm{max-width:100%;aspect-ratio:16/9}
-.vfeat{width:min(100%,1000px);margin-inline:auto}
-.youtube-contact{color:var(--amber)!important}
-.youtube-nav{color:var(--amber)!important}
-.links a{display:inline-flex;align-items:center;min-height:32px}
-@media (min-width:1600px){
- .hero-cinema{min-height:810px}
- .hero-cinema h1{font-size:7.2rem}
-}
-@media (min-width:761px) and (max-width:1190px){
- .mast .wrap{gap:10px}
- .mast nav{gap:12px}
- .hero-cinema{min-height:720px;padding-bottom:185px}
- .hero-cinema h1{font-size:clamp(3.7rem,6.5vw,6.5rem)}
- .cinema-reel{width:min(57%,470px)}
- .book-copy h3{font-size:clamp(2.6rem,4.4vw,4rem)}
-}
-@media (max-width:760px){
- html{scroll-padding-top:115px}
- .mast .wrap{align-items:center;gap:8px;min-height:65px}
- .mast .brand{flex:1 0 100%}
- .mast nav{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;gap:18px}
- .mast nav a{font-size:.64rem}
- #lang{flex:0 0 auto}
- .hero-cinema{min-height:0;padding:clamp(80px,10vw,110px) 8px 165px;align-items:flex-start}
- .hero-cinema h1{font-size:clamp(2.9rem,10vw,5rem);max-width:12ch}
- .cinema-content{margin:0}
- .cinema-desc{font-size:clamp(1.01rem,3vw,1.2rem);max-width:42ch}
- .cinema-reel{left:8px;right:8px;bottom:17px;max-width:none;width:auto;gap:9px}
- .cinema-mini{padding:7px;min-height:68px}
- .cinema-mini img{width:46px;height:52px}
- .cinema-mini strong{font-size:1.01rem}
- .cinema-mini small{font-size:.46rem}
- .sh{grid-template-columns:1fr}
- .sh p{grid-column:1}
- .book-intro,.book-trailer{grid-template-columns:1fr}
- .book-cover{width:min(100%,490px);max-width:none;margin-inline:auto}
- .book-cover img{height:auto;aspect-ratio:3/4}
- .book-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
- .book-gallery img{height:auto;aspect-ratio:4/5}
- .book-trailer .frm{max-width:560px;aspect-ratio:16/9}
- .about p{margin-left:0}
-}
-@media(max-width:420px){
- .wrap{padding-inline:16px}
- .hero-cinema{padding-bottom:175px}
- .hero-cinema h1{font-size:clamp(2.5rem,11.4vw,3.2rem)}
- .cinema-eyebrow{letter-spacing:.07em;font-size:.55rem}
- .cinema-actions{gap:14px}
- .cinema-button{padding:12px 13px;gap:12px;font-size:.64rem}
- .cinema-link{font-size:.65rem}
- .cinema-mini span:last-child{display:none}
- .cinema-mini img{width:40px;height:48px}
- .cinema-mini strong{font-size:.9rem}
- .book-gallery{gap:8px}
- .book-gallery figcaption{font-size:.6rem}
- .contact a.big{font-size:clamp(1.28rem,6vw,1.7rem)}
-}
-@media (prefers-reduced-motion:reduce){
- .hero-cinema .cinema-scene-a img{animation:none!important;transform:none!important}
-}
-
-
-/* v12: portada sin accesos a las obras; las fichas siguen en Animación. */
-.hero-cinema{padding-bottom:clamp(95px,9vw,135px)!important}
-.cinema-reel{display:none!important}
-@media(max-width:760px){.hero-cinema{padding-bottom:clamp(74px,12vw,110px)!important}}
-
-/* Revelado cinematográfico de portada e ilustraciones, ligado al scroll. */
-.book-gallery figure{overflow:hidden;transform:translateY(0);min-width:0}
-.book-gallery figure img{transform-origin:center;will-change:transform;transition:filter .4s ease}
-.book-cover{overflow:hidden}
-.book-cover img{will-change:transform}
-@media(prefers-reduced-motion:reduce){.stroma-wash,.stroma-wordmark{animation:none!important}.book-gallery figure img,.book-cover img{will-change:auto!important;transform:none!important}}
-
-
-/* v14 — Stroma: presentación editorial compacta, sin bloque vacío ni reproductor gigante */
-#mus{padding-bottom:clamp(44px,6vw,82px)}
-#mus .sh{margin-bottom:clamp(18px,3vw,35px)}
-.stroma-feature{
-  position:relative;isolation:isolate;overflow:hidden;
-  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
-  align-items:center;gap:clamp(18px,4vw,55px);
-  min-height:clamp(250px,30vw,380px);
-  padding:clamp(24px,4.5vw,56px);
-  border:1px solid rgba(233,230,220,.14);
-  background:#0c1420;
-}
-.stroma-feature::before{
-  content:"";position:absolute;z-index:-1;inset:-30%;pointer-events:none;
-  background:radial-gradient(ellipse at 74% 30%,rgba(13,119,195,.34),transparent 35%),
-             radial-gradient(ellipse at 82% 79%,rgba(235,94,42,.26),transparent 34%),
-             radial-gradient(ellipse at 17% 76%,rgba(39,82,126,.14),transparent 43%);
-  filter:blur(34px);opacity:.95;
-}
-.stroma-feature-copy{position:relative;z-index:1}
-.stroma-feature-copy .mono{color:var(--amber);letter-spacing:.17em}
-.stroma-feature-copy h3{font-family:var(--disp);font-weight:300;font-size:clamp(2.8rem,5vw,5.2rem);line-height:1.03;margin:12px 0 18px}
-.stroma-feature-copy p{font-size:clamp(1rem,1.3vw,1.18rem);max-width:42ch;color:#c6ccd3;margin:0 0 26px;line-height:1.6}
-.stroma-feature-links{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap}
-.stroma-feature-links a{font:400 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--amber);border-bottom:1px solid rgba(227,184,102,.65);padding:8px 0;transition:color .2s}
-.stroma-feature-links a:hover{color:#fff}
-.stroma-feature-art{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;padding:clamp(5px,2vw,18px)}
-.stroma-feature-art::before{content:"";position:absolute;inset:5%;z-index:-1;background:url("assets/images/imagen2.jpg") center/cover no-repeat;filter:blur(32px) saturate(1.35);opacity:.25;border-radius:50%;pointer-events:none}
-.stroma-feature-art img{display:block;width:min(100%,530px);height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.43));object-fit:contain}
-#musList[hidden]{display:none!important}
-@media(max-width:760px){.stroma-feature{grid-template-columns:1fr;gap:12px;padding:clamp(22px,5vw,35px)}.stroma-feature-art{max-width:580px;margin:auto}.stroma-feature-copy h3{font-size:clamp(2.8rem,9vw,4.2rem)}}
-@media(prefers-reduced-motion:reduce){.stroma-feature *{animation:none!important}}
-
-
-/* v15 · Fases lunares claras en PC / tablet / móvil */
-.sh > .mono{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
-.sh > .mono b{margin-bottom:0}
-.phase-illustration{
- display:block;width:clamp(64px,6vw,86px);height:clamp(64px,6vw,86px);
- overflow:visible;filter:drop-shadow(0 0 14px rgba(227,184,102,.25));
- flex:none;
-}
-.phase-name{display:block;max-width:145px;color:#e3b866;font-size:.69rem;line-height:1.35;letter-spacing:.07em}
-.moon{
- width:clamp(195px,26vw,365px);height:auto;right:-3vw;top:clamp(116px,17vh,210px);
- opacity:.66;filter:drop-shadow(0 0 40px rgba(227,184,102,.30));
-}
-.moon svg{overflow:visible}
-/* Legibilidad del contacto en pantallas estrechas. */
-.contact a.big{font-size:clamp(1.15rem,3.5vw,2.85rem);max-width:100%;overflow-wrap:anywhere;word-break:normal}
-@media(max-width:900px){
- .moon{right:-56px;top:145px;width:clamp(180px,31vw,270px);opacity:.58}
- .phase-illustration{width:72px;height:72px}
-}
-@media(max-width:760px){
- .sh > .mono{display:grid;grid-template-columns:auto 65px 1fr;align-items:center;gap:10px 13px;margin-bottom:8px}
- .sh > .mono b{font-size:1.6rem;min-width:28px}
- .phase-illustration{width:65px;height:65px}
- .phase-name{font-size:.66rem;max-width:none}
- .moon{width:170px;right:-71px;top:180px;opacity:.43}
- .contact a.big{font-size:clamp(1.05rem,4.6vw,1.65rem)}
-}
-@media(max-width:420px){
- .sh > .mono{grid-template-columns:auto 56px 1fr;gap:8px 11px}
- .phase-illustration{width:56px;height:56px}
- .phase-name{font-size:.62rem}
- .moon{width:145px;right:-76px;top:155px;opacity:.39}
- .contact a.big{font-size:clamp(1.03rem,4.4vw,1.4rem)}
-}
-@media(prefers-reduced-motion:reduce){.moon,.phase-illustration{transition:none!important}}
-
-
-/* El Sauce — noticia editorial, independiente de la portada original */
-.sauce-news{position:relative;margin:clamp(14px,2.5vw,36px) 0 0;border:1px solid #a9824c80;background:#151a20;overflow:hidden;isolation:isolate;box-shadow:0 16px 55px #0005}
-.sauce-banner{display:block;width:100%;height:auto}
-.sauce-layout{display:none;position:relative;min-height:380px;align-items:center;overflow:hidden;background:#252b31}
-.sauce-layout::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111820ed 0%,#111820c9 39%,#11182012 100%),url('assets/images/el-sauce-escena.webp') center/cover;z-index:-1}
-.sauce-copy{padding:clamp(28px,6vw,84px);max-width:680px}
-.sauce-kicker{color:#edc47d;letter-spacing:.19em;font-size:.74rem}
-.sauce-title{font-family:var(--disp);font-size:clamp(3rem,8vw,7rem);font-weight:300;line-height:1;margin:.18em 0;color:#f1cc88;letter-spacing:-.04em}
-.sauce-copy p{font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.45;color:#f4e8d4;max-width:35ch;margin:0}
-.sauce-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px clamp(16px,3vw,32px);border-top:1px solid #a9824c60;background:#111820;color:#e3b866}
-.sauce-footer a{color:#e3b866;text-decoration:none;border-bottom:1px solid #a9824c;font-size:.72rem}
-html[data-lang="en"] .sauce-banner{display:none}
-html[data-lang="en"] .sauce-layout{display:flex}
-@media(max-width:760px){.sauce-banner{display:none}.sauce-layout{display:flex;min-height:0;align-items:flex-end;padding-top:clamp(150px,48vw,290px)}.sauce-layout::before{background:linear-gradient(180deg,transparent 0%,#11182024 28%,#111820f5 76%,#111820 100%),url('assets/images/el-sauce-foto.webp') center top/cover}.sauce-copy{padding:24px 22px 30px}.sauce-title{font-size:clamp(3.2rem,13vw,5.2rem)}.sauce-footer{gap:8px}.sauce-footer .mono{font-size:.64rem}}
-@media(prefers-reduced-motion:no-preference){.sauce-news{animation:sauce-arrive .85s ease-out both}@keyframes sauce-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}}
-
-
-/* v17 — contador público de visitas */
-.visit-counter{border-top:1px solid var(--line);padding:clamp(30px,5vw,58px) 16px;text-align:center;display:grid;justify-items:center;gap:10px;background:radial-gradient(ellipse at center,rgba(227,184,102,.065),transparent 70%)}
-.visit-counter svg{width:27px;height:27px;color:var(--amber)}
-.visit-counter .visit-number{font-family:var(--disp);font-weight:300;font-size:clamp(2.5rem,6vw,4rem);line-height:1.2;letter-spacing:.12em;color:var(--amber);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
-.visit-counter .visit-label{color:var(--amber);text-align:center}
-.visit-counter .visit-note{font-style:italic;color:var(--muted);margin:0;font-size:1rem}
-.visit-counter [lang=en]{display:none}
-html[data-lang=en] .visit-counter [lang=es]{display:none}
-html[data-lang=en] .visit-counter [lang=en]{display:inline}
-
-
-/* v18 — Libro de visitas UltraGuest */
-.guestbook{border-top:1px solid var(--line);padding:clamp(32px,5vw,65px) 0;text-align:center;min-width:0}
-.guestbook-intro{max-width:720px;margin:0 auto 24px;padding:0 12px}
-.guestbook-intro h2{font-family:var(--disp);font-weight:300;font-size:clamp(2rem,5vw,3.6rem);color:var(--amber);margin:12px 0;line-height:1.1}
-.guestbook-intro p{color:var(--ink);margin:12px 0}
-.guestbook-frame{display:block;width:100%;max-width:900px;height:600px;margin:0 auto;border:1px solid rgba(227,184,102,.28);border-radius:6px;background:var(--bg)}
-.guestbook-open{display:inline-block;margin-top:20px;padding:11px 18px;border:1px solid var(--amber);color:var(--amber);text-decoration:none;font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;transition:background .2s,color .2s}
-.guestbook-open:hover,.guestbook-open:focus-visible{background:var(--amber);color:var(--bg)}
-.guestbook .guestbook-note{color:var(--muted);font-size:.95rem;margin:14px 0 0}
-.guestbook [lang=en]{display:none}
-html[data-lang=en] .guestbook [lang=es]{display:none}
-html[data-lang=en] .guestbook [lang=en]{display:inline}
-@media(max-width:760px){.guestbook-frame{height:680px}.guestbook-intro{padding:0 4px}}
 </style>
 </head>
-<body>
-<div class="stars" aria-hidden="true"></div>
-<div class="moon" aria-hidden="true"><svg viewBox="-52 -52 104 104"><circle r="48" fill="#202d3e" stroke="#d8b879" stroke-opacity=".9" stroke-width="1.1"/><path id="moon-lit" fill="#f7e7bf" d=""/><circle r="48" fill="none" stroke="#fff1d2" stroke-opacity=".35" stroke-width=".7"/></svg></div>
+<body class="loading">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" aria-hidden="true"></div>
+<div class="peek" aria-hidden="true"><img alt=""></div>
+
+<div id="loader" aria-hidden="true">
+ <div class="ld">
+  <svg viewBox="-52 -52 104 104"><circle r="48" fill="#141d2a" stroke="#d8b879" stroke-opacity=".6" stroke-width="1.2"/><path id="ld-lit" fill="#f7e7bf" d=""/></svg>
+  <div class="ld-n" id="ld-n">000</div>
+  <div class="mono" data-t="loadLbl">Edición nocturna</div>
+ </div>
+</div>
 
 <header class="mast"><div class="wrap">
- <a class="brand" href="#top">Omar Durán Guerra</a>
+ <a class="brand" href="#top"><svg viewBox="-52 -52 104 104" aria-hidden="true"><circle r="46" fill="#1a2433" stroke="#d8b879" stroke-opacity=".7" stroke-width="4"/><path id="brand-lit" fill="#f7e7bf" d=""/></svg><span>Omar Durán Guerra</span><small id="phase-now"></small></a>
  <nav>
-  <a href="#lit" data-t="nLit"></a><a href="#mus" data-t="nMus"></a><a href="#art" data-t="nArt"></a><a href="#ani" data-t="nAni"></a><a href="#sob" data-t="nSob"></a><a href="#con" data-t="nCon"></a><a class="youtube-nav" href="https://www.youtube.com/channel/UCvqPRjKaXM8nK6IsUoBd4Yw" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube / YouTube channel">YouTube ↗</a>
+  <a href="#lit" data-t="nLit">Literatura</a><a href="#mus" data-t="nMus">Música</a><a href="#art" data-t="nArt">Ilustración</a><a href="#ani" data-t="nAni">Animación</a><a href="#sob" data-t="nSob">Sobre mí</a><a href="#con" data-t="nCon">Contacto</a><a class="guestbook-nav" href="#guestbook"><span lang="es">Comentarios</span><span lang="en">Guestbook</span></a><a class="yt" href="https://www.youtube.com/@AlterLabstudio" target="_blank" rel="noopener noreferrer" aria-label="Canal de YouTube / YouTube channel">YouTube ↗</a>
   <button id="lang" aria-label="Cambiar idioma / Change language">EN</button>
  </nav>
 </div></header>
 
-<div class="wrap" id="top">
- <section class="sauce-news" aria-label="El Sauce">
-  <img class="sauce-banner" src="assets/images/el-sauce-anuncio.webp" width="1672" height="941" fetchpriority="high" alt="El Sauce. Actualmente estoy en pláticas con editoriales para la publicación de mi nuevo libro.">
-  <div class="sauce-layout">
-   <div class="sauce-copy">
-    <div class="sauce-kicker mono" data-t="sauceKicker">NOVEDAD LITERARIA</div>
-    <h2 class="sauce-title">El Sauce</h2>
-    <p data-t="sauceText">Actualmente estoy en pláticas con editoriales para la publicación de mi nuevo libro.</p>
+<main>
+ <!-- PORTADA -->
+ <section id="top" class="hero" aria-label="Portada">
+  <div class="hero-bg" data-fallback="assets/images/imagen3.jpg"></div>
+  <div class="hero-in">
+   <div class="eyebrow mono"><span class="dot"></span><span data-t="cinKicker">OMAR DURÁN GUERRA / PORTAFOLIO CREATIVO</span></div>
+   <h1 data-html data-t="cinTitle" data-kin>Palabra, sonido <em>e imagen.</em></h1>
+   <p class="desc" data-t="cinDesc">Escribo historias, creo música y exploro imágenes en movimiento. Distintos lenguajes para construir un universo propio.</p>
+   <div class="actions">
+    <a class="btn" href="#ani" data-mag><span data-t="cinExplore">Explorar animaciones</span><span aria-hidden="true">↗</span></a>
+    <a class="lnk" href="#lit" data-mag><span data-t="cinRead">Descubrir mis escritos</span> <span aria-hidden="true">↓</span></a>
    </div>
   </div>
-  <div class="sauce-footer"><span class="mono" data-t="sauceStatus">Proyecto en conversaciones editoriales</span><a class="mono" href="#portfolio-cover" data-t="sauceContinue">Explorar portafolio ↓</a></div>
+  <div class="scroll-hint" aria-hidden="true"><span class="mono" data-t="scrollHint">Desplaza</span><i></i></div>
  </section>
 
- <section id="portfolio-cover" class="hero hero-cinema" aria-label="Portada cinematográfica">
-  <div class="cinema-scenes" aria-hidden="true">
-    <div class="cinema-scene cinema-scene-a"><img src="assets/images/imagen3.jpg" alt="" decoding="async"></div>
-    <div class="cinema-scene cinema-scene-b"><img src="assets/images/imagen4.jpg" alt="" decoding="async"></div>
-    <div class="cinema-grain"></div>
+ <!-- EL SAUCE -->
+ <div class="wrap">
+  <section id="sauce" class="sauce" aria-label="El Sauce">
+   <div class="sauce-copy">
+    <svg class="sauce-arc" viewBox="0 0 120 62" aria-hidden="true"><path d="M4 60 A56 56 0 0 1 116 60" stroke="#eb5e2a"/><path d="M12 60 A48 48 0 0 1 108 60" stroke="#e3b866"/><path d="M20 60 A40 40 0 0 1 100 60" stroke="#9fc28a"/><path d="M28 60 A32 32 0 0 1 92 60" stroke="#7fb4e6"/></svg>
+    <div class="kick mono" data-t="sauceKicker">NOVEDAD LITERARIA</div>
+    <h2 class="sauce-title" data-kin>El Sauce</h2>
+    <p data-t="sauceText">Actualmente estoy en pláticas con editoriales para la publicación de mi nuevo libro.</p>
+   </div>
+   <div class="sauce-media anchor-in" data-fallback="assets/images/el-sauce-escena.webp" role="img" aria-label="El Sauce: edificios de departamentos bajo un arco iris"><i class="corner tl"></i><i class="corner br"></i></div>
+   <div class="sauce-foot"><span class="mono amber" data-t="sauceStatus">Proyecto en conversaciones editoriales</span><a class="mono" href="#lit" data-t="sauceContinue">Explorar portafolio ↓</a></div>
+  </section>
+ </div>
+
+ <!-- I · LITERATURA -->
+ <section class="sec" id="lit" data-sec>
+  <div class="wrap">
+   <div class="sh"><i class="rule"></i><div class="num"><b>I</b><span data-moon="0"></span><span class="mono" data-t="ph1">Luna nueva</span></div><h2 data-t="tLit" data-kin>Literatura</h2><p data-t="pLit">Cuentos, textos largos y un libro.</p></div>
+   <div class="book-intro">
+    <div>
+     <span class="mono amber" data-t="bookEyebrow">OBRA PUBLICADA / 15 RELATOS</span>
+     <h3 data-kin>Quince cuentos <em>inusuales</em></h3>
+     <div class="credits rv">
+      <p><span data-t="bookAuthor">Textos</span> · <strong>Omar Durán Guerra</strong></p>
+      <p><span data-t="bookIllustrations">Ilustraciones</span> · <strong>Boli Nolasco</strong></p>
+      <p class="pub">Editorial Gato Blanco · 2021</p>
+     </div>
+    </div>
+    <div class="rv">
+     <p data-t="bookText1">Una colección de relatos donde lo cotidiano se abre a lo extraño, lo íntimo, lo absurdo y lo inquietante. A través de personajes y situaciones que tensionan la realidad, el libro explora distintas formas de lo inusual: aquello que sorprende, descoloca o revela una grieta en la experiencia ordinaria.</p>
+     <p data-t="bookText2">Las ilustraciones de Boli Nolasco amplían este universo narrativo con una fuerza visual que acompaña, interpreta y prolonga el clima de los cuentos.</p>
+    </div>
+   </div>
   </div>
-  <div class="cinema-content">
-    <div class="cinema-eyebrow mono"><span class="cinema-dot"></span><span data-t="cinKicker">OMAR DURÁN GUERRA / PORTAFOLIO CREATIVO</span></div>
-    <h1 data-html data-t="cinTitle">Palabra, sonido <em>e imagen.</em></h1>
-    <p class="cinema-desc" data-t="cinDesc">Escribo historias, creo música y exploro imágenes en movimiento. Distintos lenguajes para construir un universo propio.</p>
-    <div class="cinema-actions">
-      <a class="cinema-button" href="#ani"><span data-t="cinExplore">Explorar animaciones</span><span aria-hidden="true">↗</span></a>
-      <a class="cinema-link" href="#lit"><span data-t="cinRead">Descubrir mis escritos</span><span aria-hidden="true">↓</span></a>
+  <div class="pin book-pin" id="libro-quince-cuentos">
+   <div class="stage">
+    <div class="hint mono" data-t="hintBook">Desplaza para abrir el libro</div>
+    <div class="anchor book-anchor" data-fallback="assets/images/imagen5.jpg" role="img" aria-label="Quince cuentos inusuales: libro con la portada y cuatro ilustraciones de Boli Nolasco (niño de ojos rojos, hombre en camiseta blanca, rata sobre una lavadora, retrato de expresión intensa)"></div>
+    <div class="hud">
+     <div><h4 data-t="bookGalleryTitle">Un universo ilustrado</h4><p data-t="bookCreditFoot">Ilustraciones originales de Boli Nolasco para Quince cuentos inusuales.</p></div>
+     <div class="ticks" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+     <span class="mono" data-t="bookGalleryMeta">CUATRO MIRADAS A LOS RELATOS</span>
     </div>
+   </div>
   </div>
-  <div class="cinema-index mono">01 / 01 <span data-t="cinCaption">FOTOGRAMAS DE OBRAS ANIMADAS</span></div>
-</section>
-
- <section class="s rv" id="lit">
-  <div class="sh"><span class="mono"><b>I</b><svg class="phase-illustration" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle cx="48" cy="48" r="43" fill="none" stroke="#b99457" stroke-opacity=".42" stroke-width=".8" stroke-dasharray="2.5 5.5"/><circle cx="48" cy="48" r="37" fill="#202d3e" stroke="#b9a27c" stroke-opacity=".8" stroke-width="1.5"/><path transform="translate(48 48)" d="M 0.00,-37.00 L 10.57,-35.46 L 14.79,-33.92 L 17.91,-32.38 L 20.45,-30.83 L 22.61,-29.29 L 24.47,-27.75 L 26.12,-26.21 L 27.58,-24.67 L 28.88,-23.12 L 30.05,-21.58 L 31.10,-20.04 L 32.04,-18.50 L 32.88,-16.96 L 33.64,-15.42 L 34.30,-13.88 L 34.88,-12.33 L 35.39,-10.79 L 35.83,-9.25 L 36.19,-7.71 L 36.48,-6.17 L 36.71,-4.62 L 36.87,-3.08 L 36.97,-1.54 L 37.00,0.00 L 36.97,1.54 L 36.87,3.08 L 36.71,4.62 L 36.48,6.17 L 36.19,7.71 L 35.83,9.25 L 35.39,10.79 L 34.88,12.33 L 34.30,13.88 L 33.64,15.42 L 32.88,16.96 L 32.04,18.50 L 31.10,20.04 L 30.05,21.58 L 28.88,23.12 L 27.58,24.67 L 26.12,26.21 L 24.47,27.75 L 22.61,29.29 L 20.45,30.83 L 17.91,32.38 L 14.79,33.92 L 10.57,35.46 L 0.00,37.00 L 0.00,37.00 L 10.57,35.46 L 14.79,33.92 L 17.91,32.38 L 20.45,30.83 L 22.61,29.29 L 24.47,27.75 L 26.12,26.21 L 27.58,24.67 L 28.88,23.12 L 30.05,21.58 L 31.10,20.04 L 32.04,18.50 L 32.88,16.96 L 33.64,15.42 L 34.30,13.88 L 34.88,12.33 L 35.39,10.79 L 35.83,9.25 L 36.19,7.71 L 36.48,6.17 L 36.71,4.62 L 36.87,3.08 L 36.97,1.54 L 37.00,0.00 L 36.97,-1.54 L 36.87,-3.08 L 36.71,-4.62 L 36.48,-6.17 L 36.19,-7.71 L 35.83,-9.25 L 35.39,-10.79 L 34.88,-12.33 L 34.30,-13.88 L 33.64,-15.42 L 32.88,-16.96 L 32.04,-18.50 L 31.10,-20.04 L 30.05,-21.58 L 28.88,-23.12 L 27.58,-24.67 L 26.12,-26.21 L 24.47,-27.75 L 22.61,-29.29 L 20.45,-30.83 L 17.91,-32.38 L 14.79,-33.92 L 10.57,-35.46 L 0.00,-37.00 Z" fill="#f7e7bf"/><circle cx="48" cy="48" r="37" fill="none" stroke="#e5cf9d" stroke-opacity=".46" stroke-width="1"/></svg><span class="phase-name" data-t="ph1"></span></span><h2 data-t="tLit"></h2><p data-t="pLit"></p></div>
-
-  <div class="book-section" id="libro-quince-cuentos">
-    <div class="book-intro rv">
-      <figure class="book-cover">
-        <img src="assets/images/imagen5.jpg" alt="Ilustración central de la portada de Quince cuentos inusuales: figura solitaria en un paisaje ocre" loading="lazy">
-        <figcaption class="mono" data-t="bookCoverLabel">PORTADA DEL LIBRO</figcaption>
-      </figure>
-      <div class="book-copy">
-        <span class="mono" data-t="bookEyebrow">OBRA PUBLICADA / 15 RELATOS</span>
-        <h3>Quince cuentos <em>inusuales</em></h3>
-        <p data-t="bookText1">Una colección de relatos donde lo cotidiano se abre a lo extraño, lo íntimo, lo absurdo y lo inquietante. A través de personajes y situaciones que tensionan la realidad, el libro explora distintas formas de lo inusual: aquello que sorprende, descoloca o revela una grieta en la experiencia ordinaria.</p>
-        <p data-t="bookText2">Las ilustraciones de Boli Nolasco amplían este universo narrativo con una fuerza visual que acompaña, interpreta y prolonga el clima de los cuentos.</p>
-        <div class="book-credits">
-          <p><span data-t="bookAuthor">Textos</span> · <strong>Omar Durán Guerra</strong></p>
-          <p><span data-t="bookIllustrations">Ilustraciones</span> · <strong>Boli Nolasco</strong></p>
-          <p class="book-publisher">Editorial Gato Blanco · 2021</p>
-        </div>
-      </div>
-    </div>
-    <div class="book-gallery-head"><h4 data-t="bookGalleryTitle">Un universo ilustrado</h4><span class="mono" data-t="bookGalleryMeta">CUATRO MIRADAS A LOS RELATOS</span></div>
-    <div class="book-gallery rv">
-      <figure><img src="assets/images/imagen6.jpg" alt="Ilustración de Boli Nolasco: niño con ojos rojos ante un escenario rojizo" loading="lazy"><figcaption data-t="bookImage1">Ilustración 01</figcaption></figure>
-      <figure><img src="assets/images/imagen7.jpg" alt="Ilustración de Boli Nolasco: persona con camiseta blanca y fondo ocre" loading="lazy"><figcaption data-t="bookImage2">Ilustración 02</figcaption></figure>
-      <figure><img src="assets/images/imagen8.jpg" alt="Ilustración de Boli Nolasco: un ratón encima de una lavadora" loading="lazy"><figcaption data-t="bookImage3">Ilustración 03</figcaption></figure>
-      <figure><img src="assets/images/imagen9.jpg" alt="Ilustración de Boli Nolasco: retrato de personaje con expresión intensa" loading="lazy"><figcaption data-t="bookImage4">Ilustración 04</figcaption></figure>
-    </div>
-    <p class="book-gallery-credit" data-t="bookCreditFoot">Ilustraciones originales de Boli Nolasco para Quince cuentos inusuales.</p>
-    <div class="book-trailer rv">
-      <figure><div class="frm"><video controls preload="metadata" playsinline poster="assets/images/imagen10.jpg" src="assets/videos/video1.mp4" aria-label="Anuncio del libro Quince cuentos inusuales"></video></div><figcaption class="mono" data-t="vidCap">Anuncio del libro</figcaption></figure>
-      <div><span class="mono" data-t="bookMediaLabel">EL LIBRO EN IMÁGENES</span><h4 data-t="bookMediaTitle">Una invitación a entrar en sus historias</h4><p data-t="bookMediaDesc">Pieza audiovisual de presentación del libro. El video se mostrará aquí cuando esté disponible mediante un enlace público o un archivo compatible.</p></div>
-    </div>
+  <div class="wrap">
+   <div class="trailer rv">
+    <button class="vbox" data-video="assets/videos/video1.mp4" data-vlabel="vidCap" data-cursor="Play" aria-label="Anuncio del libro Quince cuentos inusuales">
+     <video muted loop playsinline preload="none" poster="assets/images/imagen10.jpg" src="assets/videos/video1.mp4"></video>
+     <span class="playtag" data-t="vidCap">Anuncio del libro</span>
+    </button>
+    <div><span class="mono amber" data-t="bookMediaLabel">EL LIBRO EN IMÁGENES</span><h4 data-t="bookMediaTitle">Una invitación a entrar en sus historias</h4><p data-t="bookMediaDesc">Pieza audiovisual de presentación del libro.</p></div>
+   </div>
+   <div class="rows" id="litList"></div>
   </div>
-
-  <div id="litList"></div>
  </section>
 
- <section class="s rv" id="mus">
-  <div class="sh"><span class="mono"><b>II</b><svg class="phase-illustration" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle cx="48" cy="48" r="43" fill="none" stroke="#b99457" stroke-opacity=".42" stroke-width=".8" stroke-dasharray="2.5 5.5"/><circle cx="48" cy="48" r="37" fill="#202d3e" stroke="#b9a27c" stroke-opacity=".8" stroke-width="1.5"/><path transform="translate(48 48)" d="M 0.00,-37.00 L 10.57,-35.46 L 14.79,-33.92 L 17.91,-32.38 L 20.45,-30.83 L 22.61,-29.29 L 24.47,-27.75 L 26.12,-26.21 L 27.58,-24.67 L 28.88,-23.12 L 30.05,-21.58 L 31.10,-20.04 L 32.04,-18.50 L 32.88,-16.96 L 33.64,-15.42 L 34.30,-13.88 L 34.88,-12.33 L 35.39,-10.79 L 35.83,-9.25 L 36.19,-7.71 L 36.48,-6.17 L 36.71,-4.62 L 36.87,-3.08 L 36.97,-1.54 L 37.00,0.00 L 36.97,1.54 L 36.87,3.08 L 36.71,4.62 L 36.48,6.17 L 36.19,7.71 L 35.83,9.25 L 35.39,10.79 L 34.88,12.33 L 34.30,13.88 L 33.64,15.42 L 32.88,16.96 L 32.04,18.50 L 31.10,20.04 L 30.05,21.58 L 28.88,23.12 L 27.58,24.67 L 26.12,26.21 L 24.47,27.75 L 22.61,29.29 L 20.45,30.83 L 17.91,32.38 L 14.79,33.92 L 10.57,35.46 L 0.00,37.00 L 0.00,37.00 L 6.21,35.46 L 8.69,33.92 L 10.53,32.38 L 12.02,30.83 L 13.29,29.29 L 14.38,27.75 L 15.35,26.21 L 16.21,24.67 L 16.98,23.12 L 17.66,21.58 L 18.28,20.04 L 18.83,18.50 L 19.33,16.96 L 19.77,15.42 L 20.16,13.88 L 20.50,12.33 L 20.80,10.79 L 21.06,9.25 L 21.27,7.71 L 21.44,6.17 L 21.58,4.62 L 21.67,3.08 L 21.73,1.54 L 21.75,0.00 L 21.73,-1.54 L 21.67,-3.08 L 21.58,-4.62 L 21.44,-6.17 L 21.27,-7.71 L 21.06,-9.25 L 20.80,-10.79 L 20.50,-12.33 L 20.16,-13.88 L 19.77,-15.42 L 19.33,-16.96 L 18.83,-18.50 L 18.28,-20.04 L 17.66,-21.58 L 16.98,-23.12 L 16.21,-24.67 L 15.35,-26.21 L 14.38,-27.75 L 13.29,-29.29 L 12.02,-30.83 L 10.53,-32.38 L 8.69,-33.92 L 6.21,-35.46 L 0.00,-37.00 Z" fill="#f7e7bf"/><circle cx="48" cy="48" r="37" fill="none" stroke="#e5cf9d" stroke-opacity=".46" stroke-width="1"/></svg><span class="phase-name" data-t="ph2"></span></span><h2 data-t="tMus"></h2><p data-t="pMus"></p></div>
-  <div class="stroma-feature rv">
-    <div class="stroma-feature-copy">
-      <span class="mono" data-t="stromaEyebrow">PROYECTO MUSICAL</span>
-      <h3>Stroma</h3>
-      <p data-t="stromaShort">Composiciones, grabaciones y exploraciones sonoras que dialogan con mis historias e imágenes.</p>
-      <div class="stroma-feature-links">
-        <a class="stroma-spotify" href="https://open.spotify.com/album/7llUuZTKw5CL1C98NneUfc" target="_blank" rel="noopener noreferrer" data-t="stromaSpotify">Escuchar en Spotify ↗</a>
-        <a class="stroma-youtube" href="https://www.youtube.com/channel/UCvqPRjKaXM8nK6IsUoBd4Yw" target="_blank" rel="noopener noreferrer" data-t="stromaYoutube">Ver en YouTube ↗</a>
-      </div>
-    </div>
-    <div class="stroma-feature-art">
-      <img src="assets/images/stroma-logo-visible.png" alt="Logotipo original de Stroma" loading="lazy" decoding="async">
-    </div>
+ <!-- II · MÚSICA -->
+ <section class="sec" id="mus" data-sec>
+  <div class="wrap">
+   <div class="sh"><i class="rule"></i><div class="num"><b>II</b><span data-moon="1"></span><span class="mono" data-t="ph2">Creciente</span></div><h2 data-t="tMus" data-kin>Música</h2><p data-t="pMus">Stroma · composiciones y grabaciones.</p></div>
   </div>
-  <div id="musList" hidden></div>
+  <div class="pin vinyl-pin">
+   <div class="stage">
+    <div class="hint mono" data-t="hintVinyl">Desplaza para poner el disco</div>
+    <div class="vinyl-copy">
+     <span class="mono" data-t="stromaEyebrow">PROYECTO MUSICAL</span>
+     <h3><img src="assets/images/stroma-logo-visible.png" alt="Stroma" width="870" height="607"></h3>
+     <p data-t="stromaShort">Composiciones, grabaciones y exploraciones sonoras que dialogan con mis historias e imágenes.</p>
+     <div class="vlinks">
+      <a href="https://open.spotify.com/album/7llUuZTKw5CL1C98NneUfc" target="_blank" rel="noopener noreferrer" data-t="stromaSpotify">Escuchar en Spotify ↗</a>
+      <a href="https://www.youtube.com/@AlterLabstudio" target="_blank" rel="noopener noreferrer" data-t="stromaYoutube">Ver en YouTube ↗</a>
+     </div>
+    </div>
+    <div class="vplayer">
+     <div class="vp-head"><span class="mono" data-t="plKicker">ESCUCHA EL ÁLBUM</span><h4 data-t="plTitle" data-kin>Pon el disco</h4></div>
+     <div class="vp-frame"><iframe src="https://open.spotify.com/embed/album/7llUuZTKw5CL1C98NneUfc?utm_source=generator&amp;theme=0" title="Stroma en Spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+    </div>
+    <div class="anchor vinyl-anchor" data-fallback="assets/images/imagen2.jpg" role="img" aria-label="Disco de vinilo de Stroma girando"></div>
+   </div>
+  </div>
  </section>
 
- <section class="s rv" id="art">
-  <div class="sh"><span class="mono"><b>III</b><svg class="phase-illustration" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle cx="48" cy="48" r="43" fill="none" stroke="#b99457" stroke-opacity=".42" stroke-width=".8" stroke-dasharray="2.5 5.5"/><circle cx="48" cy="48" r="37" fill="#202d3e" stroke="#b9a27c" stroke-opacity=".8" stroke-width="1.5"/><path transform="translate(48 48)" d="M 0.00,-37.00 L 10.57,-35.46 L 14.79,-33.92 L 17.91,-32.38 L 20.45,-30.83 L 22.61,-29.29 L 24.47,-27.75 L 26.12,-26.21 L 27.58,-24.67 L 28.88,-23.12 L 30.05,-21.58 L 31.10,-20.04 L 32.04,-18.50 L 32.88,-16.96 L 33.64,-15.42 L 34.30,-13.88 L 34.88,-12.33 L 35.39,-10.79 L 35.83,-9.25 L 36.19,-7.71 L 36.48,-6.17 L 36.71,-4.62 L 36.87,-3.08 L 36.97,-1.54 L 37.00,0.00 L 36.97,1.54 L 36.87,3.08 L 36.71,4.62 L 36.48,6.17 L 36.19,7.71 L 35.83,9.25 L 35.39,10.79 L 34.88,12.33 L 34.30,13.88 L 33.64,15.42 L 32.88,16.96 L 32.04,18.50 L 31.10,20.04 L 30.05,21.58 L 28.88,23.12 L 27.58,24.67 L 26.12,26.21 L 24.47,27.75 L 22.61,29.29 L 20.45,30.83 L 17.91,32.38 L 14.79,33.92 L 10.57,35.46 L 0.00,37.00 L 0.00,37.00 L 0.00,35.46 L 0.00,33.92 L 0.00,32.38 L 0.00,30.83 L 0.00,29.29 L 0.00,27.75 L 0.00,26.21 L 0.00,24.67 L 0.00,23.12 L 0.00,21.58 L 0.00,20.04 L 0.00,18.50 L 0.00,16.96 L 0.00,15.42 L 0.00,13.88 L 0.00,12.33 L 0.00,10.79 L 0.00,9.25 L 0.00,7.71 L 0.00,6.17 L 0.00,4.62 L 0.00,3.08 L 0.00,1.54 L 0.00,0.00 L 0.00,-1.54 L 0.00,-3.08 L 0.00,-4.62 L 0.00,-6.17 L 0.00,-7.71 L 0.00,-9.25 L 0.00,-10.79 L 0.00,-12.33 L 0.00,-13.88 L 0.00,-15.42 L 0.00,-16.96 L 0.00,-18.50 L 0.00,-20.04 L 0.00,-21.58 L 0.00,-23.12 L 0.00,-24.67 L 0.00,-26.21 L 0.00,-27.75 L 0.00,-29.29 L 0.00,-30.83 L 0.00,-32.38 L 0.00,-33.92 L 0.00,-35.46 L 0.00,-37.00 Z" fill="#f7e7bf"/><circle cx="48" cy="48" r="37" fill="none" stroke="#e5cf9d" stroke-opacity=".46" stroke-width="1"/></svg><span class="phase-name" data-t="ph3"></span></span><h2 data-t="tArt"></h2><p data-t="pArt"></p></div>
-  <div class="il rv"><div class="ilc"><figure><img src="assets/images/imagen11.jpg" alt="Un niño de ojos rojos con un cuchillo en la mano, ante una ventana roja"><figcaption class="mono">01 · Quince cuentos inusuales</figcaption></figure><figure><img src="assets/images/imagen12.jpg" alt="Un hombre en camiseta blanca, con la mano en el pecho, sobre un fondo amarillo"><figcaption class="mono">02 · Quince cuentos inusuales</figcaption></figure></div><div class="ilc"><figure><img class="tall" src="assets/images/imagen13.jpg" alt="Una niña de cabello blanco en medio de un desierto dorado"><figcaption class="mono">03 · Quince cuentos inusuales</figcaption></figure></div><div class="ilc"><figure><img src="assets/images/imagen14.jpg" alt="Una rata sobre una lavadora vieja"><figcaption class="mono">04 · Lavadora</figcaption></figure><figure><img src="assets/images/imagen15.jpg" alt="Una mujer de cabello oscuro entre unos brazos de traje negro, con el ceño fruncido"><figcaption class="mono">05 · Quince cuentos inusuales</figcaption></figure></div></div>
-  <p class="mono credit"><span data-t="credit"></span> <a href="https://www.artstation.com/bolinolasco" target="_blank" rel="noopener">ArtStation ↗</a></p>
+ <!-- III · ILUSTRACIÓN -->
+ <section class="sec" id="art" data-sec>
+  <div class="wrap">
+   <div class="sh"><i class="rule"></i><div class="num"><b>III</b><span data-moon="2"></span><span class="mono" data-t="ph3">Cuarto creciente</span></div><h2 data-t="tArt" data-kin>Ilustración</h2><p data-t="pArt">Las imágenes del libro, por Boli Nolasco.</p></div>
+  </div>
+  <div class="pin art-pin">
+   <div class="stage">
+    <div class="hint mono" data-t="hintArt">Desplaza para recorrer la galería</div>
+    <div class="anchor art-anchor" style="inset:0" aria-hidden="true"></div>
+    <div class="art-fallback">
+     <img src="assets/images/imagen11.jpg" alt="Un niño de ojos rojos con un cuchillo en la mano, ante una ventana roja" loading="lazy">
+     <img src="assets/images/imagen12.jpg" alt="Un hombre en camiseta blanca, con la mano en el pecho, sobre un fondo amarillo" loading="lazy">
+     <img src="assets/images/imagen13.jpg" alt="Una niña de cabello blanco en medio de un desierto dorado" loading="lazy">
+     <img src="assets/images/imagen14.jpg" alt="Una rata sobre una lavadora vieja" loading="lazy">
+     <img src="assets/images/imagen15.jpg" alt="Una mujer de cabello oscuro entre unos brazos de traje negro, con el ceño fruncido" loading="lazy">
+    </div>
+    <div class="art-cap" aria-live="polite"><span class="n" id="art-n">01</span><span class="t"><span class="mono">/ 05</span><b id="art-t">Quince cuentos inusuales</b><span class="sr" id="art-alt"></span></span></div>
+    <p class="art-credit mono"><span data-t="credit">Ilustraciones de Quince cuentos inusuales: Boli Nolasco ·</span> <a href="https://www.artstation.com/bolinolasco" target="_blank" rel="noopener">ArtStation ↗</a></p>
+   </div>
+  </div>
  </section>
 
- <section class="s rv" id="ani">
-  <div class="sh"><span class="mono"><b>IV</b><svg class="phase-illustration" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle cx="48" cy="48" r="43" fill="none" stroke="#b99457" stroke-opacity=".42" stroke-width=".8" stroke-dasharray="2.5 5.5"/><circle cx="48" cy="48" r="37" fill="#202d3e" stroke="#b9a27c" stroke-opacity=".8" stroke-width="1.5"/><path transform="translate(48 48)" d="M 0.00,-37.00 L 10.57,-35.46 L 14.79,-33.92 L 17.91,-32.38 L 20.45,-30.83 L 22.61,-29.29 L 24.47,-27.75 L 26.12,-26.21 L 27.58,-24.67 L 28.88,-23.12 L 30.05,-21.58 L 31.10,-20.04 L 32.04,-18.50 L 32.88,-16.96 L 33.64,-15.42 L 34.30,-13.88 L 34.88,-12.33 L 35.39,-10.79 L 35.83,-9.25 L 36.19,-7.71 L 36.48,-6.17 L 36.71,-4.62 L 36.87,-3.08 L 36.97,-1.54 L 37.00,0.00 L 36.97,1.54 L 36.87,3.08 L 36.71,4.62 L 36.48,6.17 L 36.19,7.71 L 35.83,9.25 L 35.39,10.79 L 34.88,12.33 L 34.30,13.88 L 33.64,15.42 L 32.88,16.96 L 32.04,18.50 L 31.10,20.04 L 30.05,21.58 L 28.88,23.12 L 27.58,24.67 L 26.12,26.21 L 24.47,27.75 L 22.61,29.29 L 20.45,30.83 L 17.91,32.38 L 14.79,33.92 L 10.57,35.46 L 0.00,37.00 L -0.00,37.00 L -7.70,35.46 L -10.78,33.92 L -13.06,32.38 L -14.91,30.83 L -16.48,29.29 L -17.84,27.75 L -19.04,26.21 L -20.10,24.67 L -21.05,23.12 L -21.91,21.58 L -22.67,20.04 L -23.36,18.50 L -23.97,16.96 L -24.52,15.42 L -25.00,13.88 L -25.43,12.33 L -25.80,10.79 L -26.12,9.25 L -26.38,7.71 L -26.59,6.17 L -26.76,4.62 L -26.88,3.08 L -26.95,1.54 L -26.97,0.00 L -26.95,-1.54 L -26.88,-3.08 L -26.76,-4.62 L -26.59,-6.17 L -26.38,-7.71 L -26.12,-9.25 L -25.80,-10.79 L -25.43,-12.33 L -25.00,-13.88 L -24.52,-15.42 L -23.97,-16.96 L -23.36,-18.50 L -22.67,-20.04 L -21.91,-21.58 L -21.05,-23.12 L -20.10,-24.67 L -19.04,-26.21 L -17.84,-27.75 L -16.48,-29.29 L -14.91,-30.83 L -13.06,-32.38 L -10.78,-33.92 L -7.70,-35.46 L -0.00,-37.00 Z" fill="#f7e7bf"/><circle cx="48" cy="48" r="37" fill="none" stroke="#e5cf9d" stroke-opacity=".46" stroke-width="1"/></svg><span class="phase-name" data-t="ph4"></span></span><h2 data-t="tAni"></h2><p data-t="pAni"></p></div>
-  <div class="vfeat rv" id="cicada"><figure><div class="vfrm"><video controls preload="metadata" playsinline poster="assets/images/imagen16.jpg" aria-label="Cícada, avance de ocho segundos"><source src="assets/videos/video2.mp4" type="video/mp4"></video></div><figcaption class="mono" data-t="cicCap"></figcaption></figure></div>
-  <div class="vfeat rv" id="lavadora"><figure><div class="vfrm"><video controls preload="metadata" playsinline poster="assets/images/imagen4.jpg" aria-label="Lavadora, avance audiovisual de 13 segundos"><source src="assets/videos/video3.mp4" type="video/mp4">Tu navegador no admite video HTML5.</video></div><figcaption class="mono" data-t="lavCap"></figcaption><p class="lavadora-preview-note"><span data-t="lavPreviewNote"></span></p></figure></div>
-  <div id="aniList"></div>
+ <!-- IV · ANIMACIÓN -->
+ <section class="sec" id="ani" data-sec>
+  <div class="wrap">
+   <div class="sh"><i class="rule"></i><div class="num"><b>IV</b><span data-moon="3"></span><span class="mono" data-t="ph4">Gibosa</span></div><h2 data-t="tAni" data-kin>Animación y código</h2><p data-t="pAni">Breves momentos emblemáticos de los cuentos.</p></div>
+  </div>
+  <div class="pin lav-pin" id="lavadora">
+   <div class="stage">
+    <div class="hint mono" data-t="hintLav">Desplaza: ciclo de centrifugado</div>
+    <div class="lav-copy">
+     <span class="mono amber" data-t="lavCap">Lavadora · cuento animado</span>
+     <h3>Lavadora</h3>
+     <p data-t="lavPreviewNote">Avance de 13 segundos. Próximamente: enlace a la obra completa.</p>
+     <button class="btn" data-video="assets/videos/video3.mp4" data-vlabel="lavCap" data-mag><span data-t="withSound">Ver con sonido</span><span aria-hidden="true">▶</span></button>
+    </div>
+    <div class="anchor lav-anchor" data-fallback="assets/images/imagen4.jpg" data-video="assets/videos/video3.mp4" data-vlabel="lavCap" data-cursor="Play" role="img" aria-label="Lavadora: una lavadora vieja con el avance animado dentro de su ventanilla y una rata encima"></div>
+   </div>
+  </div>
+  <div class="wrap">
+   <div class="cic rv" id="cicada">
+    <button class="cic-frame" data-fallback="assets/images/imagen16.jpg" data-video="assets/videos/video2.mp4" data-vlabel="cicCap" data-cursor="Play" aria-label="Cícada, avance de ocho segundos"><span class="playtag" data-t="withSound">Ver con sonido</span></button>
+    <div><span class="mono amber" data-t="cicCap">Cícada · avance audiovisual · 8 segundos</span><h3>Cícada</h3></div>
+   </div>
+   <div class="lines rv" id="lineas">
+    <div class="lines-copy"><span class="mono amber">03</span><h3 data-t="lineTitle">Estudio de líneas</h3><p data-t="lineDesc">Una fotografía dibujada por líneas en movimiento, generadas por código.</p></div>
+    <figure><canvas id="flow" data-cursor="" aria-label="Fotografía nocturna del canal Rideau dibujada con líneas en movimiento"></canvas><figcaption class="mono" data-t="flowCap">Fotografía dibujada con líneas en movimiento · código</figcaption></figure>
+   </div>
+  </div>
  </section>
 
- <section class="s rv" id="sob">
-  <div class="sh"><span class="mono"><b>V</b><svg class="phase-illustration" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle cx="48" cy="48" r="43" fill="none" stroke="#b99457" stroke-opacity=".42" stroke-width=".8" stroke-dasharray="2.5 5.5"/><circle cx="48" cy="48" r="37" fill="#202d3e" stroke="#b9a27c" stroke-opacity=".8" stroke-width="1.5"/><path transform="translate(48 48)" d="M 0.00,-37.00 L 10.57,-35.46 L 14.79,-33.92 L 17.91,-32.38 L 20.45,-30.83 L 22.61,-29.29 L 24.47,-27.75 L 26.12,-26.21 L 27.58,-24.67 L 28.88,-23.12 L 30.05,-21.58 L 31.10,-20.04 L 32.04,-18.50 L 32.88,-16.96 L 33.64,-15.42 L 34.30,-13.88 L 34.88,-12.33 L 35.39,-10.79 L 35.83,-9.25 L 36.19,-7.71 L 36.48,-6.17 L 36.71,-4.62 L 36.87,-3.08 L 36.97,-1.54 L 37.00,0.00 L 36.97,1.54 L 36.87,3.08 L 36.71,4.62 L 36.48,6.17 L 36.19,7.71 L 35.83,9.25 L 35.39,10.79 L 34.88,12.33 L 34.30,13.88 L 33.64,15.42 L 32.88,16.96 L 32.04,18.50 L 31.10,20.04 L 30.05,21.58 L 28.88,23.12 L 27.58,24.67 L 26.12,26.21 L 24.47,27.75 L 22.61,29.29 L 20.45,30.83 L 17.91,32.38 L 14.79,33.92 L 10.57,35.46 L 0.00,37.00 L -0.00,37.00 L -10.57,35.46 L -14.79,33.92 L -17.91,32.38 L -20.45,30.83 L -22.61,29.29 L -24.47,27.75 L -26.12,26.21 L -27.58,24.67 L -28.88,23.12 L -30.05,21.58 L -31.10,20.04 L -32.04,18.50 L -32.88,16.96 L -33.64,15.42 L -34.30,13.88 L -34.88,12.33 L -35.39,10.79 L -35.83,9.25 L -36.19,7.71 L -36.48,6.17 L -36.71,4.62 L -36.87,3.08 L -36.97,1.54 L -37.00,0.00 L -36.97,-1.54 L -36.87,-3.08 L -36.71,-4.62 L -36.48,-6.17 L -36.19,-7.71 L -35.83,-9.25 L -35.39,-10.79 L -34.88,-12.33 L -34.30,-13.88 L -33.64,-15.42 L -32.88,-16.96 L -32.04,-18.50 L -31.10,-20.04 L -30.05,-21.58 L -28.88,-23.12 L -27.58,-24.67 L -26.12,-26.21 L -24.47,-27.75 L -22.61,-29.29 L -20.45,-30.83 L -17.91,-32.38 L -14.79,-33.92 L -10.57,-35.46 L -0.00,-37.00 Z" fill="#f7e7bf"/><circle cx="48" cy="48" r="37" fill="none" stroke="#e5cf9d" stroke-opacity=".46" stroke-width="1"/></svg><span class="phase-name" data-t="ph5"></span></span><h2 data-t="tSob"></h2></div>
-  <div class="about"><p data-t="aSob"></p></div>
+ <!-- V · SOBRE MÍ -->
+ <section class="sec" id="sob" data-sec>
+  <div class="wrap">
+   <div class="sh"><i class="rule"></i><div class="num"><b>V</b><span data-moon="4"></span><span class="mono" data-t="ph5">Luna llena</span></div><h2 data-t="tSob" data-kin>Sobre mí</h2></div>
+   <div class="about"><p id="about" data-t="aSob">Mi trabajo se mueve entre la narrativa, la música y las imágenes en movimiento.</p></div>
+  </div>
  </section>
 
- <section class="s rv contact" id="con">
-  <div class="sh"><span class="mono"><b>VI</b><svg class="phase-illustration" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><circle cx="48" cy="48" r="43" fill="none" stroke="#b99457" stroke-opacity=".42" stroke-dasharray="2.5 5.5"/><path d="M12 65H84" stroke="#e4bf74" stroke-width="1.7"/><path d="M23 65A25 25 0 0 1 73 65Z" fill="#e3b866"/><path d="M48 19V30M20 39L28 47M76 39L68 47M11 55H22M85 55H74" stroke="#e3b866" stroke-width="2" stroke-linecap="round"/></svg><span class="phase-name" data-t="ph6"></span></span><h2 data-t="tCon"></h2><p data-t="pCon"></p></div>
-  <a class="big" href="mailto:guerra.duran.omar@gmail.com">guerra.duran.omar@gmail.com</a>
-  <div class="links"><a class="youtube-contact" href="https://www.youtube.com/channel/UCvqPRjKaXM8nK6IsUoBd4Yw" target="_blank" rel="noopener noreferrer">YouTube · Canal oficial ↗</a><a href="https://open.spotify.com/album/7llUuZTKw5CL1C98NneUfc" target="_blank" rel="noopener">Spotify</a><a href="https://a.co/d/04S1v1Fh" target="_blank" rel="noopener">Amazon</a><a href="https://www.instagram.com/guerrachino/" target="_blank" rel="noopener">Instagram · @guerrachino</a><a href="https://www.facebook.com/share/1FkwT41bkB/" target="_blank" rel="noopener">Facebook · Omar Duran Guerra</a></div>
- </section>
-
+ <!-- VI · CONTACTO -->
+ <section class="sec" id="con" data-sec>
+  <div class="wrap">
+   <div class="sh"><i class="rule"></i><div class="num"><b>VI</b><span data-moon="5"></span><span class="mono" data-t="ph6">Amanecer</span></div><h2 data-t="tCon" data-kin>Contacto</h2><p data-t="pCon">Para colaborar, publicar o simplemente escribir.</p></div>
+   <a class="big" href="mailto:guerra.duran.omar@gmail.com" data-kin data-mag>guerra.duran.omar@gmail.com</a>
+   <div class="links"><a class="yt" href="https://www.youtube.com/@AlterLabstudio" target="_blank" rel="noopener noreferrer">YouTube · Canal oficial ↗</a><a href="https://open.spotify.com/album/7llUuZTKw5CL1C98NneUfc" target="_blank" rel="noopener">Spotify</a><a href="https://a.co/d/04S1v1Fh" target="_blank" rel="noopener">Amazon</a><a href="https://www.instagram.com/guerrachino/" target="_blank" rel="noopener">Instagram · @guerrachino</a><a href="https://www.facebook.com/share/1FkwT41bkB/" target="_blank" rel="noopener">Facebook · Omar Duran Guerra</a></div>
  <section class="guestbook" id="guestbook" aria-labelledby="guestbook-title">
   <div class="guestbook-intro">
    <span class="mono"><span lang="es">Libro de visitas</span><span lang="en">Guestbook</span></span>
    <h2 id="guestbook-title"><span lang="es">Deja tu huella</span><span lang="en">Leave your mark</span></h2>
    <p><span lang="es">Comparte tus impresiones sobre mi obra. Tus palabras son bienvenidas.</span><span lang="en">Share your thoughts on my work. Your words are welcome.</span></p>
   </div>
-  <iframe class="guestbook-frame" src="https://www.ultraguest.com/embed/rzfg5svh" title="Libro de visitas / Guestbook" width="100%" height="600" loading="lazy" referrerpolicy="no-referrer"></iframe>
-  <a class="guestbook-open" href="https://www.ultraguest.com/view/rzfg5svh" target="_blank" rel="noopener noreferrer"><span lang="es">Abrir libro de visitas en otra pestaña ↗</span><span lang="en">Open guestbook in a new tab ↗</span></a>
+  <a class="guestbook-open btn" href="https://www.ultraguest.com/view/rzfg5svh" target="_blank" rel="noopener noreferrer"><span lang="es">Escribir o leer comentarios ↗</span><span lang="en">Write or read comments ↗</span></a>
+  <iframe class="guestbook-frame" data-lenis-prevent src="https://www.ultraguest.com/embed/rzfg5svh" title="Libro de visitas / Guestbook" width="100%" height="540" loading="lazy" referrerpolicy="no-referrer"></iframe>
+
   <p class="guestbook-note"><span lang="es">Los comentarios se publican después de su aprobación.</span><span lang="en">Comments are published after approval.</span></p>
  </section>
-
- <section class="visit-counter" aria-label="Visitas / Visits">
-  <span class="mono">OMARDG.CA</span>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-  <div id="public-visit-number" class="visit-number" aria-live="polite">—</div>
-  <div class="mono visit-label"><span lang="es">Visitas a este universo creativo</span><span lang="en">Visits to this creative universe</span></div>
-  <p class="visit-note"><span lang="es">Gracias por estar aquí.</span><span lang="en">Thank you for being here.</span></p>
+    <section class="visit" aria-label="Visitas / Visits">
+    <span class="mono">OMARDG.CA</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+    <div id="public-visit-number" class="vn" aria-live="polite">—</div>
+    <div class="mono" data-t="visitLbl">Visitas a este universo creativo</div>
+    <p data-t="visitNote">Gracias por estar aquí.</p>
+   </section>
+   <footer><span class="mono">© 2026 Omar Durán Guerra</span><span class="mono" data-t="foot">Escritura · música · animación</span></footer>
+  </div>
  </section>
- <footer><span class="mono">© 2026 Omar Durán Guerra</span><span class="mono" data-t="foot"></span></footer>
+</main>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Video">
+ <video controls playsinline preload="none"></video>
+ <button class="x" data-t="close">Cerrar</button>
+ <span class="cap mono"></span>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-(function(){
-var D={
-es:{sauceKicker:"NOVEDAD LITERARIA",sauceText:"Actualmente estoy en pláticas con editoriales para la publicación de mi nuevo libro.",sauceStatus:"Proyecto en conversaciones editoriales",sauceContinue:"Explorar portafolio ↓",stromaEyebrow:"PROYECTO MUSICAL",stromaShort:"Composiciones, grabaciones y exploraciones sonoras que dialogan con mis historias e imágenes.",stromaSpotify:"Escuchar en Spotify ↗",stromaYoutube:"Ver en YouTube ↗",spotifyKicker:"ESCUCHAR STROMA",spotifyCopy:"Escucha las canciones de Stroma, incluyendo Estromatolito CCC, Gusano de mil colores y Cajón de Stroma. Pulsa reproducir en el reproductor.",spotifyOpen:"Abrir álbum en Spotify ↗",bookCoverLabel:"PORTADA DEL LIBRO",bookEyebrow:"OBRA PUBLICADA / 15 RELATOS",bookText1:"Una colección de relatos donde lo cotidiano se abre a lo extraño, lo íntimo, lo absurdo y lo inquietante. A través de personajes y situaciones que tensionan la realidad, el libro explora distintas formas de lo inusual: aquello que sorprende, descoloca o revela una grieta en la experiencia ordinaria.",bookText2:"Las ilustraciones de Boli Nolasco amplían este universo narrativo con una fuerza visual que acompaña, interpreta y prolonga el clima de los cuentos.",bookAuthor:"Textos",bookIllustrations:"Ilustraciones",bookGalleryTitle:"Un universo ilustrado",bookGalleryMeta:"CUATRO MIRADAS A LOS RELATOS",bookImage1:"Ilustración 01",bookImage2:"Ilustración 02",bookImage3:"Ilustración 03",bookImage4:"Ilustración 04",bookCreditFoot:"Ilustraciones originales de Boli Nolasco para Quince cuentos inusuales.",bookMediaLabel:"EL LIBRO EN IMÁGENES",bookMediaTitle:"Una invitación a entrar en sus historias",bookMediaDesc:"Pieza audiovisual de presentación del libro. El video se mostrará aquí cuando esté disponible mediante un enlace público o un archivo compatible.",cinKicker:"OMAR DURÁN GUERRA / PORTAFOLIO CREATIVO",cinTitle:"Palabra, sonido <em>e imagen.</em>",cinDesc:"Escribo historias, creo música y exploro imágenes en movimiento. Distintos lenguajes para construir un universo propio.",cinExplore:"Explorar animaciones",cinRead:"Descubrir mis escritos",cinFilm:"OBRA ANIMADA",cinCaption:"FOTOGRAMAS DE OBRAS ANIMADAS",nLit:"Literatura",nMus:"Música",nArt:"Ilustración",nAni:"Animación",nCon:"Contacto",ph1:"Luna nueva",ph2:"Creciente",ph3:"Cuarto creciente",ph4:"Gibosa",ph5:"Luna llena",ph6:"Amanecer",nSob:"Sobre mí",tSob:"Sobre mí",aSob:"Mi trabajo se mueve entre la narrativa, la música y las imágenes en movimiento. Publiqué Quince cuentos inusuales con Editorial Gato Blanco y escribo cuentos para la revista Letras Insomnes. Mi música lleva el nombre de Stroma. Soy maestro en ciencias por la UAM-I y colaboro en ideas musicales y video en Alter.lab.",
- kicker:"Portafolio · Edición nocturna",h1:"Palabras, sonidos e imágenes <em>para quien no duerme</em>.",lede:"Cuentos, música y piezas en movimiento, ordenados por las fases de la luna.",
- flowCap:"Fotografía dibujada con líneas en movimiento · código",vidCap:"Anuncio del libro",lavCap:"Lavadora · cuento animado",lavPreviewNote:"Avance de 13 segundos. Próximamente: enlace a la obra completa.",cicCap:"Cícada · avance audiovisual · 8 segundos",credit:"Ilustraciones de Quince cuentos inusuales: Boli Nolasco ·",colCap:"Ilustraciones de Quince cuentos inusuales",
- tLit:"Literatura",pLit:"Cuentos, textos largos y un libro.",
- tMus:"Música",pMus:"Stroma · composiciones y grabaciones.",
- tArt:"Ilustración",pArt:"Las imágenes del libro, por Boli Nolasco.",
- tAni:"Animación y código",pAni:"Breves momentos emblemáticos de los cuentos.",
- tCon:"Contacto",pCon:"Para colaborar, publicar o simplemente escribir.",
- foot:"Escritura · música · animación",read:"Ver",listen:"Escuchar",view:"Ver pieza",med:"Técnica",genre:"Género"},
-en:{sauceKicker:"LITERARY NEWS",sauceText:"I am currently in talks with publishers about the publication of my new book.",sauceStatus:"Publishing discussions underway",sauceContinue:"Explore portfolio ↓",stromaEyebrow:"MUSIC PROJECT",stromaShort:"Compositions, recordings and sonic explorations in dialogue with my stories and moving images.",stromaSpotify:"Listen on Spotify ↗",stromaYoutube:"Watch on YouTube ↗",spotifyKicker:"LISTEN TO STROMA",spotifyCopy:"Listen to Stroma, including Estromatolito CCC, Gusano de mil colores and Cajón de Stroma. Press play in the Spotify player.",spotifyOpen:"Open album on Spotify ↗",bookCoverLabel:"BOOK COVER",bookEyebrow:"PUBLISHED WORK / 15 STORIES",bookText1:"A collection of stories in which the everyday opens onto the strange, the intimate, the absurd and the unsettling. Through characters and situations that challenge our sense of reality, the book explores many forms of the unusual: what surprises, disorients or reveals a crack in ordinary experience.",bookText2:"Boli Nolasco’s illustrations expand this narrative world through a visual language that accompanies, interprets and extends the atmosphere of the stories.",bookAuthor:"Writing",bookIllustrations:"Illustrations",bookGalleryTitle:"An illustrated universe",bookGalleryMeta:"FOUR VISIONS OF THE STORIES",bookImage1:"Illustration 01",bookImage2:"Illustration 02",bookImage3:"Illustration 03",bookImage4:"Illustration 04",bookCreditFoot:"Original illustrations by Boli Nolasco for Quince cuentos inusuales.",bookMediaLabel:"THE BOOK IN IMAGES",bookMediaTitle:"An invitation into its stories",bookMediaDesc:"An audiovisual introduction to the book. The video will appear here once a public link or compatible file is available.",cinKicker:"OMAR DURÁN GUERRA / CREATIVE PORTFOLIO",cinTitle:"Words, sound <em>and image.</em>",cinDesc:"I write stories, create music and explore moving images. Different forms of expression shaping a creative world of my own.",cinExplore:"Explore animations",cinRead:"Discover my writing",cinFilm:"ANIMATED WORK",cinCaption:"FRAMES FROM ANIMATED WORKS",nLit:"Writing",nMus:"Music",nArt:"Illustration",nAni:"Motion",nCon:"Contact",ph1:"New moon",ph2:"Crescent",ph3:"First quarter",ph4:"Gibbous",ph5:"Full moon",ph6:"Dawn",nSob:"About",tSob:"About",aSob:"My work moves between fiction, music and moving images. I published Quince cuentos inusuales with Editorial Gato Blanco and write stories for the magazine Letras Insomnes. My music goes by the name Stroma. I hold a master’s degree in science from UAM-I and collaborate on musical ideas and video at Alter.lab.",
- kicker:"Portfolio · Night edition",h1:"Words, sound and images <em>for those who can’t sleep</em>.",lede:"Stories, music and moving pieces, arranged by the phases of the moon.",
- flowCap:"Photograph drawn with moving lines · code",vidCap:"Book trailer",lavCap:"Lavadora · animated story",lavPreviewNote:"13-second preview. Full film link coming soon.",cicCap:"Cícada · 8-second preview",credit:"Illustrations for Quince cuentos inusuales: Boli Nolasco ·",colCap:"Illustrations from Quince cuentos inusuales",
- tLit:"Writing",pLit:"Short stories, longer texts and a book.",
- tMus:"Music",pMus:"Stroma · compositions and recordings.",
- tArt:"Illustration",pArt:"The illustrations from the book, by Boli Nolasco.",
- tAni:"Motion and code",pAni:"Brief emblematic moments from the stories.",
- tCon:"Contact",pCon:"To collaborate, publish, or simply write.",
- foot:"Writing · music · animation",read:"View",listen:"Listen",view:"View piece",med:"Medium",genre:"Genre"}};
-var LIT=[
- [["Quince cuentos inusuales","Quince cuentos inusuales"],["Libro de cuentos · 15 relatos · Editorial Gato Blanco","Story collection · 15 tales · Editorial Gato Blanco"],"2021",["Escenarios en cautiverio, hostiles e inusuales surgen de la pluma de Omar Durán Guerra. Los protagonistas que recorren estos relatos turbios van desde una rata preñada en busca de refugio y alimento; los miembros de una resistencia, víctimas de imperios ambiciosos y obsesivos por el poder en un escenario postapocalíptico; hasta los niños desahuciados de un siniestro orfanato donde el abuso y la corrupción definen el destino de los internos.<br><br>Siempre navegando por las risas, tristezas e incertidumbres de la mente humana, apoyándose en una prosa vertiginosa. Quince cuentos que nos adentran en la psicología de los submundos más humanos y desesperados, pasando por la fatalidad y el nihilismo de la vida misma. Visiones que son como pensamientos escabrosos, de conductas de venganza y soledad.","Hostile, unusual settings of captivity spring from the pen of Omar Durán Guerra. The protagonists who move through these murky tales range from a pregnant rat searching for shelter and food; to the members of a resistance, victims of empires ambitious and obsessed with power in a postapocalyptic world; to the doomed children of a sinister orphanage where abuse and corruption decide the fate of the inmates.<br><br>Always navigating the laughter, sorrow and uncertainty of the human mind, carried by a vertiginous prose. Fifteen stories that take us into the psychology of the most human and desperate underworlds, through the fatality and nihilism of life itself. Visions like lurid thoughts, of acts of revenge and loneliness."],"https://a.co/d/04S1v1Fh"],
- [["Cícada","Cícada"],["Cuento","Short story"],"2025",["Un invierno, una planta y una familia que no se dice lo que siente.","A winter, a plant and a family that never says what it feels."],"#cicada"],
- [["Lavadora","Lavadora"],["Cuento","Short story"],"—",["Un invierno helado en Rhode Island, el hambre y una lavadora.","A freezing winter in Rhode Island, hunger and a washing machine."],"#lavadora"],
- [["Letras Insomnes","Letras Insomnes"],["Revista digital · colaboraciones","Digital magazine · contributions"],"—",["He escrito algunos cuentos para Letras Insomnes, revista digital. Entre ellos: <a href='https://letrasinsomnes.com/morenito/' target='_blank' rel='noopener'>Morenito</a> (2024); <a href='https://letrasinsomnes.com/supervisor/' target='_blank' rel='noopener'>Supervisor</a>, <a href='https://letrasinsomnes.com/estufita-escamilla/' target='_blank' rel='noopener'>Estufita Escamilla</a> y <a href='https://letrasinsomnes.com/cicada-en-invierno/' target='_blank' rel='noopener'>Cicada en invierno</a> (2025).","I have written some stories for Letras Insomnes, a digital magazine. Among them: <a href='https://letrasinsomnes.com/morenito/' target='_blank' rel='noopener'>Morenito</a> (2024); <a href='https://letrasinsomnes.com/supervisor/' target='_blank' rel='noopener'>Supervisor</a>, <a href='https://letrasinsomnes.com/estufita-escamilla/' target='_blank' rel='noopener'>Estufita Escamilla</a> and <a href='https://letrasinsomnes.com/cicada-en-invierno/' target='_blank' rel='noopener'>Cicada en invierno</a> (2025)."],"https://letrasinsomnes.com/author/omar-duran-guerra/"]];
-var MUS=[
- [["Stroma","Stroma"],["Sencillo · 2019 · 5 canciones","Single · 2019 · 5 songs"],"https://open.spotify.com/album/7llUuZTKw5CL1C98NneUfc"],
- [["Video con Alter.lab","Video with Alter.lab"],["Video · colaboración con Alter.lab","Video · collaboration with Alter.lab"],"https://youtu.be/JKyX8onVFV8","view"],
- [["Patinando sobre el Rideau Canal","Skating on the Rideau Canal"],["Video · música original","Video · original music"],"https://youtu.be/KXy8WZbWBr0","view",["Música original de Eduardo Fierro y Omar Durán Guerra. Video grabado por Omar mientras patinaba sobre el Rideau Canal, en Ottawa, Canadá.","Original music by Eduardo Fierro and Omar Durán Guerra. Video filmed by Omar while skating on the Rideau Canal in Ottawa, Canada."]]];
-var ART=[["Sin título I","Untitled I"],["Sin título II","Untitled II"],["Sin título III","Untitled III"],["Sin título IV","Untitled IV"]];
-var ANI=[
- [["Estudio de líneas","Line study"],["Una fotografía dibujada por líneas en movimiento, generadas por código: la pieza de la portada.","A photograph drawn by moving, code-generated lines: the piece on the cover."],"#top"]];
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
-var lang="es",root=document.documentElement;
-try{var sv=localStorage.getItem("lang");if(sv==="en"||sv==="es")lang=sv}catch(e){}
-function i(a){return a[lang==="es"?0:1]}
-function rnd(s){var x=Math.sin(s*127.1)*43758.5453;return x-Math.floor(x)}
-function wave(seed){var h="";for(var k=0;k<72;k++){var v=6+Math.round((.35+.65*Math.abs(Math.sin(k*.21+seed)))*rnd(k+seed*9)*28);h+='<i style="--h:'+v+'px;--d:'+(-k*.04).toFixed(2)+'s"></i>'}return '<div class="wf" aria-hidden="true">'+h+'</div>'}
-function plate(n){
- var g="";
- if(n===0){for(var k=0;k<9;k++)g+='<circle cx="'+(100+k*5)+'" cy="125" r="'+(14+k*9)+'" fill="none" stroke="currentColor" stroke-width="1" opacity="'+(.9-k*.08).toFixed(2)+'"/>';g='<g class="mv">'+g+'</g>'}
- if(n===1){for(var k=0;k<34;k++)if(k<15||k>20)g+='<line x1="30" x2="170" y1="'+(30+k*5.4)+'" y2="'+(30+k*5.4)+'" stroke="currentColor" stroke-width="1"/>';g='<g class="mv">'+g+'<rect x="30" y="30" width="140" height="183" fill="none" stroke="currentColor"/></g>'}
- if(n===2){for(var k=0;k<14;k++){var d="M20 "+(40+k*13);for(var x=20;x<=180;x+=10)d+=" L"+x+" "+(40+k*13+Math.sin(x*.07+k*.5)*(3+k*.9)).toFixed(1);g+='<path d="'+d+'" fill="none" stroke="currentColor" stroke-width="1"/>'}g='<g class="mv">'+g+'</g>'}
- if(n===3){for(var r=0;r<14;r++)for(var c=0;c<11;c++){var s=Math.max(.4,2.8-Math.hypot(c-5,r-6.5)*.35);g+='<circle cx="'+(25+c*15)+'" cy="'+(30+r*14)+'" r="'+s.toFixed(2)+'" fill="currentColor"/>'}g='<g class="mv">'+g+'</g>'}
- return '<svg viewBox="0 0 200 250" role="img" aria-label="'+i(ART[n])+'">'+g+'</svg>'
-}
-function row(left,title,desc,right,extra){return '<div class="row rv"><span class="mono">'+left+'</span><div><h3>'+title+'</h3>'+(desc?'<p>'+desc+'</p>':'')+(extra||'')+'</div><div class="r">'+right+'</div></div>'}
-function render(){
- root.lang=lang;root.setAttribute("data-lang",lang);
- document.getElementById("lang").textContent=lang==="es"?"EN":"ES";
- document.querySelectorAll("[data-t]").forEach(function(e){var v=D[lang][e.getAttribute("data-t")];if(e.hasAttribute("data-html"))e.innerHTML=v;else e.textContent=v});
- var L=D[lang];
- document.getElementById("litList").innerHTML=LIT.map(function(x){return row(x[2],i(x[0]),i(x[3]),'<span class="mono">'+i(x[1])+'</span><br><a class="go" href="'+(x[4]||"#")+'"'+(x[4]&&x[4].charAt(0)==="h"?' target="_blank" rel="noopener"':'')+'>'+L.read+'</a>')}).join("");
- document.getElementById("musList").innerHTML="";
- document.getElementById("aniList").innerHTML=ANI.map(function(x,n){return row("0"+(n+1),i(x[0]),i(x[1]),'<a class="go" href="'+x[2]+'"'+(x[2].charAt(0)==="h"?' target="_blank" rel="noopener"':'')+'>'+L.view+'</a>')}).join("");
- observe();
-}
-var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12}):null;
-function observe(){document.querySelectorAll(".rv:not(.in)").forEach(function(e){io?io.observe(e):e.classList.add("in")})}
-document.getElementById("lang").addEventListener("click",function(){lang=lang==="es"?"en":"es";try{localStorage.setItem("lang",lang)}catch(e){}render();if(window.__refresh)window.__refresh()});
-render();
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-/* fotografía dibujada con líneas que fluyen */
-var PHOTO="assets/images/imagen17.jpg";
-var cvs=document.getElementById("flow"),ctx=cvs?cvs.getContext("2d"):null,W=0,H=0,P=[],t=0,pix=null,pw=0,base=null,BG="10,15,22",ready=false,
- still=matchMedia("(prefers-reduced-motion:reduce)").matches,img=new Image();
-function sample(){
- var o=document.createElement("canvas");o.width=Math.max(1,Math.round(W));o.height=Math.max(1,Math.round(H));
- var c=o.getContext("2d"),s=Math.max(o.width/img.naturalWidth,o.height/img.naturalHeight),w=img.naturalWidth*s,h=img.naturalHeight*s;
- c.drawImage(img,(o.width-w)/2,(o.height-h)/2,w,h);
- pix=c.getImageData(0,0,o.width,o.height).data;pw=o.width;
- var dm=document.createElement("canvas");dm.width=o.width;dm.height=o.height;var dc=dm.getContext("2d");
- dc.fillStyle="rgb("+BG+")";dc.fillRect(0,0,o.width,o.height);dc.globalAlpha=.5;dc.drawImage(o,0,0);
- base=dm;ctx.drawImage(dm,0,0,W,H);
+/* =========================================================
+   UTILIDADES
+   ========================================================= */
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
+const sstep=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOVER=matchMedia('(hover: hover) and (pointer: fine)').matches;
+const root=document.documentElement;
+let W=innerWidth,H=innerHeight;const DIST=1000;
+const isMobile=()=>W<860;
+
+/* =========================================================
+   TEXTOS ES / EN (contenido del index.html original)
+   ========================================================= */
+const D={
+es:{loadLbl:"Edición nocturna",scrollHint:"Desplaza",sauceKicker:"NOVEDAD LITERARIA",sauceText:"Actualmente estoy en pláticas con editoriales para la publicación de mi nuevo libro.",sauceStatus:"Proyecto en conversaciones editoriales",sauceContinue:"Explorar portafolio ↓",stromaEyebrow:"PROYECTO MUSICAL",stromaShort:"Composiciones, grabaciones y exploraciones sonoras que dialogan con mis historias e imágenes.",plKicker:"ESCUCHA EL ÁLBUM",plTitle:"Pon el disco",plDesc:"Todas las pistas de Stroma, aquí mismo.",stromaSpotify:"Escuchar en Spotify ↗",stromaYoutube:"Ver en YouTube ↗",bookEyebrow:"OBRA PUBLICADA / 15 RELATOS",bookText1:"Una colección de relatos donde lo cotidiano se abre a lo extraño, lo íntimo, lo absurdo y lo inquietante. A través de personajes y situaciones que tensionan la realidad, el libro explora distintas formas de lo inusual: aquello que sorprende, descoloca o revela una grieta en la experiencia ordinaria.",bookText2:"Las ilustraciones de Boli Nolasco amplían este universo narrativo con una fuerza visual que acompaña, interpreta y prolonga el clima de los cuentos.",bookAuthor:"Textos",bookIllustrations:"Ilustraciones",bookGalleryTitle:"Un universo ilustrado",bookGalleryMeta:"CUATRO MIRADAS A LOS RELATOS",bookCreditFoot:"Ilustraciones originales de Boli Nolasco para Quince cuentos inusuales.",bookMediaLabel:"EL LIBRO EN IMÁGENES",bookMediaTitle:"Una invitación a entrar en sus historias",bookMediaDesc:"Pieza audiovisual de presentación del libro.",cinKicker:"OMAR DURÁN GUERRA / PORTAFOLIO CREATIVO",cinTitle:"Palabra, sonido <em>e imagen.</em>",cinDesc:"Escribo historias, creo música y exploro imágenes en movimiento. Distintos lenguajes para construir un universo propio.",cinExplore:"Explorar animaciones",cinRead:"Descubrir mis escritos",nLit:"Literatura",nMus:"Música",nArt:"Ilustración",nAni:"Animación",nCon:"Contacto",nSob:"Sobre mí",ph1:"Luna nueva",ph2:"Creciente",ph3:"Cuarto creciente",ph4:"Gibosa",ph5:"Luna llena",ph6:"Amanecer",tSob:"Sobre mí",aSob:"Mi trabajo se mueve entre la narrativa, la música y las imágenes en movimiento. Publiqué Quince cuentos inusuales con Editorial Gato Blanco y escribo cuentos para la revista Letras Insomnes. Mi música lleva el nombre de Stroma. Soy maestro en ciencias por la UAM-I y colaboro en ideas musicales y video en Alter.lab.",flowCap:"Fotografía dibujada con líneas en movimiento · código",vidCap:"Anuncio del libro",lavCap:"Lavadora · cuento animado",lavPreviewNote:"Avance de 13 segundos. Próximamente: enlace a la obra completa.",cicCap:"Cícada · avance audiovisual · 8 segundos",credit:"Ilustraciones de Quince cuentos inusuales: Boli Nolasco ·",tLit:"Literatura",pLit:"Cuentos, textos largos y un libro.",tMus:"Música",pMus:"Stroma · composiciones y grabaciones.",tArt:"Ilustración",pArt:"Las imágenes del libro, por Boli Nolasco.",tAni:"Animación y código",pAni:"Breves momentos emblemáticos de los cuentos.",tCon:"Contacto",pCon:"Para colaborar, publicar o simplemente escribir.",foot:"Escritura · música · animación",read:"Ver",view:"Ver pieza",lineTitle:"Estudio de líneas",lineDesc:"Una fotografía dibujada por líneas en movimiento, generadas por código. Mueve el cursor sobre ella.",hintBook:"Desplaza para abrir el libro",hintVinyl:"Desplaza para poner el disco",hintArt:"Desplaza para recorrer la galería",hintLav:"Desplaza: ciclo de centrifugado",withSound:"Ver con sonido",close:"Cerrar",visitLbl:"Visitas a este universo creativo",visitNote:"Gracias por estar aquí.",curPlay:"Play",curView:"Ver"},
+en:{loadLbl:"Night edition",scrollHint:"Scroll",sauceKicker:"LITERARY NEWS",sauceText:"I am currently in talks with publishers about the publication of my new book.",sauceStatus:"Publishing discussions underway",sauceContinue:"Explore portfolio ↓",stromaEyebrow:"MUSIC PROJECT",stromaShort:"Compositions, recordings and sonic explorations in dialogue with my stories and moving images.",plKicker:"LISTEN TO THE ALBUM",plTitle:"Put the record on",plDesc:"Every Stroma track, right here.",stromaSpotify:"Listen on Spotify ↗",stromaYoutube:"Watch on YouTube ↗",bookEyebrow:"PUBLISHED WORK / 15 STORIES",bookText1:"A collection of stories in which the everyday opens onto the strange, the intimate, the absurd and the unsettling. Through characters and situations that challenge our sense of reality, the book explores many forms of the unusual: what surprises, disorients or reveals a crack in ordinary experience.",bookText2:"Boli Nolasco’s illustrations expand this narrative world through a visual language that accompanies, interprets and extends the atmosphere of the stories.",bookAuthor:"Writing",bookIllustrations:"Illustrations",bookGalleryTitle:"An illustrated universe",bookGalleryMeta:"FOUR VISIONS OF THE STORIES",bookCreditFoot:"Original illustrations by Boli Nolasco for Quince cuentos inusuales.",bookMediaLabel:"THE BOOK IN IMAGES",bookMediaTitle:"An invitation into its stories",bookMediaDesc:"An audiovisual introduction to the book.",cinKicker:"OMAR DURÁN GUERRA / CREATIVE PORTFOLIO",cinTitle:"Words, sound <em>and image.</em>",cinDesc:"I write stories, create music and explore moving images. Different forms of expression shaping a creative world of my own.",cinExplore:"Explore animations",cinRead:"Discover my writing",nLit:"Writing",nMus:"Music",nArt:"Illustration",nAni:"Motion",nCon:"Contact",nSob:"About",ph1:"New moon",ph2:"Crescent",ph3:"First quarter",ph4:"Gibbous",ph5:"Full moon",ph6:"Dawn",tSob:"About",aSob:"My work moves between fiction, music and moving images. I published Quince cuentos inusuales with Editorial Gato Blanco and write stories for the magazine Letras Insomnes. My music goes by the name Stroma. I hold a master’s degree in science from UAM-I and collaborate on musical ideas and video at Alter.lab.",flowCap:"Photograph drawn with moving lines · code",vidCap:"Book trailer",lavCap:"Lavadora · animated story",lavPreviewNote:"13-second preview. Full film link coming soon.",cicCap:"Cícada · 8-second preview",credit:"Illustrations for Quince cuentos inusuales: Boli Nolasco ·",tLit:"Writing",pLit:"Short stories, longer texts and a book.",tMus:"Music",pMus:"Stroma · compositions and recordings.",tArt:"Illustration",pArt:"The illustrations from the book, by Boli Nolasco.",tAni:"Motion and code",pAni:"Brief emblematic moments from the stories.",tCon:"Contact",pCon:"To collaborate, publish, or simply write.",foot:"Writing · music · animation",read:"View",view:"View piece",lineTitle:"Line study",lineDesc:"A photograph drawn by moving, code-generated lines. Move your cursor over it.",hintBook:"Scroll to open the book",hintVinyl:"Scroll to drop the needle",hintArt:"Scroll through the gallery",hintLav:"Scroll: spin cycle",withSound:"Watch with sound",close:"Close",visitLbl:"Visits to this creative universe",visitNote:"Thank you for being here.",curPlay:"Play",curView:"View"}};
+const LIT=[
+ [["Quince cuentos inusuales","Quince cuentos inusuales"],["Libro de cuentos · 15 relatos · Editorial Gato Blanco","Story collection · 15 tales · Editorial Gato Blanco"],"2021",["Escenarios en cautiverio, hostiles e inusuales surgen de la pluma de Omar Durán Guerra. Los protagonistas que recorren estos relatos turbios van desde una rata preñada en busca de refugio y alimento; los miembros de una resistencia, víctimas de imperios ambiciosos y obsesivos por el poder en un escenario postapocalíptico; hasta los niños desahuciados de un siniestro orfanato donde el abuso y la corrupción definen el destino de los internos.<br><br>Siempre navegando por las risas, tristezas e incertidumbres de la mente humana, apoyándose en una prosa vertiginosa. Quince cuentos que nos adentran en la psicología de los submundos más humanos y desesperados, pasando por la fatalidad y el nihilismo de la vida misma. Visiones que son como pensamientos escabrosos, de conductas de venganza y soledad.","Hostile, unusual settings of captivity spring from the pen of Omar Durán Guerra. The protagonists who move through these murky tales range from a pregnant rat searching for shelter and food; to the members of a resistance, victims of empires ambitious and obsessed with power in a postapocalyptic world; to the doomed children of a sinister orphanage where abuse and corruption decide the fate of the inmates.<br><br>Always navigating the laughter, sorrow and uncertainty of the human mind, carried by a vertiginous prose. Fifteen stories that take us into the psychology of the most human and desperate underworlds, through the fatality and nihilism of life itself. Visions like lurid thoughts, of acts of revenge and loneliness."],"https://a.co/d/04S1v1Fh","assets/images/imagen10.jpg"],
+ [["Cícada","Cícada"],["Cuento","Short story"],"2025",["Un invierno, una planta y una familia que no se dice lo que siente.","A winter, a plant and a family that never says what it feels."],"#cicada","assets/images/imagen16.jpg"],
+ [["Lavadora","Lavadora"],["Cuento","Short story"],"—",["Un invierno helado en Rhode Island, el hambre y una lavadora.","A freezing winter in Rhode Island, hunger and a washing machine."],"#lavadora","assets/images/imagen4.jpg"],
+ [["Letras Insomnes","Letras Insomnes"],["Revista digital · colaboraciones","Digital magazine · contributions"],"—",["He escrito algunos cuentos para Letras Insomnes, revista digital. Entre ellos: <a href='https://letrasinsomnes.com/morenito/' target='_blank' rel='noopener'>Morenito</a> (2024); <a href='https://letrasinsomnes.com/supervisor/' target='_blank' rel='noopener'>Supervisor</a>, <a href='https://letrasinsomnes.com/estufita-escamilla/' target='_blank' rel='noopener'>Estufita Escamilla</a> y <a href='https://letrasinsomnes.com/cicada-en-invierno/' target='_blank' rel='noopener'>Cicada en invierno</a> (2025).","I have written some stories for Letras Insomnes, a digital magazine. Among them: <a href='https://letrasinsomnes.com/morenito/' target='_blank' rel='noopener'>Morenito</a> (2024); <a href='https://letrasinsomnes.com/supervisor/' target='_blank' rel='noopener'>Supervisor</a>, <a href='https://letrasinsomnes.com/estufita-escamilla/' target='_blank' rel='noopener'>Estufita Escamilla</a> and <a href='https://letrasinsomnes.com/cicada-en-invierno/' target='_blank' rel='noopener'>Cicada en invierno</a> (2025)."],"https://letrasinsomnes.com/author/omar-duran-guerra/",""]];
+const ART=[
+ ["01 · Quince cuentos inusuales","Un niño de ojos rojos con un cuchillo en la mano, ante una ventana roja"],
+ ["02 · Quince cuentos inusuales","Un hombre en camiseta blanca, con la mano en el pecho, sobre un fondo amarillo"],
+ ["03 · Quince cuentos inusuales","Una niña de cabello blanco en medio de un desierto dorado"],
+ ["04 · Lavadora","Una rata sobre una lavadora vieja"],
+ ["05 · Quince cuentos inusuales","Una mujer de cabello oscuro entre unos brazos de traje negro, con el ceño fruncido"]];
+
+let lang="es";
+try{const sv=localStorage.getItem("lang");if(sv==="en"||sv==="es")lang=sv}catch(e){}
+const L=()=>D[lang], i18=a=>a[lang==="es"?0:1];
+
+/* forma de la fase lunar (del original): p 0 = nueva, 0.5 = llena */
+function lunarShape(p,r=48){
+ const steps=48,c=Math.cos(2*Math.PI*clamp(p,0,.5)),path=[];
+ for(let j=0;j<=steps;j++){const y=-r+2*r*j/steps;path.push([Math.sqrt(Math.max(0,r*r-y*y)),y])}
+ for(let j=steps;j>=0;j--){const y=-r+2*r*j/steps;path.push([c*Math.sqrt(Math.max(0,r*r-y*y)),y])}
+ return 'M '+path.map(q=>q[0].toFixed(2)+','+q[1].toFixed(2)).join(' L ')+' Z';
 }
-function size(){
- var d=Math.min(devicePixelRatio||1,2),r=cvs.getBoundingClientRect();W=r.width;H=r.height;
- cvs.width=Math.round(W*d);cvs.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
- ctx.fillStyle="rgb("+BG+")";ctx.fillRect(0,0,W,H);
- if(img.naturalWidth)sample();
+const PHASES=[0.02,.15,.25,.38,.5,-1];
+function moonIcon(p,stroke=1.6){
+ if(p<0) return `<svg viewBox="-52 -52 104 104" aria-hidden="true"><path d="M-46 22H46" stroke="#e4bf74" stroke-width="3"/><path d="M-28 22A28 28 0 0 1 28 22Z" fill="#e3b866"/><path d="M0 -30V-18M-30 -10L-21 -2M30 -10L21 -2M-44 8H-33M44 8H33" stroke="#e3b866" stroke-width="4" stroke-linecap="round"/></svg>`;
+ return `<svg viewBox="-52 -52 104 104" aria-hidden="true"><circle r="47" fill="#1a2433" stroke="#d8b879" stroke-opacity=".75" stroke-width="${stroke*2}" class="mc"/><path fill="#f7e7bf" d="${lunarShape(p,46)}"/></svg>`;
 }
-function seed(){P=[];var n=Math.round(Math.min(2200,Math.max(800,W*H/140)));for(var k=0;k<n;k++)P.push({x:Math.random()*W,y:Math.random()*H,l:26+Math.random()*80})}
-function step(fade){
- t+=.0016;
- if(fade&&base){ctx.globalAlpha=.03;ctx.drawImage(base,0,0,W,H);ctx.globalAlpha=1}
- ctx.lineCap="round";
- for(var i=0;i<P.length;i++){
-  var p=P[i],a=(Math.sin(p.x*.011+t*3)+Math.cos(p.y*.013-t*2.2)+Math.sin((p.x+p.y)*.006+t))*1.35,
-   nx=p.x+Math.cos(a)*1.3,ny=p.y+Math.sin(a)*1.3,ix=(p.x|0),iy=(p.y|0);
-  if(ix>=0&&iy>=0&&ix<pw&&iy*pw+ix<pix.length/4){
-   var q=(iy*pw+ix)*4,r=pix[q],g=pix[q+1],b=pix[q+2],lum=(r+g+b)/765,k=1.28;
-   ctx.strokeStyle="rgba("+Math.min(255,r*k+8)+","+Math.min(255,g*k+8)+","+Math.min(255,b*k+10)+","+(.28+lum*.62).toFixed(2)+")";
-   ctx.lineWidth=.55+lum*1.25;
-   ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
+$$('[data-moon]').forEach(el=>{el.innerHTML=moonIcon(PHASES[+el.dataset.moon])});
+
+/* =========================================================
+   TEXTO CINÉTICO: separa en palabras y letras, conserva <em>
+   ========================================================= */
+function split(el){
+ const walk=(node,out)=>{
+  [...node.childNodes].forEach(n=>{
+   if(n.nodeType===3){
+    n.textContent.split(/(\s+)/).forEach(p=>{
+     if(!p)return;
+     if(/^\s+$/.test(p)){out.appendChild(document.createTextNode(' '));return}
+     const w=document.createElement('span');w.className='w';
+     [...p].forEach(ch=>{const c=document.createElement('span');c.className='c';c.textContent=ch;w.appendChild(c)});
+     out.appendChild(w);
+    });
+   }else if(n.nodeType===1){const cl=n.cloneNode(false);walk(n,cl);out.appendChild(cl)}
+  });
+ };
+ const f=document.createDocumentFragment();walk(el,f);el.innerHTML='';el.appendChild(f);el.classList.add('split');
+ return $$('.c',el);
+}
+const KIN=new Map();
+function kin(el){const chars=split(el);chars.forEach(c=>{c._w=300;c._s=30});KIN.set(el,chars);return chars}
+function kinFrame(){
+ if(!HOVER||REDUCED)return;
+ for(const [el,chars] of KIN){
+  const r=el.getBoundingClientRect();if(r.bottom<-50||r.top>H+50)continue;
+  const R=Math.max(140,r.height*1.1);
+  const far=mouse.py<r.top-R||mouse.py>r.bottom+R;if(far&&el._rest)continue;let rest=true;
+  for(const c of chars){
+   const cr=c.getBoundingClientRect(),d=Math.hypot(cr.left+cr.width/2-mouse.px,cr.top+cr.height/2-mouse.py);
+   const f=sstep(R,0,d);
+   const w=lerp(c._w,300+520*f,.16),s=lerp(c._s,30+70*f,.16);
+   if(Math.abs(w-c._w)>.4){c._w=w;c._s=s;c.style.fontVariationSettings=`"wght" ${w.toFixed(0)}, "SOFT" ${s.toFixed(0)}, "opsz" 144`;rest=false}
   }
-  p.x=nx;p.y=ny;p.l--;
-  if(p.x<0||p.x>W||p.y<0||p.y>H||p.l<0){p.x=Math.random()*W;p.y=Math.random()*H;p.l=26+Math.random()*80}
+  el._rest=far&&rest;
  }
 }
-function start(){
- size();seed();ready=true;
- for(var f=0;f<(still?420:150);f++)step(false);
-}
-img.onload=function(){if(!cvs||!ctx)return;start();if(!still)(function loop(){step(true);requestAnimationFrame(loop)})()};
-img.src=PHOTO;
-var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(ready)start()},200)});
 
-/* Fases lunares de las secciones, coherentes de luna nueva a luna llena.
-   La ilustración fija sigue el desplazamiento sin depender de GSAP. */
-var moonLight=document.getElementById("moon-lit");
-var sections=[].slice.call(document.querySelectorAll("section.s"));
-var PH=[0,0.15,0.25,0.38,0.5,0.5],moonQueued=0;
-function lunarShape(p){
- var r=48,steps=56,c=Math.cos(2*Math.PI*Math.max(0,Math.min(.5,p))),path=[];
- for(var j=0;j<=steps;j++){
-  var y=-r+2*r*j/steps,x=Math.sqrt(Math.max(0,r*r-y*y));
-  path.push([x,y]);
+/* =========================================================
+   RENDER DEL DOM BILINGÜE
+   ========================================================= */
+function row(left,title,desc,right,peek){return `<div class="row rv"${peek?` data-peek="${peek}"`:''}><span class="mono">${left}</span><div><h3>${title}</h3>${desc?`<p>${desc}</p>`:''}</div><div class="r">${right}</div></div>`}
+let aboutST=null;
+function setupAbout(){
+ const p=$('#about');if(!p)return;
+ p.innerHTML=L().aSob.split(/\s+/).map(w=>`<span class="wd">${w}</span>`).join(' ');
+ if(aboutST){aboutST.scrollTrigger&&aboutST.scrollTrigger.kill();aboutST.kill();aboutST=null}
+ if(window.gsap&&window.ScrollTrigger&&!REDUCED){
+  aboutST=gsap.fromTo($$('.wd',p),{opacity:.13},{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:p,start:'top 80%',end:'bottom 55%',scrub:true}});
  }
- for(var j=steps;j>=0;j--){
-  var y=-r+2*r*j/steps,x=c*Math.sqrt(Math.max(0,r*r-y*y));
-  path.push([x,y]);
- }
- return 'M '+path.map(function(q){return q[0].toFixed(2)+','+q[1].toFixed(2)}).join(' L ')+' Z';
 }
-function updateMoon(){
- moonQueued=0;
- var marker=window.scrollY+window.innerHeight*.45;
- var tops=sections.map(function(el){return el.getBoundingClientRect().top+window.scrollY});
- var phase=PH[0],idx=-1;
- for(var k=0;k<tops.length;k++)if(marker>=tops[k])idx=k;
- if(idx>=0){
-  phase=PH[idx];
-  if(idx<tops.length-1){
-   var t=(marker-tops[idx])/(tops[idx+1]-tops[idx]);
-   t=Math.max(0,Math.min(1,t));
-   phase=PH[idx]+(PH[idx+1]-PH[idx])*t;
-  }
- }
- if(moonLight)moonLight.setAttribute('d',lunarShape(phase));
+function render(first){
+ root.lang=lang;root.setAttribute('data-lang',lang);
+ $('#lang').textContent=lang==='es'?'EN':'ES';
+ $$('[data-t]').forEach(e=>{const k=e.getAttribute('data-t');if(k==='aSob')return;const v=L()[k];if(v==null)return;if(e.hasAttribute('data-html'))e.innerHTML=v;else e.textContent=v;if(e.hasAttribute('data-kin'))kin(e)});
+ if(first)$$('[data-kin]:not([data-t])').forEach(kin);
+ $('#litList').innerHTML=LIT.map(x=>row(x[2],i18(x[0]),i18(x[3]),`<span class="mono">${i18(x[1])}</span><br><a class="go" href="${x[4]}"${x[4][0]==='h'?' target="_blank" rel="noopener"':''}>${L().read}</a>`,x[5])).join('');
+ $$('.rows .rv').forEach(e=>{e.classList.remove('rv')});
+ setupAbout();bindPeek();bindAnchors();
+ updatePhaseLabel(true);
+ if(window.ScrollTrigger)ScrollTrigger.refresh();
 }
-function queueMoon(){if(!moonQueued)moonQueued=requestAnimationFrame(updateMoon)}
-addEventListener('scroll',queueMoon,{passive:true});
-addEventListener('resize',queueMoon);
-updateMoon();
+$('#lang').addEventListener('click',()=>{lang=lang==='es'?'en':'es';try{localStorage.setItem('lang',lang)}catch(e){}render(false)});
+
+/* =========================================================
+   ENTRADA: RATÓN, SCROLL, LENIS
+   ========================================================= */
+const mouse={px:W/2,py:H/2,nx:0,ny:0,sx:0,sy:0,t:0};
+addEventListener('pointermove',e=>{mouse.px=e.clientX;mouse.py=e.clientY;mouse.nx=e.clientX/W*2-1;mouse.ny=-(e.clientY/H*2-1);mouse.t=performance.now()},{passive:true});
+let lenis=null;
+if(window.Lenis&&!REDUCED){lenis=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:.95});lenis.stop()}
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);if(lenis)lenis.on('scroll',ScrollTrigger.update)}
+function scrollToEl(t){const el=typeof t==='string'?$(t):t;if(!el)return;if(lenis)lenis.scrollTo(el,{offset:-10,duration:1.6});else el.scrollIntoView({behavior:REDUCED?'auto':'smooth'})}
+function bindAnchors(){$$('a[href^="#"]').forEach(a=>{if(a._b)return;a._b=1;a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1&&$(h)){e.preventDefault();scrollToEl(h)}})})}
+let vel=0,velS=0,lastY=scrollY;
+
+/* vista previa de filas */
+const peek=$('.peek'),peekImg=$('.peek img');const pk={x:0,y:0,on:false,r:0};
+function bindPeek(){
+ if(!HOVER)return;
+ $$('.row[data-peek]').forEach(r=>{
+  r.addEventListener('mouseenter',()=>{peekImg.src=r.dataset.peek;pk.on=true;peek.classList.add('on')});
+  r.addEventListener('mouseleave',()=>{pk.on=false;peek.classList.remove('on')});
+ });
+}
+function peekFrame(){
+ if(!pk.on&&!peek.classList.contains('on'))return;
+ const tx=mouse.px+40,ty=mouse.py-peek.offsetHeight/2;const dx=tx-pk.x;pk.x=lerp(pk.x,tx,.14);pk.y=lerp(pk.y,ty,.14);pk.r=lerp(pk.r,clamp(dx*.05,-10,10),.1);
+ peek.style.transform=`translate3d(${pk.x}px,${pk.y}px,0) rotate(${pk.r}deg)`;
+}
+/* botones magnéticos */
+function magFrame(){
+ if(!HOVER)return;
+ $$('[data-mag]').forEach(el=>{
+  const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const dx=mouse.px-cx,dy=mouse.py-cy;
+  const inside=Math.abs(dx)<r.width/2+40&&Math.abs(dy)<r.height/2+40;
+  el._mx=lerp(el._mx||0,inside?dx*.22:0,.15);el._my=lerp(el._my||0,inside?dy*.3:0,.15);
+  el.style.transform=`translate(${el._mx.toFixed(2)}px,${el._my.toFixed(2)}px)`;
+ });
+}
+/* cabecera, progreso y fase */
+const SECS=['#top','#sauce','#lit','#mus','#art','#ani','#sob','#con'].map(q=>$(q));
+let secIdx=0,secT=0,secNext=1e9,phaseShown=-2;
+function secFrame(){
+ const marker=H*.5;let idx=0;
+ for(let k=0;k<SECS.length;k++){if(SECS[k].getBoundingClientRect().top<=marker)idx=k}
+ const a=SECS[idx].getBoundingClientRect().top,b=idx<SECS.length-1?SECS[idx+1].getBoundingClientRect().top:a+SECS[idx].offsetHeight;
+ secIdx=idx;secT=clamp((marker-a)/Math.max(1,b-a));secNext=idx<SECS.length-1?b-marker:1e9;
+ const max=document.documentElement.scrollHeight-H;const prog=clamp(scrollY/Math.max(1,max));
+ $('.prog').style.transform=`scaleX(${prog})`;
+ $('.mast').classList.toggle('solid',scrollY>40);
+ updatePhaseLabel(false);
+}
+function updatePhaseLabel(force){
+ const ph=secIdx>=2?secIdx-2:-1;
+ if(ph===phaseShown&&!force)return;phaseShown=ph;
+ $('#phase-now').textContent=ph>=0?'· '+L()['ph'+(ph+1)]:'';
+ $$('nav a').forEach((a,i)=>a.classList.toggle('on',i===ph||(ph===4&&i===4)));
+ const pv=ph<0?0.02:(ph>=4?.5:PHASES[ph]);$('#brand-lit').setAttribute('d',lunarShape(pv,44));
+}
+
+/* =========================================================
+   REPRODUCTOR
+   ========================================================= */
+const lb=$('.lb'),lbv=$('.lb video');
+function openVideo(src,labelKey){
+ lbv.src=src;$('.lb .cap').textContent=L()[labelKey]||'';lb.classList.add('open');lenis&&lenis.stop();
+ lbv.currentTime=0;lbv.play().catch(()=>{});
+}
+function closeVideo(){lb.classList.remove('open');lbv.pause();lenis&&lenis.start()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-video]');if(t){e.preventDefault();openVideo(t.dataset.video,t.dataset.vlabel)}});
+$('.lb .x').addEventListener('click',closeVideo);
+lb.addEventListener('click',e=>{if(e.target===lb)closeVideo()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))closeVideo()});
+/* el anuncio del libro se previsualiza mudo al pasar o al verse */
+(function(){const v=$('.vbox video');const box=$('.vbox');
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&!REDUCED){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.4});io.observe(box);
 })();
 
-/* movimiento ligado al scroll con GSAP (sobrio) */
+/* =========================================================
+   ESTUDIO DE LÍNEAS (pieza original de la portada, ahora interactiva)
+   ========================================================= */
 (function(){
- if(!window.gsap||!window.ScrollTrigger||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- gsap.registerPlugin(ScrollTrigger);
- try{ScrollTrigger.config({ignoreMobileResize:true})}catch(e){}
- document.documentElement.classList.add("gsap");
- var $=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
- var st=function(t,s,e){return {trigger:t,start:s,end:e,scrub:true}};
- /* barra de progreso de lectura */
- var bar=document.createElement("div");bar.className="prog";document.body.appendChild(bar);
- gsap.to(bar,{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
- /* portada: entrada suave y salida con paralaje */
- var h1=$(".hero h1")[0];
- if(h1){
-  gsap.from(h1,{y:34,opacity:0,duration:1.7,ease:"power3.out",delay:.15});
-  gsap.from($(".hero .lede,.hero .mono"),{y:16,opacity:0,duration:1.2,ease:"power2.out",stagger:.12,delay:.7});
-  gsap.to(h1.parentElement,{yPercent:-9,opacity:.2,ease:"none",scrollTrigger:st(".hero","top top","bottom 15%")});
+ const cvs=$('#flow');if(!cvs)return;const ctx=cvs.getContext('2d');const img=new Image();
+ let Wc=0,Hc=0,P=[],t=0,pix=null,pw=0,base=null,running=false,seedv=1;
+ const rnd=()=>{seedv=(seedv*16807)%2147483647;return (seedv-1)/2147483646};
+ const m={x:-999,y:-999};
+ cvs.addEventListener('pointermove',e=>{const r=cvs.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+ cvs.addEventListener('pointerleave',()=>{m.x=m.y=-999});
+ function sample(){
+  const o=document.createElement('canvas');o.width=Math.max(1,Math.round(Wc));o.height=Math.max(1,Math.round(Hc));
+  const c=o.getContext('2d'),s=Math.max(o.width/img.naturalWidth,o.height/img.naturalHeight),w=img.naturalWidth*s,h=img.naturalHeight*s;
+  c.drawImage(img,(o.width-w)/2,(o.height-h)/2,w,h);
+  try{pix=c.getImageData(0,0,o.width,o.height).data}catch(e){pix=null;return}
+  pw=o.width;const dm=document.createElement('canvas');dm.width=o.width;dm.height=o.height;const dc=dm.getContext('2d');
+  dc.fillStyle='rgb(10,15,22)';dc.fillRect(0,0,o.width,o.height);dc.globalAlpha=.45;dc.drawImage(o,0,0);base=dm;ctx.drawImage(dm,0,0,Wc,Hc);
  }
- if($("#flow")[0])gsap.fromTo("#flow",{scale:1.12,yPercent:-4},{scale:1.12,yPercent:5,ease:"none",scrollTrigger:st(".hero","top top","bottom top")});
- if($(".moon")[0])gsap.to(".moon",{yPercent:-16,ease:"none",scrollTrigger:{start:0,end:"max",scrub:true}});
- /* títulos de sección: avanzan con el scroll */
- $("section.s").forEach(function(sec){
-  var h=$(".sh h2",sec)[0],p=$(".sh p",sec)[0],n=$(".sh > .mono",sec)[0];
-  if(h)gsap.from(h,{y:44,opacity:0,ease:"none",scrollTrigger:st(sec,"top 90%","top 50%")});
-  if(n)gsap.from(n,{y:-16,opacity:0,ease:"none",scrollTrigger:st(sec,"top 90%","top 55%")});
-  if(p)gsap.from(p,{y:26,opacity:0,ease:"none",scrollTrigger:st(sec,"top 82%","top 42%")});
- });
- var ab=$(".about p")[0];if(ab)gsap.from(ab,{y:34,opacity:0,ease:"none",scrollTrigger:st(ab,"top 92%","top 62%")});
- var big=$(".contact a.big")[0];if(big)gsap.from(big,{y:36,opacity:0,ease:"none",scrollTrigger:st(big,"top 96%","top 66%")});
- /* filas: entran en cascada; las ondas de audio crecen */
- gsap.set($(".row"),{opacity:0,y:26});
- ScrollTrigger.batch($(".row"),{start:"top 92%",once:true,onEnter:function(b){
-  gsap.to(b,{opacity:1,y:0,duration:1,stagger:.12,ease:"power2.out",overwrite:true});
-  b.forEach(function(r){var w=$(".wf i",r);if(w.length)gsap.from(w,{scaleY:0,duration:1.1,stagger:.012,ease:"power2.out",delay:.25})});
- }});
- /* imágenes: paralaje interno dentro de su marco */
- $(".il img,.colg img").forEach(function(img){
-  var w=document.createElement("div");w.className="pw";img.parentNode.insertBefore(w,img);w.appendChild(img);
-  gsap.fromTo(img,{yPercent:-7,scale:1.14},{yPercent:7,scale:1.14,ease:"none",scrollTrigger:st(w,"top bottom","bottom top")});
- });
- /* videos: el marco se abre como un obturador */
- $(".frm,.vfrm").forEach(function(f){
-  gsap.fromTo(f,{clipPath:"inset(14% 7% 14% 7%)"},{clipPath:"inset(0% 0% 0% 0%)",ease:"none",scrollTrigger:st(f,"top 94%","top 48%")});
- });
- /* logo de Stroma: los colores fluyen según avanzas por la sección */
- /* Quince cuentos: movimiento sutil en la portada y las cuatro ilustraciones.
-    Se desplazan dentro de cada marco al hacer scroll, no al cargar el sitio. */
- var cover=$(".book-cover img")[0];
- if(cover)gsap.fromTo(cover,{scale:1.08,yPercent:-3},{scale:1.08,yPercent:3,ease:"none",scrollTrigger:st(cover.parentElement,"top bottom","bottom top")});
- $(".book-gallery figure").forEach(function(fig,idx){
-   var photo=$("img",fig)[0];if(!photo)return;
-   gsap.fromTo(photo,{scale:1.12,yPercent:idx%2===0?-6:6},{scale:1.12,yPercent:idx%2===0?6:-6,ease:"none",scrollTrigger:st(fig,"top bottom","bottom top")});
- });
- window.__refresh=function(){ScrollTrigger.refresh()};
- addEventListener("load",function(){ScrollTrigger.refresh()});
+ function size(){const d=Math.min(devicePixelRatio||1,2),r=cvs.getBoundingClientRect();Wc=r.width;Hc=r.height;cvs.width=Math.round(Wc*d);cvs.height=Math.round(Hc*d);ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='rgb(10,15,22)';ctx.fillRect(0,0,Wc,Hc);if(img.naturalWidth)sample()}
+ function seed(){P=[];const n=Math.round(Math.min(2400,Math.max(700,Wc*Hc/120)));for(let k=0;k<n;k++)P.push({x:rnd()*Wc,y:rnd()*Hc,l:26+rnd()*80})}
+ function step(fade){
+  if(!pix)return;t+=.0016;
+  if(fade&&base){ctx.globalAlpha=.035;ctx.drawImage(base,0,0,Wc,Hc);ctx.globalAlpha=1}
+  ctx.lineCap='round';
+  for(const p of P){
+   let a=(Math.sin(p.x*.011+t*3)+Math.cos(p.y*.013-t*2.2)+Math.sin((p.x+p.y)*.006+t))*1.35;
+   const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy),R=110;let sp=1.3;
+   if(d<R){const f=1-d/R;a=lerp(a,Math.atan2(dy,dx)+Math.PI/2,f*.9);sp+=f*2.2}
+   const nx=p.x+Math.cos(a)*sp,ny=p.y+Math.sin(a)*sp,ix=p.x|0,iy=p.y|0;
+   if(ix>=0&&iy>=0&&ix<pw&&(iy*pw+ix)<pix.length/4){
+    const q=(iy*pw+ix)*4,r=pix[q],g=pix[q+1],b=pix[q+2],lum=(r+g+b)/765,k=1.3,hot=d<R?(1-d/R):0;
+    ctx.strokeStyle=`rgba(${Math.min(255,r*k+8+hot*120)},${Math.min(255,g*k+8+hot*80)},${Math.min(255,b*k+10)},${(.28+lum*.62).toFixed(2)})`;
+    ctx.lineWidth=.55+lum*1.25+hot*.8;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(nx,ny);ctx.stroke();
+   }
+   p.x=nx;p.y=ny;p.l--;
+   if(p.x<0||p.x>Wc||p.y<0||p.y>Hc||p.l<0){p.x=rnd()*Wc;p.y=rnd()*Hc;p.l=26+rnd()*80}
+  }
+ }
+ function loop(){if(!running)return;step(true);requestAnimationFrame(loop)}
+ img.onload=()=>{size();seed();for(let f=0;f<(REDUCED?420:160);f++)step(false);
+  new IntersectionObserver(es=>es.forEach(en=>{const was=running;running=en.isIntersecting&&!REDUCED;if(running&&!was)loop()})).observe(cvs)};
+ img.src='assets/images/imagen17.jpg';
+ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(img.naturalWidth){size();seed()}},250)});
 })();
+
+/* =========================================================
+   CARGA
+   ========================================================= */
+const ld={p:0,target:0,done:false,t0:performance.now(),ready:false};
+function loaderFrame(dt){
+ if(ld.done)return;
+ ld.p=Math.min(ld.target,ld.p+Math.max((ld.target-ld.p)*Math.min(1,dt*4),dt*.25));
+ $('#ld-n').textContent=String(Math.round(ld.p*100)).padStart(3,'0');
+ $('#ld-lit').setAttribute('d',lunarShape(ld.p*.5));
+ if(ld.ready&&ld.p>=.999&&performance.now()-ld.t0>1700)reveal();
+}
+function reveal(){
+ ld.done=true;$('#ld-n').textContent='100';$('#loader').classList.add('out');document.body.classList.remove('loading');
+ lenis&&lenis.start();
+ const h1c=$$('.hero h1 .c');
+ if(window.gsap){
+  gsap.from(h1c,{yPercent:115,rotate:7,duration:1.6,ease:'expo.out',stagger:.028,delay:.35});
+  gsap.from(['.hero .eyebrow','.hero .desc','.hero .actions','.scroll-hint'],{y:24,opacity:0,duration:1.3,ease:'power3.out',stagger:.12,delay:.9});
+  if(hero)gsap.to(hero.mat.uniforms.uIntro,{value:1,duration:2.6,ease:'power2.inOut',delay:.15});
+ }else if(hero)hero.mat.uniforms.uIntro.value=1;
+ setTimeout(()=>{$('#loader').style.display='none'},1500);
+ setupReveals();
+}
+setTimeout(()=>{ld.target=1;ld.ready=true},9000); // red de seguridad
+
+/* revelados con ScrollTrigger */
+function setupReveals(){
+ if(!window.gsap||!window.ScrollTrigger||REDUCED){$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'});return}
+ $$('.rv').forEach(e=>gsap.to(e,{opacity:1,y:0,duration:1.3,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%',once:true}}));
+ $$('.sh').forEach(sh=>{
+  const h=$('h2',sh);const cs=$$('.c',h);const num=$('.num',sh),p=$('p',sh),rule=$('.rule',sh);
+  const tl=gsap.timeline({scrollTrigger:{trigger:sh,start:'top 82%',once:true}});
+  tl.from(rule,{scaleX:0,duration:1.4,ease:'expo.inOut'},0).from(cs,{yPercent:115,rotate:6,duration:1.3,ease:'expo.out',stagger:.03},.15).from(num,{y:-20,opacity:0,duration:1,ease:'power3.out'},.2);
+  if(p)tl.from(p,{y:20,opacity:0,duration:1,ease:'power3.out'},.5);
+  const mc=$('.mc',sh);if(mc){const len=2*Math.PI*47;mc.style.strokeDasharray=len;tl.fromTo(mc,{strokeDashoffset:len},{strokeDashoffset:0,duration:1.8,ease:'power2.inOut'},.1)}
+ });
+ const arcs=$$('.sauce-arc path');arcs.forEach(p=>{const l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l});
+ gsap.to(arcs,{strokeDashoffset:0,duration:1.6,ease:'power2.inOut',stagger:.12,scrollTrigger:{trigger:'#sauce',start:'top 75%',once:true}});
+ const st=$$('.sauce-title .c');gsap.from(st,{yPercent:115,rotate:8,duration:1.5,ease:'expo.out',stagger:.05,scrollTrigger:{trigger:'#sauce',start:'top 70%',once:true}});
+ const bh=$$('.book-intro h3 .c');gsap.from(bh,{yPercent:115,duration:1.3,ease:'expo.out',stagger:.02,scrollTrigger:{trigger:'.book-intro',start:'top 80%',once:true}});
+ gsap.from('.big .c',{yPercent:115,duration:1.2,ease:'expo.out',stagger:.018,scrollTrigger:{trigger:'.big',start:'top 92%',once:true}});
+}
+
+/* =========================================================
+   WEBGL
+   ========================================================= */
+let renderer=null,scene,camera,bgScene,bgCam,hero=null;const MODS=[];
+const isFile=location.protocol==='file:';
+function noGL(msg){
+ root.classList.add('no-gl');
+ $$('[data-fallback]').forEach(el=>{el.style.background=`#0a0f16 center/cover no-repeat url("${el.dataset.fallback}")`});
+ if(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),9000)}
+}
+if(isFile){noGL('Para ver el 3D, abre esta página desde un servidor (no como archivo local).')}
+else{try{renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'})}catch(e){renderer=null;noGL()}}
+
+const RBOX=`float rbox(vec2 uv,vec2 sz,float R){vec2 q=abs((uv-.5)*sz)-sz*.5+R;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-R;return clamp(.5-d,0.,1.);}`;
+const NOISE=`
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);
+vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);
+vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;i=mod289(i);
+vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;
+return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
+float fbm(vec3 p){float f=0.,a=.5;for(int i=0;i<4;i++){f+=a*snoise(p);p*=2.02;a*=.5;}return f;}
+vec2 coverUV(vec2 uv,vec2 pl,vec2 im){float rp=pl.x/pl.y,ri=im.x/im.y;vec2 s=rp>ri?vec2(1.,ri/rp):vec2(rp/ri,1.);return (uv-.5)*s+.5;}
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+vec3 hue(float h){return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}
+`;
+const VUV=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const VCLIP=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+
+/* ayudas de colocación: 1 unidad = 1 px CSS en z = 0 */
+function placeAt(obj,r,z=0,ox=0,oy=0){const k=(DIST-z)/DIST;obj.position.set((r.left+r.width/2-W/2+ox)*k,-(r.top+r.height/2-H/2+oy)*k,z)}
+function inView(r,m=150){return r.bottom>-m&&r.top<H+m}
+function pinP(el){const r=el.getBoundingClientRect();return clamp(-r.top/Math.max(1,r.height-H))}
+
+/* recursos */
+const IMG={hero:['imagen3.jpg',2048,1146],escena:['el-sauce-escena.webp',1604,1200],foto:['el-sauce-foto.webp',1280,960],cover:['imagen5.jpg',640,1920],i6:['imagen6.jpg',640,1152],i7:['imagen7.jpg',640,768],i8:['imagen8.jpg',640,768],i9:['imagen9.jpg',640,1152],a11:['imagen11.jpg',636,1148],a12:['imagen12.jpg',636,765],a13:['imagen13.jpg',634,1920],a14:['imagen14.jpg',638,764],a15:['imagen15.jpg',638,1149],cic:['imagen16.jpg',1280,720],rat:['imagen4.jpg',1280,720],fluid:['imagen2.jpg',1400,783],mask:['imagen1.png',870,607],logo:['stroma-logo-visible.png',870,607]};
+let manager,texLoader,imgLoader;
+function TX(k){const [f,w,h]=IMG[k];const t=texLoader.load('assets/images/'+f);t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;t.userData.size=new THREE.Vector2(w,h);return t}
+const loadImg=k=>new Promise(res=>imgLoader.load('assets/images/'+IMG[k][0],res,undefined,()=>res(null)));
+function cnv(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')]}
+function fit(ctx,img,x,y,w,h,px=.5,py=.5){if(!img)return;const s=Math.max(w/img.naturalWidth,h/img.naturalHeight),iw=img.naturalWidth*s,ih=img.naturalHeight*s;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,x+(w-iw)*px,y+(h-ih)*py,iw,ih);ctx.restore()}
+function ctex(c,srgb){const t=new THREE.CanvasTexture(c);t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;t.anisotropy=8;return t}
+function noiseFill(ctx,w,h,a=.05,seed=7){let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};for(let k=0;k<w*h/60;k++){ctx.fillStyle=`rgba(${r()>.5?255:0},${r()>.5?240:0},${r()>.5?220:0},${a*r()})`;ctx.fillRect(r()*w,r()*h,1+r()*2,1+r()*2)}}
+function makeVideo(src,poster){const v=document.createElement('video');v.src=src;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.crossOrigin='anonymous';const t=new THREE.VideoTexture(v);t.colorSpace=THREE.NoColorSpace;return {v,t,playing:false,
+ set(on){if(on&&!this.playing){this.playing=true;v.play().catch(()=>{this.playing=false})}else if(!on&&this.playing){this.playing=false;v.pause()}}}}
+
+/* ---------- FONDO: noche, estrellas, nebulosa, amanecer ---------- */
+function makeSky(){
+ const mat=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uRes:{value:new THREE.Vector2(W,H)},uMouse:{value:new THREE.Vector2()},uScroll:{value:0},uDawn:{value:0}},vertexShader:VCLIP,depthTest:false,depthWrite:false,
+ fragmentShader:NOISE+`uniform float uTime,uScroll,uDawn;uniform vec2 uRes,uMouse;varying vec2 vUv;
+ float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+ float stars(vec2 uv,float sc,float th){vec2 g=uv*sc;vec2 id=floor(g),f=fract(g)-.5;float n=h21(id);if(n<th)return 0.;vec2 o=vec2(h21(id+1.3),h21(id+7.1))-.5;float d=length(f-o*.7);float tw=.55+.45*sin(uTime*(.8+n*2.5)+n*40.);return smoothstep(.07*(n-th)/(1.-th)+.012,0.,d)*tw;}
+ void main(){vec2 uv=vUv;vec2 p=(uv-.5)*vec2(uRes.x/uRes.y,1.);
+  vec3 col=mix(vec3(.039,.059,.086),vec3(.016,.027,.047),uv.y);
+  float n=fbm(vec3(p*1.3+uMouse*.04,uTime*.015+uScroll*.00004));
+  col+=vec3(.11,.085,.04)*smoothstep(.05,.8,n)*.32+vec3(.02,.05,.10)*smoothstep(-.3,.5,-n)*.35;
+  float s=0.;for(int i=0;i<3;i++){float fi=float(i);vec2 q=p+uMouse*(.008+.014*fi)+vec2(0.,uScroll*(.00004+.00007*fi));s+=stars(q,38.+fi*34.,.87+fi*.025)*(1.-fi*.22);}
+  col+=vec3(1.,.96,.88)*s*(1.-uDawn*.9);
+  float hz=smoothstep(.85,-.15,uv.y);
+  vec3 dawn=mix(vec3(.13,.09,.12),vec3(.93,.58,.31),pow(hz,2.));
+  col=mix(col,dawn,uDawn*hz*.9);
+  col+=vec3(.95,.74,.42)*pow(max(0.,1.-length(p-vec2(0.,-.8))*.9),3.)*uDawn*.55;
+  col*=1.-.32*dot(uv-.5,uv-.5)*2.;
+  gl_FragColor=vec4(col,1.);}`});
+ bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat));
+ return {mat,update(dt,t){const u=mat.uniforms;u.uTime.value=t;u.uRes.value.set(W,H);u.uMouse.value.set(mouse.sx,mouse.sy);u.uScroll.value=scrollY;
+  const con=SECS[7].getBoundingClientRect();u.uDawn.value=sstep(H*1.1,H*.1,con.top)}};
+}
+
+/* ---------- LUNA 3D con fases ---------- */
+function makeMoon(){
+ const mat=new THREE.ShaderMaterial({transparent:true,uniforms:{uLight:{value:new THREE.Vector3(0,0,1)},uOpacity:{value:0}},
+ vertexShader:`varying vec3 vN;varying vec3 vP;void main(){vN=normalize(normalMatrix*normal);vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:NOISE+`uniform vec3 uLight;uniform float uOpacity;varying vec3 vN;varying vec3 vP;
+ void main(){vec3 N=normalize(vN);
+  float maria=smoothstep(.05,.42,fbm(vP*.85+vec3(2.,5.,1.)));
+  float det=fbm(vP*4.2+7.)*.5+.5;float fine=snoise(vP*11.)*.5+.5;
+  vec3 alb=mix(vec3(.95,.91,.82),vec3(.56,.57,.62),maria*.62);alb*=.86+.16*det+.04*fine;
+  float ndl=dot(N,normalize(uLight));float lit=smoothstep(-.05,.32,ndl);
+  vec3 col=alb*lit*1.06+alb*vec3(.16,.2,.3)*.11*(1.-lit);
+  float rim=pow(1.-clamp(N.z,0.,1.),2.4);col+=vec3(.89,.72,.40)*rim*(.16+.38*lit);
+  gl_FragColor=vec4(col,uOpacity);}`});
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),mat);scene.add(mesh);
+ const halo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{uA:{value:0}},vertexShader:VUV,
+  fragmentShader:`uniform float uA;varying vec2 vUv;void main(){float r=length(vUv-.5)*2.;float g=exp(-r*r*4.)*.55+exp(-r*12.)*.0;gl_FragColor=vec4(vec3(.89,.72,.42)*g*uA*smoothstep(1.,.3,r),1.);}`}));
+ scene.add(halo);
+ // fotogramas por sección: x,y en fracción del ancho/alto desde el centro, r en fracción de min(W,H)
+ const K=[{x:.34,y:.22,r:.09,p:.02,o:0},{x:.34,y:.24,r:.085,p:.02,o:.95},{x:.36,y:.22,r:.1,p:.03,o:1},{x:.36,y:.22,r:.1,p:.15,o:1},{x:0,y:.07,r:.065,p:.25,o:1},{x:.36,y:.22,r:.1,p:.38,o:1},{x:.36,y:-.02,r:.29,p:.5,o:1},{x:.36,y:-.9,r:.24,p:.5,o:1,sink:1}];
+ const Z=-500,cur={x:.3,y:.24,r:.1,p:.02,o:0};let spin=0;
+ return {update(dt,t){
+  const a=K[secIdx],b=K[Math.min(secIdx+1,K.length-1)],e=secIdx<K.length-1?eio(sstep(H*.9,0,secNext)):0;
+  const big=!b.sink&&(Math.abs(a.r-b.r)>.04||Math.abs(a.x-b.x)+Math.abs(a.y-b.y)>.3);let fade=1;
+  if(big){const src=e<.5?a:b;for(const k of ['x','y','r','o'])cur[k]=src[k];cur.p=lerp(a.p,b.p,e);fade=Math.abs(1-2*e)}
+  else for(const k of ['x','y','r','p','o'])cur[k]=lerp(a[k],b[k],e);
+  const mob=isMobile();const k=(DIST-Z)/DIST;const R=cur.r*Math.min(W,H)*(mob?(secIdx===6?1.6:.95):1);
+  let x=cur.x*W*(mob?.9:1),y=cur.y*H;
+  if(mob&&secIdx!==4){y=Math.max(y,H*.36);}
+  mesh.position.set((x+mouse.sx*12)*k,(y+mouse.sy*8)*k,Z);mesh.scale.setScalar(R*k);
+  spin+=dt*.03;mesh.rotation.set(.25+mouse.sy*.15,spin+mouse.sx*.2,.1);
+  const th=cur.p*Math.PI*2;mat.uniforms.uLight.value.set(Math.sin(th),.12,-Math.cos(th));
+  let op=cur.o*sstep(0,.35,fade);if(mob&&secIdx!==4)op*=secIdx===6?.4:.7;mat.uniforms.uOpacity.value=op;mesh.visible=op>.01;
+  halo.position.set(mesh.position.x,mesh.position.y,Z-2);halo.scale.setScalar(R*k*4.2);halo.material.uniforms.uA.value=op*sstep(.05,.5,cur.p)*.7;
+ }};
+}
+
+/* ---------- PORTADA: pintura como fluido con estela del cursor ---------- */
+function makeHero(){
+ const el=$('#top');const SIM=160;
+ const opt={type:THREE.HalfFloatType,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false};
+ let A=new THREE.WebGLRenderTarget(SIM,SIM,opt),B=new THREE.WebGLRenderTarget(SIM,SIM,opt);
+ [A,B].forEach(rt=>{renderer.setRenderTarget(rt);renderer.setClearColor(0x000000,1);renderer.clear()});renderer.setRenderTarget(null);renderer.setClearColor(0x0a0f16,1);
+ const sim=new THREE.ShaderMaterial({uniforms:{uPrev:{value:null},uMouse:{value:new THREE.Vector2(.5,.5)},uVel:{value:new THREE.Vector2()},uAsp:{value:1}},vertexShader:VCLIP,
+  fragmentShader:`uniform sampler2D uPrev;uniform vec2 uMouse,uVel;uniform float uAsp;varying vec2 vUv;
+  void main(){vec4 pr=texture2D(uPrev,vUv);vec4 a=texture2D(uPrev,vUv-pr.xy*.014);vec2 v=a.xy*.972;float ink=a.z*.962;
+  vec2 d=vUv-uMouse;d.x*=uAsp;float g=exp(-dot(d,d)/.004);v+=uVel*g;ink+=g*min(length(uVel)*5.,1.);
+  gl_FragColor=vec4(clamp(v,-1.,1.),clamp(ink,0.,1.),1.);}`});
+ const simScene=new THREE.Scene();simScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),sim));
+ const tex=TX('hero');
+ const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTex:{value:tex},uTrail:{value:A.texture},uPlane:{value:new THREE.Vector2(1,1)},uImg:{value:tex.userData.size},uTime:{value:0},uIntro:{value:REDUCED?1:0},uExit:{value:0},uMouse:{value:new THREE.Vector2()},uMob:{value:0}},
+  vertexShader:VUV,fragmentShader:NOISE+`uniform sampler2D uTex,uTrail;uniform vec2 uPlane,uImg,uMouse;uniform float uTime,uIntro,uExit,uMob;varying vec2 vUv;
+  void main(){vec2 uv=vUv;vec4 tr=texture2D(uTrail,uv);
+   vec2 c=coverUV(uv,uPlane,uImg);float t=uTime*.035;
+   vec2 w=vec2(snoise(vec3(c*1.6,t)),snoise(vec3(c*1.6+9.,t)));
+   c=(c-.5)*(1.14-.08*uIntro-.06*uExit)+.5;c+=w*.022+uMouse*vec2(-.014,.01);c-=tr.xy*.065;
+   float ca=.0025+tr.z*.014;
+   vec3 col=vec3(texture2D(uTex,c+vec2(ca,0.)).r,texture2D(uTex,c).g,texture2D(uTex,c-vec2(ca,0.)).b);
+   float l=dot(col,vec3(.299,.587,.114));col=mix(vec3(l),col,1.1);col=(col-.5)*1.07+.5;col*=.9;
+   col+=vec3(.89,.72,.40)*tr.z*.2;
+   float a=mix(.9,.72,smoothstep(0.,.38,uv.x));a=mix(a,.2,smoothstep(.38,.8,uv.x));a=mix(a,.06,smoothstep(.8,1.,uv.x));
+   a=mix(a,mix(.82,.42,uv.y),uMob);
+   col=mix(col,vec3(.02,.035,.063),a);
+   vec2 p=(uv-.5)*vec2(uPlane.x/uPlane.y,1.);float n=snoise(vec3(uv*3.,uTime*.25))*.09;
+   float rev=smoothstep(uIntro*1.7-.1,uIntro*1.7,length(p)+n);
+   float al=(1.-rev)*smoothstep(0.,.32,uv.y)*(1.-smoothstep(.15,.95,uExit));
+   gl_FragColor=vec4(col,al);}`});
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);mesh.renderOrder=-2;scene.add(mesh);
+ let pu=.5,pv=.5;
+ return {mat,update(dt,t){
+  const r=el.getBoundingClientRect();const vis=inView(r,0);mesh.visible=vis;if(!vis)return;
+  mesh.scale.set(r.width,r.height,1);placeAt(mesh,r,0);
+  const u=(mouse.px-r.left)/r.width,v=1-(mouse.py-r.top)/r.height;
+  const du=u-pu,dv=v-pv;pu=u;pv=v;
+  sim.uniforms.uPrev.value=A.texture;sim.uniforms.uMouse.value.set(u,v);sim.uniforms.uVel.value.set(clamp(du*9,-1,1),clamp(dv*9,-1,1));sim.uniforms.uAsp.value=r.width/r.height;
+  renderer.setRenderTarget(B);renderer.render(simScene,bgCam);renderer.setRenderTarget(null);[A,B]=[B,A];
+  const U=mat.uniforms;U.uTrail.value=A.texture;U.uPlane.value.set(r.width,r.height);U.uTime.value=t;U.uMouse.value.set(mouse.sx,mouse.sy);
+  U.uExit.value=clamp(-r.top/r.height);U.uMob.value=isMobile()?1:0;
+ }};
+}
+
+/* ---------- EL SAUCE: fundido entre dos fotos y lente-prisma ---------- */
+function makeSauce(){
+ const el=$('.sauce-media');const A=TX('escena'),Bt=TX('foto');
+ const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uA:{value:A},uB:{value:Bt},uIA:{value:A.userData.size},uIB:{value:Bt.userData.size},uPlane:{value:new THREE.Vector2(1,1)},uMouse:{value:new THREE.Vector2(.5,.5)},uMix:{value:0},uHover:{value:0},uTime:{value:0},uReveal:{value:0},uVel:{value:0}},
+  vertexShader:`uniform float uVel;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;p.z+=sin(uv.y*3.1416)*clamp(uVel,-40.,40.)*1.6;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+  fragmentShader:RBOX+NOISE+`uniform sampler2D uA,uB;uniform vec2 uPlane,uIA,uIB,uMouse;uniform float uMix,uHover,uTime,uReveal,uVel;varying vec2 vUv;
+  void main(){vec2 uv=vUv;float asp=uPlane.x/uPlane.y;vec2 d=uv-uMouse;d.x*=asp;float r=length(d);
+   float lens=smoothstep(.3,0.,r)*uHover;vec2 duv=uv-(uv-uMouse)*lens*.24;
+   vec2 dir=normalize(d+1e-4);dir.x/=asp;vec2 ca=dir*(lens*.014+abs(uVel)*.0006);
+   vec2 a=coverUV(duv,uPlane,uIA),b=coverUV(duv,uPlane,uIB);
+   vec3 Ac=vec3(texture2D(uA,a+ca).r,texture2D(uA,a).g,texture2D(uA,a-ca).b);
+   vec3 Bc=vec3(texture2D(uB,b+ca).r,texture2D(uB,b).g,texture2D(uB,b-ca).b);
+   float n=snoise(vec3(uv*2.2,uTime*.06))*.5+.5;
+   float k=smoothstep(uMix-.12,uMix+.12,n*.8+(1.-uv.x)*.2);
+   vec3 col=mix(Bc,Ac,k);float edge=1.-abs(k*2.-1.);col+=hue(fract(uv.x*.6+uv.y*.4+uTime*.05))*edge*.22;
+   float ring=smoothstep(.014,0.,abs(r-.25))*uHover;col+=hue(fract(atan(d.y,d.x)/6.2832+uTime*.08))*ring*.4;
+   col=(col-.5)*1.05+.5;
+   float rv=smoothstep(uReveal*1.3-.14,uReveal*1.3,(1.-uv.y)*.82+n*.18);
+   gl_FragColor=vec4(col,(1.-rv)*rbox(vUv,uPlane,22.));}`});
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1,24,24),mat);scene.add(mesh);
+ let rev=0;
+ return {update(dt,t){
+  const r=el.getBoundingClientRect();const vis=inView(r);mesh.visible=vis;if(!vis)return;
+  mesh.scale.set(r.width,r.height,1);placeAt(mesh,r,0);
+  const U=mat.uniforms;U.uPlane.value.set(r.width,r.height);U.uTime.value=t;U.uVel.value=velS;
+  const mu=(mouse.px-r.left)/r.width,mv=1-(mouse.py-r.top)/r.height;const over=mu>0&&mu<1&&mv>0&&mv<1;
+  U.uMouse.value.lerp(new THREE.Vector2(mu,mv),.15);U.uHover.value=lerp(U.uHover.value,over&&HOVER?1:(HOVER?0:.0),.08);
+  if(r.top<H*.85)rev=Math.min(1,rev+dt*.55);U.uReveal.value=REDUCED?1:eio(rev);
+  U.uMix.value=sstep(H*.75,-r.height*.2,r.top);
+ }};
+}
+
+/* ---------- LITERATURA: libro de tapa dura que se abre ---------- */
+async function makeBook(){
+ const pin=$('.book-pin'),anchor=$('.book-anchor'),ticks=$$('.ticks span');
+ const [cov,i6,i7,i8,i9]=await Promise.all(['cover','i6','i7','i8','i9'].map(loadImg));
+ const ills=[i6,i7,i8,i9];
+ // portada
+ const [cc,cx]=cnv(1024,1536);cx.fillStyle='#2a2116';cx.fillRect(0,0,1024,1536);fit(cx,cov,0,0,1024,1536,.5,.45);
+ let g=cx.createLinearGradient(0,0,0,720);g.addColorStop(0,'rgba(18,12,5,.82)');g.addColorStop(1,'rgba(18,12,5,0)');cx.fillStyle=g;cx.fillRect(0,0,1024,720);
+ g=cx.createLinearGradient(0,1150,0,1536);g.addColorStop(0,'rgba(18,12,5,0)');g.addColorStop(1,'rgba(18,12,5,.85)');cx.fillStyle=g;cx.fillRect(0,1150,1024,386);
+ cx.textAlign='center';cx.fillStyle='#f3e6c8';cx.font='300 76px Fraunces';try{cx.letterSpacing='8px'}catch(e){}cx.fillText('QUINCE CUENTOS',512,200);
+ try{cx.letterSpacing='0px'}catch(e){}cx.font='italic 300 150px Fraunces';cx.fillStyle='#e3b866';cx.fillText('inusuales',512,350);
+ cx.font='500 28px "IBM Plex Mono"';try{cx.letterSpacing='9px'}catch(e){}cx.fillStyle='#f3e6c8';cx.fillText('OMAR DURÁN GUERRA',512,1420);
+ try{cx.letterSpacing='0px'}catch(e){}cx.font='italic 300 34px Newsreader';cx.fillStyle='rgba(243,230,200,.8)';cx.fillText('ilustraciones de Boli Nolasco',512,1470);
+ cx.strokeStyle='rgba(227,184,102,.45)';cx.lineWidth=2;cx.strokeRect(34,34,956,1468);noiseFill(cx,1024,1536,.05);
+ // contraportada
+ const [bc,bx]=cnv(512,768);bx.fillStyle='#2b2117';bx.fillRect(0,0,512,768);noiseFill(bx,512,768,.07,3);bx.textAlign='center';bx.fillStyle='#e3b866';bx.font='italic 300 40px Fraunces';bx.fillText('Quince cuentos inusuales',256,330);bx.fillStyle='rgba(243,230,200,.7)';bx.font='500 16px "IBM Plex Mono"';bx.fillText('EDITORIAL GATO BLANCO · 2021',256,700);
+ // lomo
+ const [sc,sx]=cnv(128,1536);sx.fillStyle='#231b12';sx.fillRect(0,0,128,1536);sx.save();sx.translate(64,768);sx.rotate(-Math.PI/2);sx.textAlign='center';sx.fillStyle='#f3e6c8';sx.font='300 44px Fraunces';sx.fillText('Quince cuentos inusuales',0,14);sx.fillStyle='#e3b866';sx.font='500 20px "IBM Plex Mono"';sx.fillText('O. DURÁN GUERRA',520,8);sx.restore();
+ // guardas: cielo de lunas
+ const [ec,ex]=cnv(1024,1536);ex.fillStyle='#111a27';ex.fillRect(0,0,1024,1536);
+ for(let r=0;r<11;r++)for(let c=0;c<7;c++){const p=((r*7+c)%9)/16;ex.save();ex.translate(90+c*140,90+r*138);ex.scale(.42,.42);ex.fillStyle='rgba(227,184,102,.12)';ex.beginPath();ex.arc(0,0,48,0,7);ex.fill();ex.fillStyle='rgba(247,231,191,.55)';ex.fill(new Path2D(lunarShape(p)));ex.restore()}
+ // canto de páginas
+ const [pc,px]=cnv(64,256);px.fillStyle='#eadfc8';px.fillRect(0,0,64,256);for(let k=0;k<64;k+=2){px.fillStyle=`rgba(120,100,70,${.12+.1*((k*7)%5)/5})`;px.fillRect(k,0,1,256)}
+ const edgeV=ctex(pc,true);const pc2=document.createElement('canvas');pc2.width=256;pc2.height=64;const p2=pc2.getContext('2d');p2.translate(256,0);p2.rotate(Math.PI/2);p2.drawImage(pc,0,0);const edgeH=ctex(pc2,true);
+ // página base con créditos
+ const paper=(c,w,h)=>{c.fillStyle='#efe7d6';c.fillRect(0,0,w,h);noiseFill(c,w,h,.035,11)};
+ const [rc,rx]=cnv(768,1152);paper(rx,768,1152);rx.textAlign='center';rx.fillStyle='#3b2f22';rx.font='italic 300 60px Fraunces';rx.fillText('Quince cuentos',384,430);rx.fillText('inusuales',384,500);
+ rx.fillStyle='#b48a4a';rx.fillRect(344,550,80,2);rx.fillStyle='#3b2f22';rx.font='400 34px Newsreader';rx.fillText('Omar Durán Guerra',384,630);rx.font='italic 400 28px Newsreader';rx.fillStyle='#6b5a46';rx.fillText('Boli Nolasco',384,680);
+ rx.font='500 18px "IBM Plex Mono"';rx.fillStyle='#8a7860';rx.fillText('EDITORIAL GATO BLANCO · 2021',384,1040);
+ // hojas
+ const leafTex=ills.map((im,n)=>{
+  const [fc,fx]=cnv(768,1152);paper(fx,768,1152);fit(fx,im,64,64,640,900,.5,.4);fx.strokeStyle='rgba(60,45,30,.25)';fx.strokeRect(64,64,640,900);
+  fx.fillStyle='#6b5a46';fx.font='500 18px "IBM Plex Mono"';fx.textAlign='left';fx.fillText(`0${n+1} — BOLI NOLASCO`,64,1020);fx.textAlign='right';fx.fillText(String(2*n+3),704,1100);
+  const [kc,kx]=cnv(768,1152);paper(kx,768,1152);kx.textAlign='center';kx.fillStyle='#b48a4a';kx.font='italic 200 300px Fraunces';kx.fillText('0'+(n+1),384,560);
+  kx.save();kx.translate(384,720);kx.scale(.7,.7);kx.fillStyle='#d9ccb0';kx.beginPath();kx.arc(0,0,48,0,7);kx.fill();kx.fillStyle='#3b2f22';kx.fill(new Path2D(lunarShape([.15,.25,.38,.5][n])));kx.restore();
+  kx.fillStyle='#3b2f22';kx.font='italic 300 34px Fraunces';kx.fillText('Quince cuentos inusuales',384,850);kx.fillStyle='#8a7860';kx.font='500 18px "IBM Plex Mono"';kx.fillText(String(2*n+2),384,1100);
+  return [ctex(fc,false),ctex(kc,false)];
+ });
+ const Tb=.13;const book=new THREE.Group(),outer=new THREE.Group();outer.add(book);scene.add(outer);
+ const std=(o)=>new THREE.MeshStandardMaterial(Object.assign({roughness:.6,metalness:0},o));
+ const edgeM=std({color:0x2a2116,roughness:.75});
+ const back=new THREE.Mesh(new THREE.BoxGeometry(1.02,1.52,.022),[edgeM,edgeM,edgeM,edgeM,std({map:ctex(ec,true)}),std({map:ctex(bc,true)})]);back.position.set(.51,0,-Tb/2+.011);book.add(back);
+ const sideM=std({map:edgeV,roughness:.9}),topM=std({map:edgeH,roughness:.9});
+ const block=new THREE.Mesh(new THREE.BoxGeometry(.97,1.48,Tb-.044),[sideM,sideM,topM,topM,std({map:ctex(rc,true),roughness:.9,color:0xd9d1c2}),sideM]);block.position.set(.495,0,0);book.add(block);
+ const spine=new THREE.Mesh(new THREE.BoxGeometry(.03,1.52,Tb+.002),[edgeM,std({map:ctex(sc,true)}),edgeM,edgeM,edgeM,edgeM]);spine.position.set(-.012,0,0);book.add(spine);
+ const pivot=new THREE.Group();pivot.position.set(0,0,Tb/2);book.add(pivot);
+ const coverM=new THREE.Mesh(new THREE.BoxGeometry(1.02,1.52,.022),[edgeM,edgeM,edgeM,edgeM,std({map:ctex(cc,true),roughness:.5}),std({map:ctex(ec,true)})]);coverM.position.set(.51,0,0);pivot.add(coverM);
+ const leafGeo=new THREE.PlaneGeometry(.95,1.46,48,1);leafGeo.translate(.475,0,0);
+ const leaves=leafTex.map(([f,b],i)=>{
+  const m=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uFlip:{value:0},uZ:{value:0},uW:{value:.95},uF:{value:f},uB:{value:b},uL:{value:new THREE.Vector3(-.45,.7,1).normalize()}},
+   vertexShader:`uniform float uFlip,uZ,uW;varying vec2 vUv;varying vec3 vN;
+   void main(){vUv=uv;float x=position.x;float th=uFlip*3.14159265;float c=max(.95*sin(th)/uW,1e-4);
+    float px=(sin(th)-sin(th-c*x))/c;float pz=(cos(th-c*x)-cos(th))/c;float a=th-c*x;
+    vN=normalize(normalMatrix*vec3(-sin(a),0.,cos(a)));
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(px,position.y,pz+uZ,1.);}`,
+   fragmentShader:`uniform sampler2D uF,uB;uniform vec3 uL;varying vec2 vUv;varying vec3 vN;
+   void main(){vec3 N=normalize(vN);vec3 col;float gx;
+    if(gl_FrontFacing){col=texture2D(uF,vUv).rgb;gx=vUv.x;}else{col=texture2D(uB,vec2(1.-vUv.x,vUv.y)).rgb;N=-N;gx=vUv.x;}
+    float d=max(dot(N,uL),0.);col*=.55+.6*d;col*=.7+.3*smoothstep(0.,.13,gx);
+    gl_FragColor=vec4(col,1.);}`});
+  const mesh=new THREE.Mesh(leafGeo,m);book.add(mesh);return {mesh,m,zR:0,zL:Tb/2+.013+i*.0022};
+ });
+ // apilado: la hoja 0 arriba a la derecha
+ leaves.forEach((l,i)=>{l.zR=.0445+(3-i)*.002});
+ return {update(dt,t){
+  const r=pin.getBoundingClientRect();const vis=r.top<H&&r.bottom>0;outer.visible=vis;if(!vis)return;
+  const p=pinP(pin);const ar=anchor.getBoundingClientRect();
+  const s=Math.min(ar.height/1.56,ar.width/2.08);
+  const enter=eio(sstep(0,.15,p)),open=eio(sstep(.15,.32,p));
+  pivot.rotation.y=-Math.PI*open;
+  let active=-1;
+  leaves.forEach((l,i)=>{const a=.35+i*.155;const f=eio(sstep(a,a+.13,p));l.m.uniforms.uFlip.value=f;l.m.uniforms.uZ.value=lerp(l.zR,l.zL,sstep(.35,.65,f));if(f>.5)active=i});
+  if(open>.9&&active<0)active=-1;
+  ticks.forEach((tk,i)=>tk.classList.toggle('on',i<=active));
+  book.position.x=-.5*(1-open);
+  outer.scale.setScalar(s*lerp(.72,1,enter)*lerp(isMobile()?1.45:1,1,open));
+  placeAt(outer,ar,0,0,(1-enter)*120);
+  outer.rotation.x=lerp(-.42,-.14,enter)+(1-open)*.0-mouse.sy*.12+Math.sin(t*.8)*.012;
+  outer.rotation.y=lerp(1.0,.38,enter)*(1-open)+mouse.sx*.22;
+  outer.rotation.z=lerp(.1,0,enter)*(1-open);
+ }};
+}
+
+/* ---------- MÚSICA: vinilo de Stroma ---------- */
+async function makeVinyl(){
+ const pin=$('.vinyl-pin'),anchor=$('.vinyl-anchor');
+ const logo=await loadImg('logo');
+ const [c,x]=cnv(1024,1024);x.fillStyle='#0c1420';x.fillRect(0,0,1024,1024);
+ let g=x.createRadialGradient(760,300,0,760,300,520);g.addColorStop(0,'rgba(13,119,195,.45)');g.addColorStop(1,'rgba(13,119,195,0)');x.fillStyle=g;x.fillRect(0,0,1024,1024);
+ g=x.createRadialGradient(820,800,0,820,800,480);g.addColorStop(0,'rgba(235,94,42,.36)');g.addColorStop(1,'rgba(235,94,42,0)');x.fillStyle=g;x.fillRect(0,0,1024,1024);
+ if(logo)x.drawImage(logo,112,250,800,800*607/870);noiseFill(x,1024,1024,.05,5);
+ x.fillStyle='rgba(233,230,220,.7)';x.font='500 22px "IBM Plex Mono"';try{x.letterSpacing='6px'}catch(e){}x.fillText('STROMA — 2019',60,960);x.textAlign='right';x.fillText('5',964,960);
+ x.strokeStyle='rgba(233,230,220,.18)';x.lineWidth=2;x.strokeRect(24,24,976,976);
+ const g0=new THREE.Group();scene.add(g0);
+ const dark=new THREE.MeshStandardMaterial({color:0x0b1019,roughness:.7});
+ const sleeveM=new THREE.MeshStandardMaterial({map:ctex(c,true),roughness:.55,transparent:true});
+ const sleeve=new THREE.Mesh(new THREE.BoxGeometry(2.16,2.16,.035),[dark,dark,dark,dark,sleeveM,dark]);g0.add(sleeve);
+ const rec=new THREE.Group();g0.add(rec);
+ const fluid=TX('fluid'),mask=TX('mask');fluid.wrapS=fluid.wrapT=THREE.MirroredRepeatWrapping;
+ const rm=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uAngle:{value:0},uTime:{value:0},uL:{value:new THREE.Vector2(1,1)},uMask:{value:mask},uFluid:{value:fluid}},vertexShader:VUV,
+  fragmentShader:NOISE+`uniform float uAngle,uTime;uniform vec2 uL;uniform sampler2D uMask,uFluid;varying vec2 vUv;
+  void main(){vec2 p=vUv*2.-1.;float r=length(p);if(r>1.||r<.022)discard;
+   vec3 col=vec3(.028,.028,.034);float gr=sin(r*560.)*.5+.5;col+=gr*.016;
+   col*=1.-.55*(smoothstep(.006,0.,abs(r-.58))+smoothstep(.006,0.,abs(r-.74))+smoothstep(.006,0.,abs(r-.88)));
+   vec2 tg=vec2(-p.y,p.x)/max(r,1e-3);vec2 L=normalize(uL);
+   float band=smoothstep(.37,.41,r)*smoothstep(1.,.965,r);
+   float an=pow(abs(dot(tg,L)),16.);col+=vec3(.6,.62,.7)*an*.34*band*(.55+.45*gr);
+   col+=vec3(.95,.62,.34)*pow(abs(dot(tg,normalize(L+vec2(.5,-.3)))),44.)*.14*band;
+   vec2 q0=rot(uAngle)*p;float dust=smoothstep(.985,1.,snoise(vec3(q0*24.,1.)));col+=dust*.08*band;
+   float lr=.35;
+   if(r<lr){vec2 q=q0/lr;vec3 base=vec3(.06,.09,.15);
+    vec2 lu=vec2(q.x/1.55+.5,q.y/(1.55/1.433)+.5);float m=0.;
+    if(lu.x>0.&&lu.x<1.&&lu.y>0.&&lu.y<1.)m=texture2D(uMask,lu).a;
+    vec3 fl=texture2D(uFluid,q*.38+.5+vec2(sin(uTime*.07)*.12,cos(uTime*.05)*.08)).rgb;
+    col=mix(base,fl*1.2,m);col+=(1.-m)*vec3(.89,.72,.4)*smoothstep(.025,0.,abs(length(q)-.93))*.7;
+    col*=.92+.08*sin(r*90.);}
+   gl_FragColor=vec4(col,1.);}`});
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(1,160),rm);rec.add(disc);
+ const rimM=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.016,160,1,true),new THREE.MeshStandardMaterial({color:0x111111,roughness:.4}));rimM.rotation.x=Math.PI/2;rec.add(rimM);
+ // anillo de barras
+ const N=132;const bars=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95}),N);
+ const C1=new THREE.Color(0xe3b866),C2=new THREE.Color(0xeb5e2a),C3=new THREE.Color(0x7fb4e6),tc=new THREE.Color();
+ for(let i=0;i<N;i++){const f=i/N;if(f<.5)tc.copy(C1).lerp(C2,f*2);else tc.copy(C2).lerp(C3,(f-.5)*2);bars.setColorAt(i,tc)}
+ rec.add(bars);const dum=new THREE.Object3D();
+ // brazo
+ const metal=new THREE.MeshStandardMaterial({color:0xd8d1c2,metalness:.55,roughness:.32});
+ const arm=new THREE.Group();arm.position.set(1.22,1.02,.06);rec.add(arm);
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.08,40),metal);base.rotation.x=Math.PI/2;arm.add(base);
+ const BASE=-2.15,LEN=1.42;
+ const beam=new THREE.Mesh(new THREE.BoxGeometry(LEN,.034,.034),metal);beam.position.set(Math.cos(BASE)*LEN/2,Math.sin(BASE)*LEN/2,.07);beam.rotation.z=BASE;arm.add(beam);
+ const head=new THREE.Mesh(new THREE.BoxGeometry(.16,.09,.04),new THREE.MeshStandardMaterial({color:0x222222,roughness:.4}));head.position.set(Math.cos(BASE)*LEN,Math.sin(BASE)*LEN,.07);head.rotation.z=BASE+.3;arm.add(head);
+ const cw=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.14,30),metal);cw.position.set(-Math.cos(BASE)*.2,-Math.sin(BASE)*.2,.07);cw.rotation.z=BASE+Math.PI/2;arm.add(cw);
+ // ángulo para que la aguja caiga en r≈0.8
+ const tipR=a=>Math.hypot(1.22+Math.cos(BASE+a)*LEN,1.02+Math.sin(BASE+a)*LEN);let PLAY=0,best=9;for(let a=-1;a<1;a+=.002){const d=Math.abs(tipR(a)-.8);if(d<best){best=d;PLAY=a}}
+ const REST=PLAY+.62;
+ const vp=$('.vplayer'),vpF=$('.vp-frame'),vCopy=$('.vinyl-copy');let tiltX=0,tiltY=0,glow=0,vpVis=null,lastSY=0;const vpIfr=vp.querySelector('iframe');
+ let angle=0,energy=0;
+ return {update(dt,t){
+  const r=pin.getBoundingClientRect();const vis=r.top<H&&r.bottom>0;g0.visible=vis;
+  // El embed de Spotify enfoca su iframe al cambiar de pista; si está fuera de pantalla el navegador te arrastraba hasta él.
+  // Fuera de la escena queda inerte (no recibe foco) y, por si acaso, se deshace cualquier salto brusco causado por ese foco.
+  if(vis!==vpVis){vpVis=vis;vp.inert=!vis;if(!vis)vp.style.visibility='hidden'}
+  if(document.activeElement===vpIfr&&Math.abs(scrollY-lastSY)>H*1.5&&lenis){lenis.scrollTo(lastSY,{immediate:true,force:true})}else lastSY=scrollY;
+  if(!vis)return;
+  const pRaw=pinP(pin);const p=clamp(pRaw/.68);const ar=anchor.getBoundingClientRect();const s=Math.min(ar.width,ar.height)*.31;
+  // el reproductor brota del disco: iris circular desde el centro del vinilo
+  const cf=eio(sstep(.58,.68,pRaw)),rv=REDUCED?(pRaw>.64?1:0):eio(sstep(.63,.86,pRaw));
+  vCopy.style.setProperty('--cf',cf.toFixed(3));vCopy.style.visibility=cf>.99?'hidden':'';
+  const pr=vp.getBoundingClientRect();const dcx=ar.left+ar.width/2-pr.left,dcy=ar.top+ar.height/2-pr.top;
+  const far=Math.max(Math.hypot(dcx,dcy),Math.hypot(dcx-pr.width,dcy),Math.hypot(dcx,dcy-pr.height),Math.hypot(dcx-pr.width,dcy-pr.height));
+  vp.style.clipPath=rv>=.999?'none':`circle(${(rv*far*1.02).toFixed(1)}px at ${dcx.toFixed(1)}px ${dcy.toFixed(1)}px)`;
+  vp.style.visibility=rv<.002?'hidden':'';vp.style.pointerEvents=rv>.6?'auto':'none';vp.inert=rv<.3;
+  vp.style.setProperty('--h1',sstep(.3,.7,rv).toFixed(3));vp.style.setProperty('--h2',sstep(.45,.9,rv).toFixed(3));
+  const vr=vpF.getBoundingClientRect();const onP=mouse.px>vr.left&&mouse.px<vr.right&&mouse.py>vr.top&&mouse.py<vr.bottom;
+  const tx=HOVER?((mouse.py-(vr.top+vr.height/2))/vr.height)*-7:0,ty=HOVER?((mouse.px-(vr.left+vr.width/2))/vr.width)*9:0;
+  tiltX=lerp(tiltX,onP?tx*.5:tx*.25,.08);tiltY=lerp(tiltY,onP?ty*.5:ty*.25,.08);glow=lerp(glow,rv*(onP?1:.45),.06);
+  vpF.style.transform=`translateZ(${((1-rv)*-260).toFixed(1)}px) rotateX(${(tiltX+(1-rv)*14).toFixed(2)}deg) rotateY(${(tiltY-(1-rv)*24).toFixed(2)}deg)`;
+  vpF.style.setProperty('--ang',((angle*57.2958)%360).toFixed(1)+'deg');vpF.style.setProperty('--glow',glow.toFixed(3));
+  g0.scale.setScalar(s);placeAt(g0,ar,0);
+  const a=eio(sstep(.0,.28,p)),b=eio(sstep(.28,.55,p)),cp=eio(sstep(.5,.64,p));
+  sleeve.position.set(lerp(0,-.4,b),lerp(0,-2.2,b),lerp(0,-1.2,b));sleeve.rotation.set(lerp(0,.6,b),lerp(0,.25,b),0);sleeveM.opacity=1-sstep(.4,.95,b);sleeve.visible=b<.99;
+  rec.position.set(lerp(0,.85,a)*(1-b),lerp(0,.22,a)*(1-b),lerp(-.06,.06,b));
+  rec.rotation.set(lerp(0,-.92,b)-mouse.sy*.1,lerp(0,.12,b)+mouse.sx*.16,0);
+  g0.rotation.set(0,mouse.sx*.06,0);
+  arm.rotation.z=lerp(REST,PLAY,cp);arm.position.z=.06+Math.sin(cp*Math.PI)*.12;arm.scale.setScalar(sstep(.32,.5,p));
+  angle+=dt*(.6+2.4*cp+Math.min(Math.abs(velS)*.06,4));rm.uniforms.uAngle.value=angle;rm.uniforms.uTime.value=t;
+  // luz desde el cursor
+  const cx=ar.left+ar.width/2,cy=ar.top+ar.height/2;rm.uniforms.uL.value.set(mouse.px-cx+1e-3,-(mouse.py-cy));
+  const near=1-clamp(Math.hypot(mouse.px-cx,mouse.py-cy)/(s*2.5));
+  energy=lerp(energy,cp*(.35+Math.min(Math.abs(velS)*.03,.7)+near*.5+rv*.25+glow*.6+Math.sin(rv*Math.PI)*.9),.1);
+  for(let i=0;i<N;i++){const ang=i/N*Math.PI*2;const v=(Math.sin(i*.37+t*3.1)+Math.sin(i*.13-t*1.7)+Math.sin(i*.71+t*5.3))/3*.5+.5;
+   const Lb=.02+.34*v*v*energy;dum.position.set(Math.cos(ang)*(1.1+Lb/2),Math.sin(ang)*(1.1+Lb/2),0);dum.rotation.set(0,0,ang);dum.scale.set(Lb,.016,.016);dum.updateMatrix();bars.setMatrixAt(i,dum.matrix)}
+  bars.instanceMatrix.needsUpdate=true;bars.visible=cp>.01;
+ }};
+}
+
+/* ---------- ILUSTRACIÓN: pasillo en profundidad ---------- */
+function makeGallery(){
+ const pin=$('.art-pin');const keys=['a11','a12','a13','a14','a15'];const SP=1500;
+ const grp=new THREE.Group();scene.add(grp);
+ const planes=keys.map((k,i)=>{const tx=TX(k);const sz=tx.userData.size;
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTex:{value:tx},uFocus:{value:0},uVel:{value:0},uA:{value:0},uTime:{value:0},uSize:{value:new THREE.Vector2(1,1)},uMouse:{value:new THREE.Vector2(.5,.5)},uHover:{value:0}},
+   vertexShader:`uniform float uVel,uTime,uHover;uniform vec2 uMouse;varying vec2 vUv;void main(){vUv=uv;vec3 p=position;
+    p.z+=sin(uv.y*3.1416)*clamp(uVel,-50.,50.)*2.2;float d=distance(uv,uMouse);p.z+=sin(d*18.-uTime*4.)*14.*uHover*smoothstep(.5,0.,d);
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+   fragmentShader:RBOX+`uniform sampler2D uTex;uniform float uFocus,uA,uVel;uniform vec2 uSize;varying vec2 vUv;
+    void main(){vec2 b=vec2(14.)/uSize;vec2 uv=(vUv-b)/(1.-2.*b);vec3 col=vec3(.93,.89,.80);
+     float inn=rbox(uv,uSize-28.,8.);
+     if(inn>0.){vec3 pap=col;float ca=abs(uVel)*.0007;col=vec3(texture2D(uTex,uv+vec2(ca,0.)).r,texture2D(uTex,uv).g,texture2D(uTex,uv-vec2(ca,0.)).b);
+      float l=dot(col,vec3(.299,.587,.114));col=mix(vec3(l)*vec3(1.,.95,.86),col,.15+.85*uFocus);col*=.5+.5*uFocus;col=mix(pap,col,inn);}
+     gl_FragColor=vec4(col,uA*rbox(vUv,uSize,20.));}`});
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1,24,24),m);grp.add(mesh);return {mesh,m,asp:sz.x/sz.y,i};
+ });
+ // polvo
+ const NP=700,pos=new Float32Array(NP*3);let sd=3;const rr=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ for(let i=0;i<NP;i++){pos[i*3]=(rr()*2-1)*1.4;pos[i*3+1]=(rr()*2-1);pos[i*3+2]=-rr()*7500+800}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xe3b866,size:3,sizeAttenuation:true,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));grp.add(dust);
+ const nEl=$('#art-n'),tEl=$('#art-t'),altEl=$('#art-alt');let shown=-1;
+ return {update(dt,t){
+  const r=pin.getBoundingClientRect();const vis=r.top<H&&r.bottom>0;grp.visible=vis;if(!vis)return;
+  const p=pinP(pin);const ent=REDUCED?1:eio(sstep(H*.22,-H*.06,r.top));const travel=p*(4*SP+800)-(1-ent)*2600;const mob=isMobile();
+  let focus=0,best=1e9;
+  planes.forEach(pl=>{
+   const z=-500-pl.i*SP+travel;const h=H*(mob?.34:.52);const w=h*pl.asp;
+   const side=pl.i%2?1:-1;const x=side*W*(mob?.08:.17),y=(pl.i%3-1)*H*.035;
+   const k=(DIST-z)/DIST;pl.mesh.position.set(x*k+mouse.sx*30,y*k+mouse.sy*20,z);pl.mesh.scale.set(w,h,1);
+   pl.mesh.rotation.set(-mouse.sy*.08,-side*.22+mouse.sx*.1,0);
+   const a=sstep(-6500,-3500,z)*(1-sstep(80,300,z))*ent;pl.m.uniforms.uA.value=a;pl.mesh.visible=a>.005;
+   const f=1-clamp(Math.abs(z-(-150))/1100);pl.m.uniforms.uFocus.value=f;pl.m.uniforms.uVel.value=velS;pl.m.uniforms.uTime.value=t;pl.m.uniforms.uSize.value.set(w,h);
+   // ratón sobre el plano (aproximado en pantalla)
+   const aw=w/k,ah=h/k,sx=W/2+x,sy=H/2-y;const mu=(mouse.px-(sx-aw/2))/aw,mv=1-(mouse.py-(sy-ah/2))/ah;const over=mu>0&&mu<1&&mv>0&&mv<1&&f>.6;
+   pl.m.uniforms.uMouse.value.set(mu,mv);pl.m.uniforms.uHover.value=lerp(pl.m.uniforms.uHover.value,over?1:0,.08);
+   const dd=Math.abs(z+150);if(dd<best){best=dd;focus=pl.i}
+  });
+  dust.material.opacity=.55*ent;dust.position.z=travel*.6;dust.scale.set(W,H,1);
+  if(focus!==shown){shown=focus;nEl.textContent='0'+(focus+1);const parts=ART[focus][0].split(' · ');tEl.textContent=parts[1];altEl.textContent=ART[focus][1]}
+ }};
+}
+
+/* ---------- ANIMACIÓN: lavadora con el avance dentro y una rata encima ---------- */
+function makeWasher(){
+ const pin=$('.lav-pin'),anchor=$('.lav-anchor');
+ const V=makeVideo('assets/videos/video3.mp4');const poster=TX('rat');
+ const g0=new THREE.Group();scene.add(g0);const M=new THREE.Group();g0.add(M);
+ // textura de esmalte gastado
+ const [gc,gx]=cnv(512,512);gx.fillStyle='#d6c9a8';gx.fillRect(0,0,512,512);noiseFill(gx,512,512,.09,13);
+ for(let k=0;k<26;k++){const xx=(k*97)%512,yy=(k*53)%300;const gr=gx.createLinearGradient(xx,yy,xx,yy+200);gr.addColorStop(0,'rgba(120,80,40,.18)');gr.addColorStop(1,'rgba(120,80,40,0)');gx.fillStyle=gr;gx.fillRect(xx,yy,3+(k%4),200)}
+ const enamel=new THREE.MeshStandardMaterial({map:ctex(gc,true),roughness:.62,metalness:0});
+ const body=new THREE.Mesh(new RoundedBoxGeometry(1,1.18,.92,5,.07),enamel);M.add(body);
+ const darkM=new THREE.MeshStandardMaterial({color:0x2a2925,roughness:.5});
+ const seam=new THREE.Mesh(new THREE.BoxGeometry(1.004,.008,.924),darkM);seam.position.y=.36;M.add(seam);
+ // panel
+ const [pc,px]=cnv(1024,200);px.fillStyle='#2b2a26';px.fillRect(0,0,1024,200);px.fillStyle='#14130f';px.fillRect(600,50,170,96);px.fillStyle='#e3b866';px.font='500 64px "IBM Plex Mono"';px.fillText('00:13',608,122);
+ px.fillStyle='rgba(233,230,220,.75)';px.font='500 26px "IBM Plex Mono"';try{px.letterSpacing='8px'}catch(e){}px.fillText('LAVADORA',40,112);px.fillStyle='#e3b866';px.beginPath();px.arc(560,98,7,0,7);px.fill();
+ const panel=new THREE.Mesh(new THREE.BoxGeometry(.94,.19,.03),[darkM,darkM,darkM,darkM,new THREE.MeshStandardMaterial({map:ctex(pc,true),roughness:.4,emissive:0x1a1408,emissiveMap:null}),darkM]);panel.position.set(0,.46,.46);M.add(panel);
+ const metal=new THREE.MeshStandardMaterial({color:0xddd6c8,metalness:.55,roughness:.3});
+ const knobs=[.33,.43].map(x=>{const k=new THREE.Group();k.position.set(x-.0,.46,.49);const c=new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,.05,32),metal);c.rotation.x=Math.PI/2;k.add(c);const n=new THREE.Mesh(new THREE.BoxGeometry(.008,.04,.01),darkM);n.position.set(0,.018,.028);k.add(n);M.add(k);return k});
+ 
+ // puerta
+ const door=new THREE.Group();door.position.set(-.33,-.1,.47);M.add(door);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.3,.048,24,96),metal);ring.position.set(.33,0,.03);door.add(ring);
+ const inner=new THREE.Mesh(new THREE.TorusGeometry(.262,.014,12,96),darkM);inner.position.set(.33,0,.04);door.add(inner);
+ const gm=new THREE.ShaderMaterial({uniforms:{uVid:{value:V.t},uPoster:{value:poster},uReady:{value:0},uAngle:{value:0},uL:{value:new THREE.Vector2()},uTime:{value:0}},vertexShader:VUV,
+  fragmentShader:NOISE+`uniform sampler2D uVid,uPoster;uniform float uReady,uAngle,uTime;uniform vec2 uL;varying vec2 vUv;
+  void main(){vec2 p=vUv*2.-1.;float r=length(p);vec2 q=p*(1.-.16*r*r);q=rot(uAngle)*q;vec2 uv=q*.5+.5;uv.x=(uv.x-.5)*(9./16.)+.5;
+   vec3 v=mix(texture2D(uPoster,uv).rgb,texture2D(uVid,uv).rgb,uReady);v*=smoothstep(1.03,.55,r)*.85+.15;v=mix(v,v*vec3(.86,.96,1.),.35);
+   float sp=pow(max(0.,1.-length(p-uL*.5)),7.)*.55;float st=smoothstep(.05,0.,abs(p.x*.8+p.y*.5-.35))*.12*smoothstep(1.,.4,r);
+   gl_FragColor=vec4(v+sp+st,1.);}`});
+ const glass=new THREE.Mesh(new THREE.CircleGeometry(.262,96),gm);glass.position.set(.33,0,.035);door.add(glass);
+ const hinge=new THREE.Mesh(new THREE.BoxGeometry(.05,.12,.04),metal);hinge.position.set(0,0,.01);door.add(hinge);
+ [[-.42,-.42],[.42,-.42],[-.42,.38],[.42,.38]].forEach(([x,z])=>{const f=new THREE.Mesh(new THREE.CylinderGeometry(.035,.04,.05,16),darkM);f.position.set(x,-.615,z);M.add(f)});
+ // rata
+ const fur=new THREE.MeshStandardMaterial({color:0x6e5c4d,roughness:.9,flatShading:true});
+ const pink=new THREE.MeshStandardMaterial({color:0xc48a83,roughness:.7,flatShading:true,side:THREE.DoubleSide});
+ const eyeM=new THREE.MeshStandardMaterial({color:0x1a0505,roughness:.2,emissive:0x5a0808,emissiveIntensity:.6});
+ const rat=new THREE.Group();M.add(rat);
+ const bodyR=new THREE.Mesh(new THREE.SphereGeometry(1,11,8),fur);bodyR.scale.set(.16,.105,.11);bodyR.position.set(0,.1,0);rat.add(bodyR);
+ const haunch=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),fur);haunch.scale.set(.1,.095,.115);haunch.position.set(.07,.09,0);rat.add(haunch);
+ const headG=new THREE.Group();headG.position.set(-.13,.15,0);rat.add(headG);
+ const skull=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),fur);skull.scale.set(.075,.068,.068);headG.add(skull);
+ const snout=new THREE.Mesh(new THREE.ConeGeometry(.055,.13,9),fur);snout.rotation.z=Math.PI/2;snout.position.set(-.09,-.012,0);headG.add(snout);
+ const nose=new THREE.Mesh(new THREE.SphereGeometry(.013,8,6),pink);nose.position.set(-.155,-.012,0);headG.add(nose);
+ [-1,1].forEach(sd=>{const ear=new THREE.Mesh(new THREE.CircleGeometry(.038,10),pink);ear.position.set(.0,.07,sd*.045);ear.rotation.set(0,sd*.6,sd*.2);headG.add(ear);
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),eyeM);eye.position.set(-.055,.025,sd*.04);headG.add(eye)});
+ const tailG=new THREE.Group();tailG.position.set(.15,.07,0);rat.add(tailG);
+ const tail=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(.1,-.03,.05),new THREE.Vector3(.2,0,.12),new THREE.Vector3(.26,.07,.1)]),24,.009,6),pink);tailG.add(tail);
+ [[-.08,.06],[-.08,-.06],[.08,.07],[.08,-.07]].forEach(([x,z])=>{const f=new THREE.Mesh(new THREE.SphereGeometry(.022,6,5),pink);f.position.set(x,.012,z);f.scale.set(1.3,.5,1);rat.add(f)});
+ rat.position.set(.18,.59,.08);rat.rotation.y=.55;rat.scale.setScalar(1.05);
+ let ang=0,doorOpen=0;
+ return {update(dt,t){
+  const r=pin.getBoundingClientRect();const vis=r.top<H&&r.bottom>0;g0.visible=vis;V.set(vis&&!REDUCED);if(!vis)return;
+  gm.uniforms.uReady.value=V.v.readyState>=2?1:0;
+  const p=pinP(pin);const ar=anchor.getBoundingClientRect();const s=Math.min(ar.height/2.05,ar.width/1.6);
+  const spin=sstep(.45,.58,p)*(1-sstep(.8,.92,p));
+  g0.scale.setScalar(s);placeAt(g0,ar,0,0,s*.04);
+  const sh=spin*(Math.sin(t*53)*.007+Math.sin(t*37.3)*.005);
+  M.position.set(sh,Math.abs(Math.sin(t*41))*.006*spin,0);M.rotation.z=sh*.6;
+  g0.rotation.set(.1-mouse.sy*.1,lerp(-.8,-.3,eio(sstep(0,.4,p)))+mouse.sx*.28,0);
+  ang+=dt*(.25+spin*10);if(spin<.02){const tgt=Math.round(ang/(Math.PI*2))*Math.PI*2;ang=lerp(ang,tgt,.04)}
+  gm.uniforms.uAngle.value=ang+Math.sin(t*.6)*.06*(1-spin);gm.uniforms.uTime.value=t;
+  const cx=ar.left+ar.width/2,cy=ar.top+ar.height/2;gm.uniforms.uL.value.set(clamp((mouse.px-cx)/(s)),clamp(-(mouse.py-cy)/(s)));
+  knobs.forEach((k,i)=>k.rotation.z=-p*(4+i*2));
+  const over=mouse.px>ar.left&&mouse.px<ar.right&&mouse.py>ar.top&&mouse.py<ar.bottom;doorOpen=lerp(doorOpen,over&&HOVER?1:0,.06);door.rotation.y=-doorOpen*.5;
+  headG.rotation.y=.25+clamp(mouse.sx,-1,1)*.85;headG.rotation.z=-mouse.sy*.45+Math.sin(t*9)*.02*spin;
+  tailG.rotation.y=Math.sin(t*1.6)*.35+Math.sin(t*14)*.2*spin;tailG.rotation.z=Math.sin(t*1.1)*.15;
+  rat.position.y=.59+Math.abs(Math.sin(t*41))*.012*spin;
+ }};
+}
+
+/* ---------- CÍCADA: el video aparece entre humo ---------- */
+function makeCicada(){
+ const el=$('.cic-frame');const V=makeVideo('assets/videos/video2.mp4');const poster=TX('cic');
+ const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uVid:{value:V.t},uPoster:{value:poster},uReady:{value:0},uReveal:{value:0},uTime:{value:0},uHover:{value:0},uMouse:{value:new THREE.Vector2(.5,.5)},uPlane:{value:new THREE.Vector2(16,9)}},vertexShader:VUV,
+  fragmentShader:RBOX+NOISE+`uniform sampler2D uVid,uPoster;uniform float uReady,uReveal,uTime,uHover;uniform vec2 uMouse,uPlane;varying vec2 vUv;
+  void main(){vec2 uv=vUv;vec2 d=uv-uMouse;d.x*=uPlane.x/uPlane.y;float r=length(d);float f=smoothstep(.38,0.,r)*uHover;
+   vec2 o=vec2(snoise(vec3(uv*4.,uTime*.45)),snoise(vec3(uv*4.+5.,uTime*.45)))*.025*f;uv+=o-d*f*.03;
+   vec3 v=mix(texture2D(uPoster,uv).rgb,texture2D(uVid,uv).rgb,uReady);
+   float n=fbm(vec3(vUv*2.4,uTime*.08))*.5+.5;float th=uReveal*1.35;float m=smoothstep(th-.16,th,n*.75+(1.-vUv.y)*.25);
+   float edge=smoothstep(.0,.5,1.-abs(m*2.-1.))*(1.-m);
+   v+=vec3(.78,.58,.32)*edge*.9*(1.-uReveal*.5);
+   gl_FragColor=vec4(v,(1.-m)*rbox(vUv,uPlane,22.));}`});
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);scene.add(mesh);let rev=0;
+ return {update(dt,t){
+  const r=el.getBoundingClientRect();const vis=inView(r);mesh.visible=vis;V.set(vis&&!REDUCED);if(!vis)return;
+  mesh.scale.set(r.width,r.height,1);placeAt(mesh,r,0);const U=mat.uniforms;U.uReady.value=V.v.readyState>=2?1:0;U.uTime.value=t;U.uPlane.value.set(r.width,r.height);
+  if(r.top<H*.8)rev=Math.min(1,rev+dt*.45);U.uReveal.value=REDUCED?1:eio(rev);
+  const mu=(mouse.px-r.left)/r.width,mv=1-(mouse.py-r.top)/r.height;const over=mu>0&&mu<1&&mv>0&&mv<1;U.uMouse.value.set(mu,mv);U.uHover.value=lerp(U.uHover.value,over?1:0,.07);
+ }};
+}
+
+/* =========================================================
+   ARRANQUE
+   ========================================================= */
+async function initGL(){
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,W<860?1.5:1.75));renderer.setSize(W,H,false);
+ renderer.setClearColor(0x0a0f16,1);renderer.autoClear=false;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(45,W/H,10,9000);camera.position.z=DIST;
+ bgScene=new THREE.Scene();bgCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+ scene.add(new THREE.AmbientLight(0xc8cfdc,1.0));
+ const key=new THREE.DirectionalLight(0xffe9c9,2.6);key.position.set(-.45,.7,1);scene.add(key);
+ const rimL=new THREE.DirectionalLight(0x7fb4e6,1.1);rimL.position.set(1,-.3,-.5);scene.add(rimL);
+ const pl=new THREE.PointLight(0xe3b866,1.4,0,0);scene.add(pl);
+ MODS.push({update(){pl.position.set(mouse.sx*W*.5,mouse.sy*H*.5,500)}});
+ manager=new THREE.LoadingManager();let pending=0;const oS=manager.itemStart.bind(manager),oE=manager.itemEnd.bind(manager),oX=manager.itemError.bind(manager);
+ manager.itemStart=u=>{pending++;oS(u)};manager.itemEnd=u=>{pending--;oE(u)};manager.itemError=u=>{pending--;oX(u)};manager.pending=()=>pending;texLoader=new THREE.TextureLoader(manager);imgLoader=new THREE.ImageLoader(manager);
+ manager.onProgress=(u,l,t)=>{ld.target=Math.max(ld.target,.9*l/t)};
+ resize();
+ const sky=makeSky();MODS.push(sky);MODS.push(makeMoon());
+ hero=makeHero();MODS.push(hero);MODS.push(makeSauce());
+ await document.fonts.ready;try{await Promise.all(['300 76px Fraunces','italic 300 150px Fraunces','italic 200 300px Fraunces','500 28px "IBM Plex Mono"','italic 300 34px Newsreader','400 34px Newsreader'].map(f=>document.fonts.load(f)))}catch(e){}
+ MODS.push(await makeBook());MODS.push(await makeVinyl());MODS.push(makeGallery());MODS.push(makeWasher());MODS.push(makeCicada());
+ await new Promise(res=>{const chk=()=>{if(manager.pending()<=0)res();else setTimeout(chk,80)};chk()});
+ renderer.compile(scene,camera);
+ ld.target=1;ld.ready=true;
+}
+function resize(){
+ W=innerWidth;H=innerHeight;
+ if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,W<860?1.5:1.75));renderer.setSize(W,H,false);camera.fov=2*Math.atan(H/2/DIST)*180/Math.PI;camera.aspect=W/H;camera.updateProjectionMatrix()}
+}
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{resize();window.ScrollTrigger&&ScrollTrigger.refresh()},120)});
+
+/* bucle */
+let last=0;
+function frame(now){
+ const t=now/1000;const dt=Math.min(.05,t-(last||t));last=t;
+ lenis&&lenis.raf(now);
+ const y=scrollY;vel=lenis?lenis.velocity:(y-lastY);lastY=y;velS=lerp(velS,vel,.12);
+ mouse.sx=lerp(mouse.sx,mouse.nx,.06);mouse.sy=lerp(mouse.sy,mouse.ny,.06);
+ loaderFrame(dt);secFrame();peekFrame();magFrame();kinFrame();
+ if(renderer&&scene){
+  for(const m of MODS)m.update(dt,t);
+  renderer.setRenderTarget(null);renderer.clear();renderer.render(bgScene,bgCam);renderer.clearDepth();renderer.render(scene,camera);
+ }
+ requestAnimationFrame(frame);
+}
+render(true);
+requestAnimationFrame(frame);
+window.__portfolio3dStarted=true;
+window.__omar={ld,get sec(){return [secIdx,secT]},get gl(){return !!renderer},go(y){if(lenis)lenis.scrollTo(y,{immediate:true,force:true});else scrollTo(0,y)}};
+if(renderer){initGL().catch(err=>{console.error(err);renderer.dispose();renderer=null;scene=null;$('#gl').style.display='none';noGL();ld.target=1;ld.ready=true})}
+else{document.fonts.ready.then(()=>{ld.target=1;ld.ready=true})}
+
 </script>
 <script data-goatcounter="https://omarduran.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 <script>
 (function(){
  const el=document.getElementById('public-visit-number');
@@ -816,6 +1380,18 @@ updateMoon();
   el.textContent=count.padStart(6,'0');
  }).catch(function(){el.textContent='—';});
 })();
+</script>
+<script>
+// V19: if the 3D module cannot load, keep the portfolio and guestbook usable.
+setTimeout(function(){
+ if(window.__portfolio3dStarted)return;
+ document.documentElement.classList.add('no-gl');
+ document.documentElement.classList.remove('js');
+ document.body.classList.remove('loading');
+ document.getElementById('loader').style.display='none';
+ document.querySelectorAll('[data-fallback]').forEach(function(el){el.style.background='center/cover no-repeat url("'+el.dataset.fallback+'")';});
+ document.querySelectorAll('.rv').forEach(function(el){el.style.opacity='1';el.style.transform='none';});
+},12000);
 </script>
 </body>
 </html>
